@@ -35,27 +35,7 @@ jobs:
           sed -i "s|version/name=\".*\"|version/name=\"${{ inputs.version_name }}\"|" export_presets.cfg
           sed -i "s|config/version=\".*\"|config/version=\"${{ inputs.version_name }}\"|" project.godot
           sed -i "s|config/version_code=.*|config/version_code=${{ inputs.version_code }}|" project.godot
-      - name: Keystore
-        run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
-      - name: Import + export (gradle build, plugin included)
-        run: |
-          set -e
-          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import || true
-          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" build/qahwa-unsigned.apk
-          ls -l build/qahwa-unsigned.apk
-      - name: Sign
-        run: |
-          set -e
-          BT=$(ls -d $ANDROID_SDK_ROOT/build-tools/* | sort -V | tail -1)
-          "$BT/zipalign" -p -f 4 build/qahwa-unsigned.apk build/qahwa-aligned.apk
-          "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "${{ secrets.ANDROID_KEY_ALIAS }}" \
-            --ks-pass "pass:${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
-            --out "build/qahwa-${{ inputs.version_name }}.apk" build/qahwa-aligned.apk
-          "$BT/apksigner" verify --print-certs "build/qahwa-${{ inputs.version_name }}.apk"
-          sha256sum "build/qahwa-${{ inputs.version_name }}.apk"
-          "$BT/aapt2" dump badging "build/qahwa-${{ inputs.version_name }}.apk" | head -1
       - uses: actions/upload-artifact@v4
         with:
-          name: qahwa-${{ inputs.version_name }}
-          path: build/qahwa-${{ inputs.version_name }}.apk
+          name: qahwa-unsigned-${{ inputs.version_name }}
+          path: build/qahwa-unsigned.apk
