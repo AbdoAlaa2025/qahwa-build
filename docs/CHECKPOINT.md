@@ -219,3 +219,21 @@ android.experimental.fusedLibrarySupport=true
 - `data/levels/levels.json` فيه ٦ مستويات بس (xp_total 0/60/160/…/900)، و`max_level()` بيقرا آخر مستوى، والفحص `every unlock level fits the level table` بيرفض أي `unlock_level` أكبر من كده.
 - المطلوب: ٩٤ مستوى جديد بـ`xp_total` متزايد (منحنى تصاعدي)، و`title_ar` مصري لكل مستوى (ده الجزء اللي محتاج وقت — ٩٤ اسم)، وتوزيع الـ73 وصفة والأثاث على المستويات.
 - بعد كده: إعادة توزيع `unlock_level` للوصفات على المدى الجديد بدل ما كلها تفتح في أول ٦.
+
+---
+
+## تحديث ١٩ ديسمبر — التحديث من جوه التطبيق + المحتوى
+
+**إصلاح التحديث (0.5.2 ثم 0.5.3):** المشكلة كانت إن البلجن اللي بيسلّم الـAPK للمثبّت عمره ما دخل الـAPK.
+الطريق اللي نجح في الآخر:
+1. كلاس Java **عادي** (مش GodotPlugin) في `tools/android/Installer.java`، بياخد الـContext بـ`ActivityThread.currentActivityThread().getApplication()`، وبيسلّم بـ`FileProvider` authority `<package>.fileprovider` (اللي godot-lib بيعمله أصلًا) + `ACTION_VIEW`.
+2. النداء من GDScript بـ`JavaClassWrapper.wrap(...)` في `scripts/update/android_bridge.gd`.
+3. **الحقن:** الوركفلو بيفك `android_source.zip` من قوالب التصدير ويحط الكلاس جوّاه قبل التصدير.
+4. `gradle_build/use_gradle_build=true` + `compress_native_libraries=true` (من غيرها الـAPK 99 ميجا بدل 57) + arm64 بس.
+5. `permissions/custom_permissions` فيها `REQUEST_INSTALL_PACKAGES`، و`project.godot` لازم يطابق رقم الـAPK (`config/version_code`).
+
+**الطرق اللي فشلت (متضيّعش وقت فيها):** `.gdap` بأي صيغة (مهجور من Godot 4.2)، `plugins/<name>=true` لوحده، `EditorExportPlugin._get_android_libraries` (مش بيتحمّل في التصدير من غير واجهة)، AAR كاعتماد في `android/build/build.gradle` (بيوقع بـ`Unable to overwrite res/*.xml`)، ومجلد `android/build` متتبَّع في git (نفس الخطأ).
+
+**المحتوى:** ١٠٠ مستوى (٩٤ اسم جديد)، و٧٣ وصفة موزّعة على المستويات ١–٤٠ (١٠ في المستوى ١). ٨٣٦ فحص ناجح.
+
+**اللي جاي:** الأنظمة الستة.
