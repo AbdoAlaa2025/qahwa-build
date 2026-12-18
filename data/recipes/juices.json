@@ -1,0 +1,256 @@
+{
+ "note": "العصارة: عصائر طازة.",
+ "items": [
+  {
+   "id": "mango_juice",
+   "name_ar": "عصير مانجو",
+   "name_en": "Mango juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_mango_juice.png",
+   "prep_time": 12.0,
+   "sell_price": 45,
+   "cost": 14,
+   "unlock_level": 1,
+   "ingredients": {
+    "mango": 2,
+    "sugar": 1,
+    "water": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 11,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "strawberry_juice",
+   "name_ar": "عصير فراولة",
+   "name_en": "Strawberry juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_strawberry_juice.png",
+   "prep_time": 12.0,
+   "sell_price": 45,
+   "cost": 14,
+   "unlock_level": 1,
+   "ingredients": {
+    "strawberry": 2,
+    "sugar": 1,
+    "milk": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 11,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "lemon_mint",
+   "name_ar": "ليمون بالنعناع",
+   "name_en": "Lemon with mint",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_lemon_mint.png",
+   "prep_time": 10.0,
+   "sell_price": 25,
+   "cost": 2,
+   "unlock_level": 1,
+   "ingredients": {
+    "lemon": 2,
+    "mint": 1,
+    "sugar": 1,
+    "water": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 6,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "orange_juice",
+   "name_ar": "عصير برتقال",
+   "name_en": "Orange juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_orange_juice.png",
+   "prep_time": 12.0,
+   "sell_price": 30,
+   "cost": 4,
+   "unlock_level": 1,
+   "ingredients": {
+    "orange": 2,
+    "sugar": 1,
+    "water": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 8,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "cocktail_juice",
+   "name_ar": "كوكتيل",
+   "name_en": "Cocktail juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_cocktail_juice.png",
+   "prep_time": 14.0,
+   "sell_price": 55,
+   "cost": 16,
+   "unlock_level": 3,
+   "ingredients": {
+    "mango": 1,
+    "strawberry": 1,
+    "orange": 1,
+    "sugar": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 13,
+   "eat_time": 10.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "soda_lemon",
+   "name_ar": "سودا ليمون",
+   "name_en": "Soda lemon",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_soda_lemon.png",
+   "prep_time": 9.0,
+   "sell_price": 30,
+   "cost": 5,
+   "unlock_level": 2,
+   "ingredients": {
+    "lemon": 2,
+    "sugar": 1,
+    "water": 2
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 7,
+   "eat_time": 9.0,
+   "tags": [
+    "juice",
+    "cold"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "sugarcane",
+   "name_ar": "عصير قصب",
+   "name_en": "Sugarcane juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_sugarcane.png",
+   "prep_time": 10.0,
+   "sell_price": 20,
+   "cost": 4,
+   "unlock_level": 4,
+   "ingredients": {
+    "sugarcane": 2,
+    "lemon": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 7,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "guava_juice",
+   "name_ar": "عصير جوافة",
+   "name_en": "Guava juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_guava_juice.png",
+   "prep_time": 12.0,
+   "sell_price": 40,
+   "cost": 12,
+   "unlock_level": 4,
+   "ingredients": {
+    "guava": 2,
+    "sugar": 1,
+    "water": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 11,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "avocado_juice",
+   "name_ar": "عصير أفوكادو",
+   "name_en": "Avocado juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_avocado_juice.png",
+   "prep_time": 14.0,
+   "sell_price": 55,
+   "cost": 18,
+   "unlock_level": 5,
+   "ingredients": {
+    "avocado": 2,
+    "milk": 1,
+    "sugar": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 13,
+   "eat_time": 10.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "watermelon_juice",
+   "name_ar": "عصير بطيخ",
+   "name_en": "Watermelon juice",
+   "category": "juices",
+   "station": "juicer",
+   "icon": "res://assets/art/ui/dish_watermelon_juice.png",
+   "prep_time": 11.0,
+   "sell_price": 35,
+   "cost": 10,
+   "unlock_level": 4,
+   "ingredients": {
+    "watermelon": 2,
+    "sugar": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 1,
+   "xp": 10,
+   "eat_time": 9.0,
+   "tags": [
+    "juice"
+   ],
+   "status": "implemented"
+  }
+ ]
+}

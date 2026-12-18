@@ -1,0 +1,175 @@
+{
+ "note": "أنماط الزباين. كل نمط له رسمته وميزانيته وصبره وتفضيلاته.",
+ "items": [
+  {
+   "id": "saidi",
+   "name_ar": "عم صعيدي",
+   "name_en": "Saidi regular",
+   "sprite": "res://assets/art/customers/customer_saidi.png",
+   "patience_sec": 55.0,
+   "budget": 95,
+   "prefer": [
+    "food_egyptian"
+   ],
+   "tip_chance": 0.35,
+   "walk_speed": 80.0,
+   "weight": 0.16,
+   "line_ar": "عايز حاجة تسند القلب",
+   "line_en": "I want something that sticks"
+  },
+  {
+   "id": "student",
+   "name_ar": "طالب جامعة",
+   "name_en": "University student",
+   "sprite": "res://assets/art/customers/customer_student.png",
+   "patience_sec": 35.0,
+   "budget": 45,
+   "prefer": [
+    "drinks_egyptian",
+    "juices"
+   ],
+   "tip_chance": 0.15,
+   "walk_speed": 105.0,
+   "weight": 0.15,
+   "line_ar": "شاي سريع وأنا ماشي",
+   "line_en": "A quick tea on the way"
+  },
+  {
+   "id": "sitta",
+   "name_ar": "ست البيت",
+   "name_en": "Neighbour lady",
+   "sprite": "res://assets/art/customers/customer_sitta.png",
+   "patience_sec": 45.0,
+   "budget": 70,
+   "prefer": [
+    "drinks_egyptian",
+    "food_egyptian"
+   ],
+   "tip_chance": 0.25,
+   "walk_speed": 90.0,
+   "weight": 0.13,
+   "line_ar": "على رأي المثل.. القهوة الأول",
+   "line_en": "Coffee first, always"
+  },
+  {
+   "id": "worker",
+   "name_ar": "عامل",
+   "name_en": "Worker",
+   "sprite": "res://assets/art/customers/customer_worker.png",
+   "patience_sec": 40.0,
+   "budget": 60,
+   "prefer": [
+    "food_egyptian",
+    "fried"
+   ],
+   "tip_chance": 0.2,
+   "walk_speed": 95.0,
+   "weight": 0.12,
+   "line_ar": "حاجة سريعة أنا مستعجل",
+   "line_en": "Something quick, I'm in a hurry"
+  },
+  {
+   "id": "grandpa",
+   "name_ar": "الحاج",
+   "name_en": "Old regular",
+   "sprite": "res://assets/art/customers/customer_grandpa.png",
+   "patience_sec": 70.0,
+   "budget": 85,
+   "prefer": [
+    "drinks_egyptian"
+   ],
+   "tip_chance": 0.4,
+   "walk_speed": 70.0,
+   "weight": 0.1,
+   "line_ar": "قعدة هادية وشاي",
+   "line_en": "A quiet seat and a tea"
+  },
+  {
+   "id": "grandma",
+   "name_ar": "الحاجة",
+   "name_en": "Old lady",
+   "sprite": "res://assets/art/customers/customer_grandma.png",
+   "patience_sec": 65.0,
+   "budget": 75,
+   "prefer": [
+    "drinks_egyptian",
+    "sweets"
+   ],
+   "tip_chance": 0.35,
+   "walk_speed": 68.0,
+   "weight": 0.09,
+   "line_ar": "حاجة حلوة مع الشاي",
+   "line_en": "Something sweet with tea"
+  },
+  {
+   "id": "tourist",
+   "name_ar": "سايح",
+   "name_en": "Tourist",
+   "sprite": "res://assets/art/customers/customer_tourist.png",
+   "patience_sec": 50.0,
+   "budget": 110,
+   "prefer": [
+    "food_egyptian",
+    "grilled",
+    "juices"
+   ],
+   "tip_chance": 0.45,
+   "walk_speed": 100.0,
+   "weight": 0.07,
+   "line_ar": "عايز أجرب الأكل المصري",
+   "line_en": "I want to try Egyptian food"
+  },
+  {
+   "id": "businessman",
+   "name_ar": "راجل شغل",
+   "name_en": "Businessman",
+   "sprite": "res://assets/art/customers/customer_businessman.png",
+   "patience_sec": 40.0,
+   "budget": 120,
+   "prefer": [
+    "drinks_egyptian",
+    "grilled"
+   ],
+   "tip_chance": 0.3,
+   "walk_speed": 110.0,
+   "weight": 0.07,
+   "line_ar": "قهوة واجتماع سريع",
+   "line_en": "Coffee and a quick meeting"
+  },
+  {
+   "id": "teacher",
+   "name_ar": "مدرسة",
+   "name_en": "Teacher",
+   "sprite": "res://assets/art/customers/customer_teacher.png",
+   "patience_sec": 50.0,
+   "budget": 80,
+   "prefer": [
+    "drinks_egyptian",
+    "bakery",
+    "sweets"
+   ],
+   "tip_chance": 0.25,
+   "walk_speed": 92.0,
+   "weight": 0.06,
+   "line_ar": "فطير وحاجة سخنة",
+   "line_en": "Feteer and something hot"
+  },
+  {
+   "id": "farmer",
+   "name_ar": "فلاح",
+   "name_en": "Farmer",
+   "sprite": "res://assets/art/customers/customer_farmer.png",
+   "patience_sec": 60.0,
+   "budget": 65,
+   "prefer": [
+    "food_egyptian",
+    "drinks_egyptian"
+   ],
+   "tip_chance": 0.2,
+   "walk_speed": 78.0,
+   "weight": 0.05,
+   "line_ar": "فول وطعمية على الصبح",
+   "line_en": "Foul and taameya for breakfast"
+  }
+ ]
+}

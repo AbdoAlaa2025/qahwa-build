@@ -1,0 +1,63 @@
+extends Node2D
+## واحد ماشي في الشارع: ظل على الأرض، جسم بيتمايل خفيف، ومسار رايح جاي.
+
+var sprite: Sprite2D = null
+var shadow: Polygon2D = null
+var speed: float = 26.0
+var dir: float = 1.0
+var min_x: float = 0.0
+var max_x: float = 0.0
+var phase: float = 0.0
+var body_h: float = 120.34
+var slope: float = 0.5
+var y_anchor: float = 0.0
+var x_anchor: float = 0.0
+
+func setup(tex: Texture2D, x0: float, x1: float, y: float, sp: float, start_phase: float) -> void:
+	min_x = minf(x0, x1)
+	max_x = maxf(x0, x1)
+	speed = sp
+	phase = start_phase
+	x_anchor = min_x
+	y_anchor = y
+	position = Vector2(lerpf(min_x, max_x, fmod(start_phase, 1.0)),
+		y + slope * (lerpf(min_x, max_x, fmod(start_phase, 1.0)) - x_anchor))
+	# الظل: بيضاوي مفلطح تحت الرجلين
+	shadow = Polygon2D.new()
+	shadow.name = "Shadow"
+	var pts := PackedVector2Array()
+	for i in 14:
+		var a := TAU * float(i) / 14.0
+		pts.append(Vector2(cos(a) * 15.0, sin(a) * 5.5))
+	shadow.polygon = pts
+	shadow.color = Color(0.0, 0.0, 0.0, 0.30)
+	shadow.position = Vector2(0, -2)
+	shadow.z_index = -1
+	add_child(shadow)
+	sprite = Sprite2D.new()
+	sprite.name = "Body"
+	sprite.texture = tex
+	var sc := body_h / float(tex.get_height())
+	sprite.scale = Vector2(sc, sc)
+	sprite.position = Vector2(0, -body_h * 0.5)
+	add_child(sprite)
+
+func _process(delta: float) -> void:
+	if sprite == null:
+		return
+	phase += delta * speed / 26.0
+	position.x += speed * dir * delta
+	if position.x > max_x:
+		position.x = max_x
+		dir = -1.0
+	elif position.x < min_x:
+		position.x = min_x
+		dir = 1.0
+	sprite.flip_h = dir < 0.0
+	# الرصيف بيمشي بميل ٠٫٥ زي حرف البلاطة، فالماشي بيمشي على خط موازي للحرف
+	position.y = y_anchor + slope * (position.x - x_anchor)
+	# تمايل بسيط: الجسم بيطلع وينزل ١٫٥ بكسل مع كل خطوة
+	var bob := absf(sin(phase * 6.0)) * 1.5
+	sprite.position.y = -body_h * 0.5 - bob
+	if shadow != null:
+		shadow.scale = Vector2(1.0 - bob * 0.08, 1.0)

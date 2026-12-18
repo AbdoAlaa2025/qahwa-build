@@ -1,0 +1,68 @@
+{
+ "note": "جدول المستويات والمكافآت. أضف صفوفًا جديدة بدون تعديل الكود.",
+ "items": [
+  {
+   "level": 1,
+   "xp_total": 0,
+   "title_ar": "قهوة على الرصيف",
+   "reward_gold": 0,
+   "reward_gems": 0,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 2,
+   "xp_total": 60,
+   "title_ar": "قهوة الحتة",
+   "reward_gold": 120,
+   "reward_gems": 1,
+   "unlock_recipes": [
+    "koshary",
+    "sahlab"
+   ],
+   "unlock_furniture": [
+    "table_wood",
+    "chair_wood"
+   ]
+  },
+  {
+   "level": 3,
+   "xp_total": 160,
+   "title_ar": "قهوة عليها القيمة",
+   "reward_gold": 200,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": [
+    "rug_nubi",
+    "poster_nubi"
+   ]
+  },
+  {
+   "level": 4,
+   "xp_total": 320,
+   "title_ar": "قهوة مشهورة",
+   "reward_gold": 300,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 5,
+   "xp_total": 560,
+   "title_ar": "قهوة الزباين",
+   "reward_gold": 450,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 6,
+   "xp_total": 900,
+   "title_ar": "قهوة الأصول",
+   "reward_gold": 600,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  }
+ ]
+}

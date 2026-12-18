@@ -1,0 +1,594 @@
+{
+ "note": "فهرس المحتوى المطلوب. status=implemented يعني وصفة قابلة للعب فعلًا، وplanned يعني الاسم محفوظ في الفهرس بس.",
+ "counts": {
+  "total": 73,
+  "implemented": 73,
+  "planned": 0
+ },
+ "items": [
+  {
+   "id": "tea_plain",
+   "name_ar": "شاي سادة",
+   "name_en": "Plain tea",
+   "category": "drinks_egyptian",
+   "category_ar": "drinks_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "tea_mint",
+   "name_ar": "شاي بالنعناع",
+   "name_en": "Mint tea",
+   "category": "drinks_egyptian",
+   "category_ar": "drinks_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "coffee_mazboot",
+   "name_ar": "قهوة مظبوط",
+   "name_en": "Turkish coffee",
+   "category": "drinks_egyptian",
+   "category_ar": "drinks_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "karkadeh",
+   "name_ar": "كركديه",
+   "name_en": "Hibiscus",
+   "category": "drinks_egyptian",
+   "category_ar": "drinks_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "sahlab",
+   "name_ar": "سحلب",
+   "name_en": "Sahlab",
+   "category": "drinks_egyptian",
+   "category_ar": "drinks_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "foul_medames",
+   "name_ar": "فول مدمس",
+   "name_en": "Foul medames",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "taameya",
+   "name_ar": "طعمية",
+   "name_en": "Taameya",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "koshary",
+   "name_ar": "كشري",
+   "name_en": "Koshary",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "shakshuka",
+   "name_ar": "شكشوكة",
+   "name_en": "Shakshuka",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "moussaka",
+   "name_ar": "مسقعة",
+   "name_en": "Moussaka",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "mahshi",
+   "name_ar": "محشي",
+   "name_en": "Mahshi",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "molokhia",
+   "name_ar": "ملوخية",
+   "name_en": "Molokhia",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "lentil_soup",
+   "name_ar": "شوربة عدس",
+   "name_en": "Lentil soup",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "hawawshi",
+   "name_ar": "حواوشي",
+   "name_en": "Hawawshi",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "fattah",
+   "name_ar": "فتة",
+   "name_en": "Fattah",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "macarona_bechamel",
+   "name_ar": "مكرونة بشاميل",
+   "name_en": "Macarona bechamel",
+   "category": "food_egyptian",
+   "category_ar": "food_egyptian",
+   "status": "implemented"
+  },
+  {
+   "id": "fries",
+   "name_ar": "بطاطس مقلية",
+   "name_en": "Fries",
+   "category": "fried",
+   "category_ar": "fried",
+   "status": "implemented"
+  },
+  {
+   "id": "sausage_skillet",
+   "name_ar": "سجق",
+   "name_en": "Sausage skillet",
+   "category": "fried",
+   "category_ar": "fried",
+   "status": "implemented"
+  },
+  {
+   "id": "kebda_iskandarani",
+   "name_ar": "كبدة إسكندراني",
+   "name_en": "Alexandrian liver",
+   "category": "fried",
+   "category_ar": "fried",
+   "status": "implemented"
+  },
+  {
+   "id": "kofta",
+   "name_ar": "كفتة",
+   "name_en": "Kofta",
+   "category": "grilled",
+   "category_ar": "grilled",
+   "status": "implemented"
+  },
+  {
+   "id": "shish_tawook",
+   "name_ar": "شيش طاووق",
+   "name_en": "Shish tawook",
+   "category": "grilled",
+   "category_ar": "grilled",
+   "status": "implemented"
+  },
+  {
+   "id": "grilled_chicken",
+   "name_ar": "فراخ مشوية",
+   "name_en": "Grilled chicken",
+   "category": "grilled",
+   "category_ar": "grilled",
+   "status": "implemented"
+  },
+  {
+   "id": "feteer_meshaltet",
+   "name_ar": "فطير مشلتت",
+   "name_en": "Feteer meshaltet",
+   "category": "bakery",
+   "category_ar": "bakery",
+   "status": "implemented"
+  },
+  {
+   "id": "basbousa",
+   "name_ar": "بسبوسة",
+   "name_en": "Basbousa",
+   "category": "sweets",
+   "category_ar": "sweets",
+   "status": "implemented"
+  },
+  {
+   "id": "kunafa",
+   "name_ar": "كنافة",
+   "name_en": "Kunafa",
+   "category": "sweets",
+   "category_ar": "sweets",
+   "status": "implemented"
+  },
+  {
+   "id": "om_ali",
+   "name_ar": "أم علي",
+   "name_en": "Om Ali",
+   "category": "sweets",
+   "category_ar": "sweets",
+   "status": "implemented"
+  },
+  {
+   "id": "kataief",
+   "name_ar": "قطايف",
+   "name_en": "Kataief",
+   "category": "sweets",
+   "category_ar": "sweets",
+   "status": "implemented"
+  },
+  {
+   "id": "mango_juice",
+   "name_ar": "عصير مانجو",
+   "name_en": "Mango juice",
+   "category": "juices",
+   "category_ar": "juices",
+   "status": "implemented"
+  },
+  {
+   "id": "strawberry_juice",
+   "name_ar": "عصير فراولة",
+   "name_en": "Strawberry juice",
+   "category": "juices",
+   "category_ar": "juices",
+   "status": "implemented"
+  },
+  {
+   "id": "lemon_mint",
+   "name_ar": "ليمون بالنعناع",
+   "name_en": "Lemon with mint",
+   "category": "juices",
+   "category_ar": "juices",
+   "status": "implemented"
+  },
+  {
+   "id": "orange_juice",
+   "name_ar": "عصير برتقال",
+   "name_en": "Orange juice",
+   "category": "juices",
+   "category_ar": "juices",
+   "status": "implemented"
+  },
+  {
+   "id": "shish_barbeque",
+   "name_ar": "شيش بربكيو",
+   "name_en": "Shish Barbeque",
+   "category": "grilled",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "hamam_mahshi",
+   "name_ar": "حمام محشي",
+   "name_en": "Hamam Mahshi",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "rukak",
+   "name_ar": "رقاق",
+   "name_en": "Rukak",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "mombar",
+   "name_ar": "ممبار",
+   "name_en": "Mombar",
+   "category": "fried",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "sogo2",
+   "name_ar": "سجق شرقي",
+   "name_en": "Sogo2",
+   "category": "fried",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "batates_beshbesh",
+   "name_ar": "بطاطس بالبشاميل",
+   "name_en": "Batates Beshbesh",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "samak_sayed",
+   "name_ar": "سمك سيد",
+   "name_en": "Samak Sayed",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "samak_mashwi",
+   "name_ar": "سمك مشوي",
+   "name_en": "Samak Mashwi",
+   "category": "grilled",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "shrimp",
+   "name_ar": "جمبري",
+   "name_en": "Shrimp",
+   "category": "fried",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "molokhia_farkha",
+   "name_ar": "ملوخية بالفراخ",
+   "name_en": "Molokhia Farkha",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "fatta_lahma",
+   "name_ar": "فتة لحمة",
+   "name_en": "Fatta Lahma",
+   "category": "food_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "kebda_ghannam",
+   "name_ar": "كبدة غنم",
+   "name_en": "Kebda Ghannam",
+   "category": "fried",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "pizza_margherita",
+   "name_ar": "بيتزا مارجريتا",
+   "name_en": "Pizza Margherita",
+   "category": "world",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "pizza_chicken",
+   "name_ar": "بيتزا فراخ",
+   "name_en": "Pizza Chicken",
+   "category": "world",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "burger_beef",
+   "name_ar": "برجر لحمة",
+   "name_en": "Burger Beef",
+   "category": "grilled",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "chicken_burger",
+   "name_ar": "برجر فراخ",
+   "name_en": "Chicken Burger",
+   "category": "fried",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "sandwich_shawarma",
+   "name_ar": "شاورما",
+   "name_en": "Sandwich Shawarma",
+   "category": "grilled",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "pasta_alfredo",
+   "name_ar": "باستا ألفريدو",
+   "name_en": "Pasta Alfredo",
+   "category": "world",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "rice_milk",
+   "name_ar": "أرز بلبن",
+   "name_en": "Rice Milk",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "muhalabeya",
+   "name_ar": "مهلبية",
+   "name_en": "Muhalabeya",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "zalabya",
+   "name_ar": "زلابية",
+   "name_en": "Zalabya",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "balah_el_sham",
+   "name_ar": "بلح الشام",
+   "name_en": "Balah El Sham",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "kahk",
+   "name_ar": "كحك",
+   "name_en": "Kahk",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "ghorayeba",
+   "name_ar": "غريبة",
+   "name_en": "Ghorayeba",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "meshabek",
+   "name_ar": "مشبك",
+   "name_en": "Meshabek",
+   "category": "sweets",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "feteer_halw",
+   "name_ar": "فطير حلو",
+   "name_en": "Feteer Halw",
+   "category": "bakery",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "tea_with_milk",
+   "name_ar": "شاي باللبن",
+   "name_en": "Tea With Milk",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "nescafe",
+   "name_ar": "نسكافيه",
+   "name_en": "Nescafe",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "sahlab_milk",
+   "name_ar": "سحلب باللبن",
+   "name_en": "Sahlab Milk",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "erk_sous",
+   "name_ar": "عرقسوس",
+   "name_en": "Erk Sous",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "tamarhindi",
+   "name_ar": "تمر هندي",
+   "name_en": "Tamarhindi",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "kharoub",
+   "name_ar": "خروب",
+   "name_en": "Kharoub",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "soubia",
+   "name_ar": "سوبيا",
+   "name_en": "Soubia",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "homos_sham",
+   "name_ar": "حمص الشام",
+   "name_en": "Homos Sham",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "qamar_el_din",
+   "name_ar": "قمر الدين",
+   "name_en": "Qamar El Din",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "dom",
+   "name_ar": "دوم",
+   "name_en": "Dom",
+   "category": "drinks_egyptian",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "sugarcane",
+   "name_ar": "عصير قصب",
+   "name_en": "Sugarcane",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "guava_juice",
+   "name_ar": "عصير جوافة",
+   "name_en": "Guava Juice",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "avocado_juice",
+   "name_ar": "عصير أفوكادو",
+   "name_en": "Avocado Juice",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "watermelon_juice",
+   "name_ar": "عصير بطيخ",
+   "name_en": "Watermelon Juice",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "cocktail_juice",
+   "name_ar": "كوكتيل",
+   "name_en": "Cocktail Juice",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  },
+  {
+   "id": "soda_lemon",
+   "name_ar": "سودا ليمون",
+   "name_en": "Soda Lemon",
+   "category": "juices",
+   "category_ar": "لسه مخطط",
+   "status": "implemented"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "note": "هيكل المطبخ العالمي جاهز؛ لا توجد وصفات عالمية منفذة في Phase 0.",
+ "items": [
+  {
+   "id": "pizza_margherita",
+   "name_ar": "بيتزا مارجريتا",
+   "name_en": "Pizza margherita",
+   "category": "world",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_pizza_margherita.png",
+   "prep_time": 34.0,
+   "sell_price": 110,
+   "cost": 30,
+   "unlock_level": 6,
+   "ingredients": {
+    "flour": 2,
+    "cheese": 2,
+    "tomato": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 24,
+   "eat_time": 14.0,
+   "tags": [
+    "pizza"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "pizza_chicken",
+   "name_ar": "بيتزا فراخ",
+   "name_en": "Chicken pizza",
+   "category": "world",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_pizza_chicken.png",
+   "prep_time": 36.0,
+   "sell_price": 130,
+   "cost": 38,
+   "unlock_level": 6,
+   "ingredients": {
+    "flour": 2,
+    "cheese": 2,
+    "chicken": 1,
+    "green_pepper": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 27,
+   "eat_time": 14.0,
+   "tags": [
+    "pizza"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "pasta_alfredo",
+   "name_ar": "باستا ألفريدو",
+   "name_en": "Pasta alfredo",
+   "category": "world",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_pasta_alfredo.png",
+   "prep_time": 30.0,
+   "sell_price": 105,
+   "cost": 30,
+   "unlock_level": 6,
+   "ingredients": {
+    "pasta": 2,
+    "milk": 1,
+    "cheese": 1,
+    "garlic": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 23,
+   "eat_time": 13.0,
+   "tags": [
+    "pasta"
+   ],
+   "status": "implemented"
+  }
+ ]
+}

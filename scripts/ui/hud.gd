@@ -1,0 +1,501 @@
+class_name HUD
+extends CanvasLayer
+## الواجهة العلوية والسفلية داخل القهوة + إدارة كل النوافذ.
+## In-game HUD: money, level, XP, mission ticker, action bar, toasts, panels.
+
+var cafe: Node = null
+var root: Control = null
+var gold_label: Label = null
+var gems_label: Label = null
+var level_label: Label = null
+var xp_bar: ProgressBar = null
+var mission_label: Label = null
+## كارت «التربيزة الجاية»: بيقول للاعب بالظبط محتاج إيه عشان يفتح تربيزة جديدة
+var table_chip: PanelContainer = null
+var table_chip_title: Label = null
+var table_chip_req: Label = null
+var table_chip_buy: Button = null
+var toast_label: Label = null
+var toast_tween: Tween = null
+var toast_strip: ColorRect = null
+var placement_bar: HBoxContainer = null
+var rotate_button: Button = null
+var remove_button: Button = null
+var store_button: Button = null
+var cancel_button: Button = null
+var panels: Dictionary = {}
+var active_panel: PanelBase = null
+var rail_panel: PanelContainer = null
+var rail_buttons: Array[Button] = []
+
+const RAIL_W := 156.0
+const RAIL_TOP := 116.0
+const RAIL_BOTTOM_MARGIN := 42.0
+## أقل هامش بين آخر زرار وحافة الشاشة الآمنة (شريط الإيماءات/الزوايا المستديرة).
+const RAIL_SAFE_PAD := 28.0
+const RAIL_GAP := 8
+const RAIL_PAD := 32.0
+const RAIL_BTN_MIN := 44.0
+const RAIL_BTN_MAX := 92.0
+
+func setup(cafe_ref: Node) -> void:
+	cafe = cafe_ref
+	# الكارت بيتبني في _ready قبل ما القهوة تتعرّف، فبنحدّثه هنا بعد الربط
+	if gold_label != null:
+		refresh()
+
+func _ready() -> void:
+	layer = 10
+	root = Control.new()
+	root.name = "HUDRoot"
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UITheme.build()
+	root.layout_direction = L.layout_direction()
+	add_child(root)
+
+	_build_top_bar()
+	_build_bottom_bar()
+	_build_toast()
+	_build_placement_bar()
+	_build_table_chip()
+	_connect_signals()
+	refresh()
+
+func _build_top_bar() -> void:
+	var panel := PanelContainer.new()
+	panel.name = "TopBar"
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	panel.offset_left = 20
+	panel.offset_right = -20
+	panel.offset_top = 6
+	panel.offset_bottom = 74
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(panel)
+
+	var box := UITheme.vbox(6)
+	panel.add_child(box)
+
+	var row := UITheme.hbox(14)
+	box.add_child(row)
+
+	level_label = UITheme.label("", 24, UITheme.COL_GOLD)
+	level_label.custom_minimum_size = Vector2(260, 0)
+	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(level_label)
+
+	gold_label = UITheme.label("", 24, UITheme.COL_CREAM)
+	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	gold_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(gold_label)
+
+	gems_label = UITheme.label("", 24, UITheme.COL_TEAL)
+	gems_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	gems_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	gems_label.custom_minimum_size = Vector2(120, 0)
+	row.add_child(gems_label)
+
+	xp_bar = ProgressBar.new()
+	xp_bar.visible = false  # الشريط كان بيبان كإطار ذهبي مقطوع من حافة الشاشة — الخبرة بقت في لافتة المستوى
+	xp_bar.custom_minimum_size = Vector2(0, 16)
+	xp_bar.max_value = 100.0
+	xp_bar.show_percentage = false
+	xp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(xp_bar)
+
+	mission_label = UITheme.label("", 18, UITheme.COL_MUTED, true)
+	mission_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	mission_label.offset_left = RAIL_W + 60.0
+	mission_label.offset_right = -(RAIL_W + 40.0)
+	mission_label.offset_top = 90
+	mission_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	mission_label.clip_text = true
+	mission_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	mission_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(mission_label)
+
+func _build_bottom_bar() -> void:
+	# شريط تنقل جانبي على اليمين: مش بياكل مساحة طولية في وضع العرض
+	rail_panel = PanelContainer.new()
+	rail_panel.name = "SideRail"
+	rail_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	root.add_child(rail_panel)
+
+	var col := UITheme.vbox(RAIL_GAP)
+	rail_panel.add_child(col)
+
+	var entries := [
+		{"key": "recipes", "icon": "res://assets/art/ui/icon_recipes.png", "label": "btn_recipes"},
+		{"key": "missions", "icon": "res://assets/art/ui/icon_missions.png", "label": "btn_missions"},
+		{"key": "orders", "icon": "res://assets/art/ui/icon_orders.png", "label": "btn_orders"},
+		{"key": "shop", "icon": "res://assets/art/ui/icon_shop.png", "label": "btn_shop"},
+		{"key": "inventory", "icon": "res://assets/art/ui/icon_inventory.png", "label": "btn_inventory"},
+		{"key": "staff", "icon": "res://assets/art/ui/icon_workers.png", "label": "btn_staff"},
+		{"key": "expansion", "icon": "res://assets/art/ui/icon_decor.png", "label": "btn_expansion"},
+		{"key": "settings", "icon": "res://assets/art/ui/icon_settings.png", "label": "btn_settings"},
+	]
+	for e in entries:
+		var entry: Dictionary = e
+		var b := UITheme.icon_button(String(entry["icon"]), L.t(String(entry["label"])), 92)
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_constant_override("icon_max_width", 22)
+		b.pressed.connect(_on_bar_button.bind(String(entry["key"])))
+		col.add_child(b)
+		rail_buttons.append(b)
+
+	_layout_rail()
+	get_viewport().size_changed.connect(_layout_rail)
+
+
+## ارتفاع الرايل وزرايره بيتحسب من ارتفاع الشاشة، فكل الأزرار بتبان على ١٢٨٠×٧٢٠
+## وعلى ١٠٢٤×٦٠٠ من غير ما حاجة تتقطع.
+func _layout_rail() -> void:
+	if rail_panel == null or rail_buttons.is_empty():
+		return
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var count: float = float(rail_buttons.size())
+	var bottom_margin: float = maxf(RAIL_BOTTOM_MARGIN, _safe_bottom_inset() + RAIL_SAFE_PAD)
+	var avail: float = maxf(0.0, view.y - RAIL_TOP - bottom_margin)
+	var per: float = floorf((avail - float(RAIL_GAP) * (count - 1.0) - RAIL_PAD) / count)
+	per = clampf(per, 40.0, RAIL_BTN_MAX)
+	var total: float = per * count + float(RAIL_GAP) * (count - 1.0) + RAIL_PAD
+	for b in rail_buttons:
+		b.custom_minimum_size = Vector2(0, per)
+	rail_panel.offset_left = 14.0
+	rail_panel.offset_right = 14.0 + RAIL_W
+	rail_panel.offset_top = RAIL_TOP
+	rail_panel.offset_bottom = RAIL_TOP + total
+	_sync_toast_margin.call_deferred()
+
+
+## الهامش السفلي الآمن: شريط الإيماءات أو الزوايا المستديرة بيتحوّل من بكسلات
+## الشاشة لبكسلات الواجهة (اللعبة بتستخدم canvas_items + expand).
+func _safe_bottom_inset() -> float:
+	var win: Vector2i = DisplayServer.window_get_size()
+	if win.y <= 0:
+		return 0.0
+	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	var px: float = maxf(0.0, float(win.y - safe.end.y))
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	return px * (view.y / float(win.y))
+
+## عرض الرايل الحقيقي مش ثابت (بيكبر مع نص الأزرار)، فهامش سطر التلميح
+## بيتحسب من العرض الفعلي بعد ما التخطيط يستقر.
+func _sync_toast_margin() -> void:
+	if toast_label == null or rail_panel == null:
+		return
+	var w: float = rail_panel.size.x
+	if w <= 0.0:
+		w = RAIL_W
+	toast_label.offset_left = w + 48.0
+	toast_label.clip_text = true
+	toast_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	toast_label.offset_right = -20.0
+	# الشريط بياخد نفس صندوق النص بالظبط (نفس الاتجاه RTL) فمستحيل يتعدّى الرايل
+	if toast_strip != null:
+		toast_strip.offset_left = toast_label.offset_left - 22.0
+		toast_strip.offset_right = toast_label.offset_right + 12.0
+
+func _build_toast() -> void:
+	# شريط غامق رفيع ورا نص التنبيه عشان يتقري على أي خلفية
+	var strip := ColorRect.new()
+	toast_strip = strip
+	strip.name = "ToastStrip"
+	strip.color = Color(0.05, 0.035, 0.025, 0.62)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	strip.offset_left = 0.0
+	strip.offset_right = -(RAIL_W + 24.0)
+	strip.offset_top = -96.0
+	strip.offset_bottom = -30.0
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(strip)
+	toast_label = UITheme.label("", 22, UITheme.COL_CREAM, true)
+	toast_label.name = "Toast"
+	# بيتوقف قبل الرايل الجانبي عشان ميتقاطعش معاه (الهامش بيتظبط في _sync_toast_margin)
+	toast_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	toast_label.offset_left = RAIL_W + 34.0
+	toast_label.offset_right = -20.0
+	toast_label.offset_top = -104
+	toast_label.offset_bottom = -40
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	toast_label.modulate = Color(1, 1, 1, 0)
+	toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(toast_label)
+
+func _build_placement_bar() -> void:
+	placement_bar = UITheme.hbox(10)
+	placement_bar.name = "PlacementBar"
+	placement_bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	placement_bar.offset_left = 24
+	placement_bar.offset_right = -196
+	placement_bar.offset_top = -108
+	placement_bar.offset_bottom = -28
+	placement_bar.visible = false
+	root.add_child(placement_bar)
+
+	rotate_button = UITheme.button(L.t("rotate"), 70, 20)
+	rotate_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rotate_button.pressed.connect(_on_rotate)
+	placement_bar.add_child(rotate_button)
+
+	store_button = UITheme.button(L.t("store_item"), 70, 20)
+	store_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	store_button.pressed.connect(_on_store)
+	placement_bar.add_child(store_button)
+
+	remove_button = UITheme.button(L.t("remove"), 70, 20)
+	remove_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	remove_button.pressed.connect(_on_remove)
+	placement_bar.add_child(remove_button)
+
+	cancel_button = UITheme.button(L.t("cancel_placement"), 70, 20)
+	cancel_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cancel_button.pressed.connect(_on_cancel_placement)
+	placement_bar.add_child(cancel_button)
+
+func _connect_signals() -> void:
+	EventBus.gold_changed.connect(func(_t: int, _d: int, _r: String) -> void: refresh())
+	EventBus.gems_changed.connect(func(_t: int, _d: int, _r: String) -> void: refresh())
+	EventBus.xp_changed.connect(func(_c: int, _n: int) -> void: refresh())
+	EventBus.level_changed.connect(func(_l: int) -> void: refresh())
+	EventBus.stat_changed.connect(func(_k: String, _t: int, _d: int) -> void: refresh_missions())
+	EventBus.mission_completed.connect(func(_id: String) -> void:
+		refresh_missions()
+		Audio.play_sfx("mission_complete"))
+	EventBus.notify.connect(show_toast)
+	EventBus.placement_mode_changed.connect(_on_placement_mode)
+	EventBus.staff_changed.connect(func() -> void: refresh())
+
+## كارت التربيزة الجاية: اسم الخانة، السعر، وشرط الفتح، وزرار «افتحها».
+func _build_table_chip() -> void:
+	table_chip = PanelContainer.new()
+	table_chip.name = "TableChip"
+	# الكارت بيتحط في الناحية التانية من الرايل: الرايل يمين في العربي وشمال في الإنجليزي،
+	# ولو حطينا الكارت على نفس الناحية بيدخل تحته ويستخبى. مرساة يدوية مش preset عشان مايتقلبش.
+	table_chip.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	var rail_left := not L.is_rtl()
+	table_chip.anchor_top = 1.0
+	table_chip.anchor_bottom = 1.0
+	if rail_left:
+		table_chip.anchor_left = 1.0
+		table_chip.anchor_right = 1.0
+		table_chip.offset_left = -18.0 - 292.0
+		table_chip.offset_right = -18.0
+	else:
+		table_chip.anchor_left = 0.0
+		table_chip.anchor_right = 0.0
+		table_chip.offset_left = 18.0
+		table_chip.offset_right = 18.0 + 292.0
+	table_chip.offset_top = -286.0
+	table_chip.offset_bottom = -166.0
+	root.add_child(table_chip)
+	var col := UITheme.vbox(6)
+	table_chip.add_child(col)
+	table_chip_title = UITheme.label("", 17, UITheme.COL_CREAM, true)
+	table_chip_title.layout_direction = L.layout_direction()
+	col.add_child(table_chip_title)
+	table_chip_req = UITheme.label("", 15, UITheme.COL_MUTED, true)
+	table_chip_req.layout_direction = L.layout_direction()
+	col.add_child(table_chip_req)
+	table_chip_buy = UITheme.button(L.t("slot_buy"), 44, 16)
+	table_chip_buy.layout_direction = L.layout_direction()
+	table_chip_buy.pressed.connect(_on_table_chip_buy)
+	col.add_child(table_chip_buy)
+
+func _on_table_chip_buy() -> void:
+	Audio.play_sfx("click")
+	var cv: Node = cafe
+	if cv == null:
+		cv = get_parent()
+	if cv != null and cv.has_method("buy_next_table_slot"):
+		cv.buy_next_table_slot()
+	refresh()
+
+## بيحدّث كارت التربيزة: السعر، شرط المستوى، وزرار الشراء شغال ولا لأ.
+func _refresh_table_chip() -> void:
+	if table_chip == null or table_chip_title == null:
+		return
+	var cv: Node = cafe
+	if cv == null:
+		cv = get_parent()
+	var slot: Dictionary = {}
+	if cv != null and cv.has_method("shown_table_slot"):
+		slot = cv.shown_table_slot()
+	elif cv != null and cv.has_method("next_table_slot"):
+		slot = cv.next_table_slot()
+	if slot.is_empty():
+		table_chip.visible = false
+		return
+	table_chip.visible = true
+	var price := int(slot.get("price", 0))
+	var need_level := int(slot.get("level", 1))
+	table_chip_title.text = L.t("slot_chip_title", {"price": L.money(price)})
+	if need_level > GameState.level:
+		table_chip_req.text = L.t("slot_need_level", {"value": L.num(need_level)})
+		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
+		table_chip_buy.disabled = true
+	elif not Economy.can_afford(price):
+		table_chip_req.text = L.t("slot_need_gold", {"price": L.money(price)})
+		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
+		table_chip_buy.disabled = true
+	else:
+		table_chip_req.text = L.t("slot_ready")
+		table_chip_req.add_theme_color_override("font_color", UITheme.COL_GREEN)
+		table_chip_buy.disabled = false
+
+func refresh() -> void:
+	if gold_label == null:
+		return
+	var xp_pct: int = int(round(Progression.ratio() * 100.0))
+	level_label.text = "%s  ·  %s" % [L.level_label(GameState.level), L.pct(xp_pct)]
+	gold_label.text = L.money(GameState.gold)
+	gems_label.text = "◆ " + L.num(GameState.gems)
+	xp_bar.value = Progression.ratio() * 100.0
+	refresh_missions()
+	_refresh_table_chip()
+
+func refresh_missions() -> void:
+	if mission_label == null:
+		return
+	var best := ""
+	for m in Missions.list("main"):
+		var row: Dictionary = m
+		if String(row.get("status", "")) == "completed":
+			continue
+		if not bool(row.get("unlocked", true)):
+			continue
+		var def: Dictionary = row.get("def", {})
+		best = "%s  (%s)" % [L.name_of(def, "title"), L.progress_text(int(row["progress"]), int(row["target"]))]
+		break
+	if best.is_empty():
+		for m in Missions.list("daily"):
+			var row2: Dictionary = m
+			if String(row2.get("status", "")) == "completed":
+				continue
+			var def2: Dictionary = row2.get("def", {})
+			best = "%s  (%s)" % [L.name_of(def2, "title"), L.progress_text(int(row2["progress"]), int(row2["target"]))]
+			break
+	mission_label.text = best
+
+func show_toast(message: String, kind: String = "info") -> void:
+	if toast_label == null:
+		return
+	toast_label.text = message
+	var color := UITheme.COL_CREAM
+	if kind == "success":
+		color = UITheme.COL_GREEN
+	elif kind == "error":
+		color = UITheme.COL_RED
+	elif kind == "level":
+		color = UITheme.COL_GOLD
+	toast_label.add_theme_color_override("font_color", color)
+	toast_label.modulate = Color(1, 1, 1, 1)
+	if toast_tween != null and toast_tween.is_valid():
+		toast_tween.kill()
+	toast_tween = create_tween()
+	toast_tween.tween_interval(3.4)
+	toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.6)
+
+func _on_bar_button(key: String) -> void:
+	Audio.play_sfx("click")
+	open_panel(key)
+
+func open_panel(key: String) -> PanelBase:
+	if active_panel != null and active_panel.visible:
+		active_panel.close()
+	var panel: PanelBase = panels.get(key, null)
+	if panel == null:
+		panel = _make_panel(key)
+		if panel == null:
+			return null
+		panels[key] = panel
+		root.add_child(panel)
+	active_panel = panel
+	panel.open()
+	Audio.play_sfx("menu_open")
+	return panel
+
+func _make_panel(key: String) -> PanelBase:
+	match key:
+		"recipes":
+			var p := RecipeBookPanel.new()
+			p.setup_panel("recipe_book_title")
+			return p
+		"missions":
+			var p2 := MissionsPanel.new()
+			p2.setup_panel("missions_title")
+			return p2
+		"orders":
+			var po := OrdersPanel.new()
+			po.setup_panel("orders_title")
+			return po
+		"shop":
+			var p3 := ShopPanel.new()
+			p3.setup_panel("shop_title")
+			p3.hud = self
+			return p3
+		"inventory":
+			var p4 := InventoryPanel.new()
+			p4.setup_panel("inventory_title")
+			return p4
+		"staff":
+			var p6 := StaffPanel.new()
+			p6.setup_panel("staff_title")
+			return p6
+		"expansion":
+			var p7 := ExpansionPanel.new()
+			p7.setup_panel("expansion_title")
+			return p7
+		"settings":
+			var p5 := SettingsPanel.new()
+			p5.setup_panel("settings_title")
+			return p5
+	return null
+
+func open_cooking(station: Station) -> void:
+	if station == null:
+		return
+	var panel := CookingPanel.new()
+	panel.station = station
+	panel.setup_panel("station_title")
+	root.add_child(panel)
+	panel.open()
+	active_panel = panel
+
+func _on_placement_mode(mode: int, item_id: String) -> void:
+	placement_bar.visible = mode != PlacementController.Mode.NONE
+	remove_button.visible = mode == PlacementController.Mode.NONE
+	if store_button != null:
+		store_button.visible = mode == PlacementController.Mode.NONE
+	if cafe != null and cafe.placement != null:
+		pass
+	if mode != PlacementController.Mode.NONE:
+		show_toast(L.t("place_hint"), "info")
+
+func _on_rotate() -> void:
+	if cafe != null and cafe.placement != null:
+		cafe.placement.rotate_ghost()
+		Audio.play_sfx("click")
+
+func _on_remove() -> void:
+	if cafe == null:
+		return
+	var uid: int = int(cafe.get("selected_uid"))
+	if uid > 0 and cafe.placement != null:
+		cafe.placement.remove_item(uid)
+		cafe.clear_selection()
+
+func _on_store() -> void:
+	if cafe == null:
+		return
+	var uid: int = int(cafe.get("selected_uid"))
+	if uid > 0 and Expand.store_item(uid):
+		Audio.play_sfx("click")
+		cafe.clear_selection()
+
+func _on_cancel_placement() -> void:
+	if cafe != null and cafe.placement != null:
+		cafe.placement.cancel()

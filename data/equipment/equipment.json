@@ -1,0 +1,147 @@
+{
+ "note": "تعريف محطات العمل. الوصفة ترتبط بمحطة عبر الحقل station. max_level/speed_per_level/upgrade_cost_base بتحكم التطوير، وaccepts/display_slots بيحكموا كاونترات العرض.",
+ "items": [
+  {
+   "id": "stove",
+   "name_ar": "موقد",
+   "name_en": "Stove",
+   "station_type": "stove",
+   "queue_size": 2,
+   "accepts": [
+    "food_egyptian",
+    "world_food"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 320
+  },
+  {
+   "id": "drinks_machine",
+   "name_ar": "آلة مشروبات",
+   "name_en": "Drinks machine",
+   "station_type": "drinks_machine",
+   "queue_size": 2,
+   "accepts": [
+    "drinks_egyptian",
+    "world_drinks"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 300
+  },
+  {
+   "id": "counter",
+   "name_ar": "كاونتر عرض",
+   "name_en": "Display counter",
+   "station_type": "counter",
+   "queue_size": 0,
+   "accepts": [
+    "food_egyptian",
+    "fried",
+    "grilled",
+    "world_food"
+   ],
+   "display_slots": 6
+  },
+  {
+   "id": "fridge",
+   "name_ar": "تلاجة",
+   "name_en": "Fridge",
+   "station_type": "fridge",
+   "queue_size": 0,
+   "accepts": []
+  },
+  {
+   "id": "cashier",
+   "name_ar": "كاشير",
+   "name_en": "Cashier",
+   "station_type": "cashier",
+   "queue_size": 0,
+   "accepts": []
+  },
+  {
+   "id": "oven",
+   "name_ar": "فرن",
+   "name_en": "Oven",
+   "station_type": "oven",
+   "queue_size": 2,
+   "accepts": [
+    "bakery",
+    "sweets"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 380
+  },
+  {
+   "id": "fryer",
+   "name_ar": "قلاية",
+   "name_en": "Fryer",
+   "station_type": "fryer",
+   "queue_size": 2,
+   "accepts": [
+    "fried"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 300
+  },
+  {
+   "id": "grill",
+   "name_ar": "شواية",
+   "name_en": "Grill",
+   "station_type": "grill",
+   "queue_size": 2,
+   "accepts": [
+    "grilled"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 360
+  },
+  {
+   "id": "juicer",
+   "name_ar": "عصارة",
+   "name_en": "Juicer",
+   "station_type": "juicer",
+   "queue_size": 2,
+   "accepts": [
+    "juices"
+   ],
+   "max_level": 3,
+   "speed_per_level": 0.12,
+   "capacity_at_max": 1,
+   "upgrade_cost_base": 280
+  },
+  {
+   "id": "counter_drinks",
+   "name_ar": "كاونتر مشروبات",
+   "name_en": "Drinks counter",
+   "station_type": "counter_drinks",
+   "queue_size": 0,
+   "accepts": [
+    "drinks_egyptian",
+    "juices",
+    "world_drinks"
+   ],
+   "display_slots": 8
+  },
+  {
+   "id": "counter_sweets",
+   "name_ar": "كاونتر حلويات",
+   "name_en": "Sweets counter",
+   "station_type": "counter_sweets",
+   "queue_size": 0,
+   "accepts": [
+    "sweets",
+    "bakery"
+   ],
+   "display_slots": 6
+  }
+ ]
+}

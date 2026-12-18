@@ -1,0 +1,91 @@
+class_name PanelBase
+extends Control
+## أساس كل النوافذ المنبثقة: خلفية معتمة، عنوان، زر قفل، ومحتوى بيسكرول.
+## Base for every popup panel: dim overlay, header, close button, scrolling body.
+
+var title_key: String = ""
+var title_label: Label = null
+var content: VBoxContainer = null
+var scroll: ScrollContainer = null
+var panel: PanelContainer = null
+
+func setup_panel(new_title_key: String) -> void:
+	title_key = new_title_key
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layout_direction = L.layout_direction()
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	theme = UITheme.build()
+
+	var overlay := ColorRect.new()
+	overlay.color = Color(0, 0, 0, 0.50)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(overlay)
+
+	# في وضع العرض النوافذ بتبقى لوحة جانبية على اليمين (جهة البداية في RTL)
+	var margin := MarginContainer.new()
+	margin.name = "Sheet"
+	margin.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	margin.anchor_bottom = 1.0
+	var view_w: float = get_viewport_rect().size.x
+	var sheet_w: float = clampf(view_w * 0.56, 560.0, 760.0)
+	margin.offset_left = 14.0
+	margin.offset_right = 14.0 + sheet_w
+	# اللوحة تبدأ تحت الشريط العلوي: عداد الفلوس مايتغطّاش أبدًا
+	margin.offset_top = 84.0
+	margin.offset_bottom = -14.0
+	add_child(margin)
+
+	panel = PanelContainer.new()
+	margin.add_child(panel)
+
+	var body := UITheme.vbox(12)
+	panel.add_child(body)
+
+	var header := UITheme.hbox(10)
+	body.add_child(header)
+
+	title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_GOLD)
+	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title_label)
+
+	var close_btn := UITheme.icon_button("res://assets/art/ui/icon_close.png", L.t("close"), 54)
+	close_btn.custom_minimum_size = Vector2(120, 54)
+	close_btn.pressed.connect(close)
+	header.add_child(close_btn)
+
+	var sep := HSeparator.new()
+	body.add_child(sep)
+
+	scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+
+	content = UITheme.vbox(10)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+
+	visible = false
+
+func open() -> void:
+	visible = true
+	_refresh()
+
+func close() -> void:
+	visible = false
+
+func _refresh() -> void:
+	if content == null:
+		return
+	for child in content.get_children():
+		child.queue_free()
+	if title_label != null:
+		title_label.text = L.t(title_key)
+	build_content()
+
+## كل نافذة بتعيد تعريف الدالة دي.
+func build_content() -> void:
+	pass

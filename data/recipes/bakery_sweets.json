@@ -1,0 +1,336 @@
+{
+ "note": "الفرن: مخبوزات وحلويات مصرية.",
+ "items": [
+  {
+   "id": "feteer_meshaltet",
+   "name_ar": "فطير مشلتت",
+   "name_en": "Feteer meshaltet",
+   "category": "bakery",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_feteer_meshaltet.png",
+   "prep_time": 30.0,
+   "sell_price": 80,
+   "cost": 20,
+   "unlock_level": 2,
+   "ingredients": {
+    "flour": 2,
+    "cooking_oil": 2,
+    "honey": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 20,
+   "eat_time": 13.0,
+   "tags": [
+    "bakery"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "basbousa",
+   "name_ar": "بسبوسة",
+   "name_en": "Basbousa",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_basbousa.png",
+   "prep_time": 26.0,
+   "sell_price": 65,
+   "cost": 5,
+   "unlock_level": 2,
+   "ingredients": {
+    "semolina": 2,
+    "coconut": 1,
+    "sugar": 2,
+    "milk": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 16,
+   "eat_time": 12.0,
+   "tags": [
+    "sweets"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kunafa",
+   "name_ar": "كنافة",
+   "name_en": "Kunafa",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_kunafa.png",
+   "prep_time": 32.0,
+   "sell_price": 90,
+   "cost": 18,
+   "unlock_level": 4,
+   "ingredients": {
+    "kunafa": 2,
+    "sugar": 2,
+    "milk": 1,
+    "coconut": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 22,
+   "eat_time": 14.0,
+   "tags": [
+    "sweets"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "om_ali",
+   "name_ar": "أم علي",
+   "name_en": "Om Ali",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_om_ali.png",
+   "prep_time": 28.0,
+   "sell_price": 65,
+   "cost": 4,
+   "unlock_level": 3,
+   "ingredients": {
+    "milk": 2,
+    "bread": 2,
+    "coconut": 1,
+    "sugar": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 16,
+   "eat_time": 13.0,
+   "tags": [
+    "sweets"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kataief",
+   "name_ar": "قطايف",
+   "name_en": "Kataief",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_kataief.png",
+   "prep_time": 30.0,
+   "sell_price": 70,
+   "cost": 6,
+   "unlock_level": 4,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 2,
+    "cheese": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 18,
+   "eat_time": 13.0,
+   "tags": [
+    "sweets"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "rice_milk",
+   "name_ar": "أرز بلبن",
+   "name_en": "Rice pudding",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_rice_milk.png",
+   "prep_time": 24.0,
+   "sell_price": 55,
+   "cost": 12,
+   "unlock_level": 3,
+   "ingredients": {
+    "rice": 1,
+    "milk": 2,
+    "sugar": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 15,
+   "eat_time": 11.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "muhalabeya",
+   "name_ar": "مهلبية",
+   "name_en": "Muhalabeya",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_muhalabeya.png",
+   "prep_time": 20.0,
+   "sell_price": 50,
+   "cost": 10,
+   "unlock_level": 3,
+   "ingredients": {
+    "milk": 2,
+    "sugar": 1,
+    "flour": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 14,
+   "eat_time": 10.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "zalabya",
+   "name_ar": "زلابية",
+   "name_en": "Zalabya",
+   "category": "sweets",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_zalabya.png",
+   "prep_time": 18.0,
+   "sell_price": 45,
+   "cost": 9,
+   "unlock_level": 4,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 2,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 14,
+   "eat_time": 10.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "balah_el_sham",
+   "name_ar": "بلح الشام",
+   "name_en": "Balah el sham",
+   "category": "sweets",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_balah_el_sham.png",
+   "prep_time": 20.0,
+   "sell_price": 50,
+   "cost": 11,
+   "unlock_level": 4,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 2,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 15,
+   "eat_time": 10.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kahk",
+   "name_ar": "كحك",
+   "name_en": "Kahk",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_kahk.png",
+   "prep_time": 26.0,
+   "sell_price": 60,
+   "cost": 14,
+   "unlock_level": 5,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 1,
+    "honey": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 4,
+   "xp": 17,
+   "eat_time": 11.0,
+   "tags": [
+    "sweet",
+    "eid"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "ghorayeba",
+   "name_ar": "غريبة",
+   "name_en": "Ghorayeba",
+   "category": "sweets",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_ghorayeba.png",
+   "prep_time": 24.0,
+   "sell_price": 55,
+   "cost": 12,
+   "unlock_level": 5,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 4,
+   "xp": 16,
+   "eat_time": 11.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "meshabek",
+   "name_ar": "مشبك",
+   "name_en": "Meshabek",
+   "category": "sweets",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_meshabek.png",
+   "prep_time": 20.0,
+   "sell_price": 50,
+   "cost": 11,
+   "unlock_level": 6,
+   "ingredients": {
+    "flour": 2,
+    "sugar": 2,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 16,
+   "eat_time": 10.0,
+   "tags": [
+    "sweet"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "feteer_halw",
+   "name_ar": "فطير حلو",
+   "name_en": "Sweet feteer",
+   "category": "bakery",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_feteer_halw.png",
+   "prep_time": 30.0,
+   "sell_price": 85,
+   "cost": 20,
+   "unlock_level": 6,
+   "ingredients": {
+    "flour": 2,
+    "honey": 2,
+    "milk": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 20,
+   "eat_time": 13.0,
+   "tags": [
+    "bakery",
+    "sweet"
+   ],
+   "status": "implemented"
+  }
+ ]
+}

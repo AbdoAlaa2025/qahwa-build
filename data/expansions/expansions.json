@@ -1,0 +1,51 @@
+{
+ "note": "توسعات القهوة وأشكال الأرضية. الأرقام كلها هنا: المقاس والمساحة والسعر ومستوى الفتح.",
+ "expansions": [
+  {
+   "id": "expand_a",
+   "name_ar": "توسعة الصالة",
+   "name_en": "Hall expansion",
+   "desc_ar": "بتفتح ٣ بلاطات عرض و٢ طول، مكان لطاولات زيادة",
+   "desc_en": "Adds 3 tiles wide and 2 deep",
+   "size": [14, 12],
+   "price": 900,
+   "unlock_level": 2
+  },
+  {
+   "id": "expand_b",
+   "name_ar": "توسعة المطبخ",
+   "name_en": "Kitchen expansion",
+   "desc_ar": "بتوسّع القهوة أكتر لمحطات إضافية",
+   "desc_en": "Bigger room for more stations",
+   "size": [16, 14],
+   "price": 2200,
+   "unlock_level": 5
+  }
+ ],
+ "floors": [
+  {
+   "id": "floor_baladi",
+   "name_ar": "بلاط بلدي",
+   "name_en": "Baladi tiles",
+   "texture": "res://assets/art/tiles/floor_a.png",
+   "price": 0,
+   "unlock_level": 1
+  },
+  {
+   "id": "floor_cement",
+   "name_ar": "أسمنت مخلوط",
+   "name_en": "Mixed cement",
+   "texture": "res://assets/art/tiles/floor_b.png",
+   "price": 0,
+   "unlock_level": 1
+  },
+  {
+   "id": "floor_nubi",
+   "name_ar": "بلاط نوبي",
+   "name_en": "Nubian tiles",
+   "texture": "res://assets/art/tiles/floor_c.png",
+   "price": 260,
+   "unlock_level": 3
+  }
+ ]
+}

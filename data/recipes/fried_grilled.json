@@ -1,0 +1,395 @@
+{
+ "note": "القلاية والشواية: أكلات مقلية ومشويات بمحطاتها.",
+ "items": [
+  {
+   "id": "fries",
+   "name_ar": "بطاطس مقلية",
+   "name_en": "Fries",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_fries.png",
+   "prep_time": 14.0,
+   "sell_price": 40,
+   "cost": 6,
+   "unlock_level": 1,
+   "ingredients": {
+    "potato": 2,
+    "cooking_oil": 2,
+    "salt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 10,
+   "eat_time": 9.0,
+   "tags": [
+    "snack"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "sausage_skillet",
+   "name_ar": "سجق",
+   "name_en": "Sausage skillet",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_sausage_skillet.png",
+   "prep_time": 18.0,
+   "sell_price": 70,
+   "cost": 21,
+   "unlock_level": 2,
+   "ingredients": {
+    "sausage": 2,
+    "tomato": 1,
+    "green_pepper": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 18,
+   "eat_time": 12.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kebda_iskandarani",
+   "name_ar": "كبدة إسكندراني",
+   "name_en": "Alexandrian liver",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_kebda_iskandarani.png",
+   "prep_time": 20.0,
+   "sell_price": 70,
+   "cost": 22,
+   "unlock_level": 3,
+   "ingredients": {
+    "liver": 2,
+    "green_pepper": 1,
+    "garlic": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 18,
+   "eat_time": 12.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kofta",
+   "name_ar": "كفتة",
+   "name_en": "Kofta",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_kofta.png",
+   "prep_time": 26.0,
+   "sell_price": 95,
+   "cost": 24,
+   "unlock_level": 2,
+   "ingredients": {
+    "meat": 2,
+    "onion": 1,
+    "salt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 24,
+   "eat_time": 14.0,
+   "tags": [
+    "grill"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "shish_tawook",
+   "name_ar": "شيش طاووق",
+   "name_en": "Shish tawook",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_shish_tawook.png",
+   "prep_time": 28.0,
+   "sell_price": 90,
+   "cost": 19,
+   "unlock_level": 3,
+   "ingredients": {
+    "chicken": 2,
+    "lemon": 1,
+    "garlic": 1,
+    "yogurt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 22,
+   "eat_time": 14.0,
+   "tags": [
+    "grill"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "grilled_chicken",
+   "name_ar": "فراخ مشوية",
+   "name_en": "Grilled chicken",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_grilled_chicken.png",
+   "prep_time": 34.0,
+   "sell_price": 110,
+   "cost": 27,
+   "unlock_level": 4,
+   "ingredients": {
+    "chicken": 3,
+    "lemon": 1,
+    "salt": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 28,
+   "eat_time": 16.0,
+   "tags": [
+    "grill"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "mombar",
+   "name_ar": "ممبار",
+   "name_en": "Mombar",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_mombar.png",
+   "prep_time": 22.0,
+   "sell_price": 80,
+   "cost": 24,
+   "unlock_level": 6,
+   "ingredients": {
+    "sausage": 1,
+    "rice": 1,
+    "garlic": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 20,
+   "eat_time": 13.0,
+   "tags": [
+    "fried"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "sogo2",
+   "name_ar": "سجق شرقي",
+   "name_en": "Oriental sausage",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_sogo2.png",
+   "prep_time": 20.0,
+   "sell_price": 85,
+   "cost": 26,
+   "unlock_level": 6,
+   "ingredients": {
+    "sausage": 2,
+    "tomato": 1,
+    "green_pepper": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 20,
+   "eat_time": 13.0,
+   "tags": [
+    "fried"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "kebda_ghannam",
+   "name_ar": "كبدة غنم",
+   "name_en": "Lamb liver",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_kebda_ghannam.png",
+   "prep_time": 22.0,
+   "sell_price": 95,
+   "cost": 30,
+   "unlock_level": 5,
+   "ingredients": {
+    "liver": 2,
+    "green_pepper": 1,
+    "garlic": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 22,
+   "eat_time": 13.0,
+   "tags": [
+    "fried"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "shish_barbeque",
+   "name_ar": "شيش بربكيو",
+   "name_en": "Shish barbecue",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_shish_barbeque.png",
+   "prep_time": 30.0,
+   "sell_price": 120,
+   "cost": 36,
+   "unlock_level": 6,
+   "ingredients": {
+    "meat": 2,
+    "onion": 1,
+    "green_pepper": 1,
+    "salt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 26,
+   "eat_time": 15.0,
+   "tags": [
+    "grill"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "sandwich_shawarma",
+   "name_ar": "شاورما",
+   "name_en": "Shawarma",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_sandwich_shawarma.png",
+   "prep_time": 20.0,
+   "sell_price": 75,
+   "cost": 22,
+   "unlock_level": 4,
+   "ingredients": {
+    "chicken": 2,
+    "bread": 1,
+    "garlic": 1,
+    "tomato": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 19,
+   "eat_time": 11.0,
+   "tags": [
+    "sandwich"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "burger_beef",
+   "name_ar": "برجر لحمة",
+   "name_en": "Beef burger",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_burger_beef.png",
+   "prep_time": 22.0,
+   "sell_price": 90,
+   "cost": 26,
+   "unlock_level": 5,
+   "ingredients": {
+    "meat": 2,
+    "bread": 1,
+    "cheese": 1,
+    "tomato": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 21,
+   "eat_time": 12.0,
+   "tags": [
+    "sandwich"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "chicken_burger",
+   "name_ar": "برجر فراخ",
+   "name_en": "Chicken burger",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_chicken_burger.png",
+   "prep_time": 22.0,
+   "sell_price": 80,
+   "cost": 22,
+   "unlock_level": 5,
+   "ingredients": {
+    "chicken": 2,
+    "bread": 1,
+    "cheese": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 20,
+   "eat_time": 12.0,
+   "tags": [
+    "sandwich"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "samak_mashwi",
+   "name_ar": "سمك مشوي",
+   "name_en": "Grilled fish",
+   "category": "grilled",
+   "station": "grill",
+   "icon": "res://assets/art/ui/dish_samak_mashwi.png",
+   "prep_time": 34.0,
+   "sell_price": 135,
+   "cost": 42,
+   "unlock_level": 6,
+   "ingredients": {
+    "fish": 2,
+    "lemon": 1,
+    "garlic": 1,
+    "salt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 29,
+   "eat_time": 15.0,
+   "tags": [
+    "grill",
+    "fish"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "shrimp",
+   "name_ar": "جمبري",
+   "name_en": "Fried shrimp",
+   "category": "fried",
+   "station": "fryer",
+   "icon": "res://assets/art/ui/dish_shrimp.png",
+   "prep_time": 26.0,
+   "sell_price": 150,
+   "cost": 50,
+   "unlock_level": 6,
+   "ingredients": {
+    "shrimp": 2,
+    "flour": 1,
+    "lemon": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 32,
+   "eat_time": 14.0,
+   "tags": [
+    "fried",
+    "fish"
+   ],
+   "status": "implemented"
+  }
+ ]
+}

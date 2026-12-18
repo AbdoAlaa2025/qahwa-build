@@ -1,0 +1,20 @@
+{
+ "config_version": 1,
+ "starting_gold": 300,
+ "starting_gems": 5,
+ "starting_level": 1,
+ "autosave_interval_sec": 30,
+ "max_customers": 4,
+ "spawn_min_sec": 9.0,
+ "spawn_max_sec": 16.0,
+ "customer_walk_speed": 92.0,
+ "default_locale": "ar",
+ "supported_locales": [
+  "ar",
+  "en"
+ ],
+ "grid_width": 11,
+ "grid_height": 10,
+ "cafe_name_ar": "قهوة المصريين",
+ "cafe_name_en": "Qahwet El Masryeen"
+}

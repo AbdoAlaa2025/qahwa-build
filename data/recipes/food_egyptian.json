@@ -1,0 +1,451 @@
+{
+ "note": "أكلات مصرية قابلة للتشغيل. كل وصفة لها محطة ومكونات من ingredients.json.",
+ "items": [
+  {
+   "id": "foul_medames",
+   "name_ar": "فول مدمس",
+   "name_en": "Foul medames",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_foul.png",
+   "prep_time": 18.0,
+   "sell_price": 45,
+   "cost": 4,
+   "unlock_level": 1,
+   "ingredients": {
+    "fava_beans": 1,
+    "cooking_oil": 1,
+    "onion": 1,
+    "bread": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 11,
+   "eat_time": 12.0,
+   "tags": [
+    "breakfast"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "taameya",
+   "name_ar": "طعمية",
+   "name_en": "Taameya",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_taameya.png",
+   "prep_time": 22.0,
+   "sell_price": 45,
+   "cost": 3,
+   "unlock_level": 1,
+   "ingredients": {
+    "taameya_mix": 1,
+    "cooking_oil": 1,
+    "bread": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 11,
+   "eat_time": 12.0,
+   "tags": [
+    "breakfast"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "koshary",
+   "name_ar": "كشري",
+   "name_en": "Koshary",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_koshary.png",
+   "prep_time": 30.0,
+   "sell_price": 60,
+   "cost": 6,
+   "unlock_level": 2,
+   "ingredients": {
+    "rice": 1,
+    "pasta": 1,
+    "onion": 1,
+    "cooking_oil": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 15,
+   "eat_time": 16.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "shakshuka",
+   "name_ar": "شكشوكة",
+   "name_en": "Shakshuka",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_shakshuka.png",
+   "prep_time": 20.0,
+   "sell_price": 50,
+   "cost": 5,
+   "unlock_level": 1,
+   "ingredients": {
+    "eggs": 2,
+    "tomato": 2,
+    "onion": 1,
+    "cooking_oil": 1,
+    "bread": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 12,
+   "eat_time": 12.0,
+   "tags": [
+    "breakfast"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "moussaka",
+   "name_ar": "مسقعة",
+   "name_en": "Moussaka",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_moussaka.png",
+   "prep_time": 26.0,
+   "sell_price": 55,
+   "cost": 7,
+   "unlock_level": 2,
+   "ingredients": {
+    "eggplant": 2,
+    "tomato": 2,
+    "cooking_oil": 1,
+    "garlic": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 14,
+   "eat_time": 14.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "mahshi",
+   "name_ar": "محشي",
+   "name_en": "Mahshi",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_mahshi.png",
+   "prep_time": 34.0,
+   "sell_price": 65,
+   "cost": 8,
+   "unlock_level": 3,
+   "ingredients": {
+    "rice": 2,
+    "tomato": 1,
+    "onion": 1,
+    "cooking_oil": 1,
+    "green_pepper": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 16,
+   "eat_time": 16.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "molokhia",
+   "name_ar": "ملوخية",
+   "name_en": "Molokhia",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_molokhia.png",
+   "prep_time": 24.0,
+   "sell_price": 60,
+   "cost": 9,
+   "unlock_level": 2,
+   "ingredients": {
+    "molokhia": 2,
+    "garlic": 1,
+    "cooking_oil": 1,
+    "bread": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 15,
+   "eat_time": 14.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "lentil_soup",
+   "name_ar": "شوربة عدس",
+   "name_en": "Lentil soup",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_lentil_soup.png",
+   "prep_time": 18.0,
+   "sell_price": 50,
+   "cost": 6,
+   "unlock_level": 1,
+   "ingredients": {
+    "lentils": 2,
+    "onion": 1,
+    "cooking_oil": 1,
+    "lemon": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 12,
+   "eat_time": 10.0,
+   "tags": [
+    "breakfast"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "hawawshi",
+   "name_ar": "حواوشي",
+   "name_en": "Hawawshi",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_hawawshi.png",
+   "prep_time": 28.0,
+   "sell_price": 85,
+   "cost": 25,
+   "unlock_level": 3,
+   "ingredients": {
+    "meat": 2,
+    "bread": 2,
+    "onion": 1,
+    "green_pepper": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 21,
+   "eat_time": 13.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "fattah",
+   "name_ar": "فتة",
+   "name_en": "Fattah",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_fattah.png",
+   "prep_time": 30.0,
+   "sell_price": 90,
+   "cost": 26,
+   "unlock_level": 4,
+   "ingredients": {
+    "bread": 2,
+    "meat": 2,
+    "rice": 1,
+    "garlic": 1,
+    "yogurt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 22,
+   "eat_time": 16.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "macarona_bechamel",
+   "name_ar": "مكرونة بشاميل",
+   "name_en": "Macarona bechamel",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_macarona_bechamel.png",
+   "prep_time": 32.0,
+   "sell_price": 80,
+   "cost": 19,
+   "unlock_level": 4,
+   "ingredients": {
+    "pasta": 2,
+    "milk": 2,
+    "flour": 1,
+    "cheese": 1,
+    "meat": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 20,
+   "eat_time": 15.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "molokhia_farkha",
+   "name_ar": "ملوخية بالفراخ",
+   "name_en": "Molokhia with chicken",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_molokhia_farkha.png",
+   "prep_time": 34.0,
+   "sell_price": 95,
+   "cost": 26,
+   "unlock_level": 5,
+   "ingredients": {
+    "molokhia": 2,
+    "chicken": 1,
+    "garlic": 1,
+    "rice": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 22,
+   "eat_time": 15.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "fatta_lahma",
+   "name_ar": "فتة لحمة",
+   "name_en": "Fatta with meat",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_fatta_lahma.png",
+   "prep_time": 38.0,
+   "sell_price": 130,
+   "cost": 38,
+   "unlock_level": 6,
+   "ingredients": {
+    "meat": 2,
+    "rice": 1,
+    "bread": 1,
+    "garlic": 1,
+    "yogurt": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 28,
+   "eat_time": 16.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "rukak",
+   "name_ar": "رقاق",
+   "name_en": "Rukak",
+   "category": "food_egyptian",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_rukak.png",
+   "prep_time": 30.0,
+   "sell_price": 85,
+   "cost": 22,
+   "unlock_level": 5,
+   "ingredients": {
+    "flour": 2,
+    "meat": 1,
+    "onion": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 20,
+   "eat_time": 14.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "batates_beshbesh",
+   "name_ar": "بطاطس بالبشاميل",
+   "name_en": "Potato bechamel",
+   "category": "food_egyptian",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_batates_beshbesh.png",
+   "prep_time": 34.0,
+   "sell_price": 90,
+   "cost": 24,
+   "unlock_level": 6,
+   "ingredients": {
+    "potato": 2,
+    "milk": 1,
+    "cheese": 1,
+    "flour": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 3,
+   "xp": 21,
+   "eat_time": 15.0,
+   "tags": [
+    "main"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "hamam_mahshi",
+   "name_ar": "حمام محشي",
+   "name_en": "Stuffed pigeon",
+   "category": "food_egyptian",
+   "station": "oven",
+   "icon": "res://assets/art/ui/dish_hamam_mahshi.png",
+   "prep_time": 42.0,
+   "sell_price": 150,
+   "cost": 46,
+   "unlock_level": 6,
+   "ingredients": {
+    "chicken": 2,
+    "rice": 1,
+    "onion": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 32,
+   "eat_time": 16.0,
+   "tags": [
+    "main",
+    "fancy"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "samak_sayed",
+   "name_ar": "سمك سيد",
+   "name_en": "Sayyadiya fish",
+   "category": "food_egyptian",
+   "station": "stove",
+   "icon": "res://assets/art/ui/dish_samak_sayed.png",
+   "prep_time": 38.0,
+   "sell_price": 140,
+   "cost": 44,
+   "unlock_level": 6,
+   "ingredients": {
+    "fish": 2,
+    "rice": 1,
+    "onion": 1,
+    "garlic": 1
+   },
+   "output_qty": 1,
+   "shelf_life": 2,
+   "xp": 30,
+   "eat_time": 16.0,
+   "tags": [
+    "main",
+    "fish"
+   ],
+   "status": "implemented"
+  }
+ ]
+}

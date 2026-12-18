@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- المسار اللي بيتحط فيه الـAPK المنزّل: user://updates -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="qahwa_updates" path="updates/" />
+    <cache-path name="qahwa_cache" path="updates/" />
+</paths>

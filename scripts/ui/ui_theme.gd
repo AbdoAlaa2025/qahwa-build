@@ -1,0 +1,160 @@
+class_name UITheme
+extends RefCounted
+## ثيم الواجهة: خط عربي (Almarai وCairo احتياطي)، ألوان القهوة، وأزرار كبيرة تتناسب مع اللمس.
+## Shared theme: Arabic font, cafe palette, touch-sized controls.
+
+const FONT_PATH := "res://assets/fonts/Almarai-Regular.ttf"
+## Cairo احتياطي: بيتستخدم لأي حرف مش موجود في Almarai (فحص التغطية قال مفيش،
+## بس بنسيبه شبكة أمان لأي نص جديد يدخل بعدين).
+const FALLBACK_PATH := "res://assets/fonts/Cairo-Variable.ttf"
+## وزن الخط: ٤٠٠ (الافتراضي) بيخلي نقط الحروف الصغيرة (ب/ج/خ) تتلاشى عند ١٦–٢٢px،
+## فبنستخدم ٥٠٠ — واضح من غير ما يبقى تقيل.
+const FONT_WEIGHT := 500
+const WGHT_TAG := 0x77676874  # "wght"
+
+const COL_BG := Color(0.098, 0.075, 0.059, 1.0)
+const COL_PANEL := Color(0.153, 0.118, 0.090, 0.97)
+const COL_PANEL_LIGHT := Color(0.231, 0.180, 0.137, 1.0)
+const COL_GOLD := Color(0.839, 0.663, 0.329, 1.0)
+const COL_GOLD_DARK := Color(0.596, 0.459, 0.220, 1.0)
+const COL_CREAM := Color(0.965, 0.933, 0.859, 1.0)
+const COL_MUTED := Color(0.722, 0.659, 0.580, 1.0)
+const COL_GREEN := Color(0.451, 0.722, 0.420, 1.0)
+const COL_RED := Color(0.859, 0.420, 0.361, 1.0)
+const COL_TEAL := Color(0.231, 0.471, 0.451, 1.0)
+
+static var _font: Font = null
+static var _theme: Theme = null
+
+static func font() -> Font:
+	if _font == null:
+		if not ResourceLoader.exists(FONT_PATH):
+			return null
+		var base: FontFile = load(FONT_PATH)
+		var fv := FontVariation.new()
+		fv.base_font = base
+		# Almarai خط ثابت الوزن (مش variable) فمفيش محور wght يتظبط، بنستخدم Regular
+		if ResourceLoader.exists(FALLBACK_PATH):
+			var cairo: FontFile = load(FALLBACK_PATH)
+			var cf := FontVariation.new()
+			cf.base_font = cairo
+			cf.variation_opentype = {WGHT_TAG: FONT_WEIGHT}
+			fv.fallbacks = [cf]
+		_font = fv
+	return _font
+
+static func box(color: Color, radius: int = 16, border: int = 0, border_color: Color = COL_GOLD_DARK) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = color
+	sb.corner_radius_top_left = radius
+	sb.corner_radius_top_right = radius
+	sb.corner_radius_bottom_left = radius
+	sb.corner_radius_bottom_right = radius
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	if border > 0:
+		sb.border_width_left = border
+		sb.border_width_right = border
+		sb.border_width_top = border
+		sb.border_width_bottom = border
+		sb.border_color = border_color
+	return sb
+
+static func build() -> Theme:
+	if _theme != null:
+		return _theme
+	var th := Theme.new()
+	th.default_font = font()
+	th.default_font_size = 22
+
+	th.set_color("font_color", "Label", COL_CREAM)
+	th.set_font_size("font_size", "Label", 22)
+
+	th.set_stylebox("normal", "Button", box(COL_PANEL_LIGHT, 14, 1, COL_GOLD_DARK))
+	th.set_stylebox("hover", "Button", box(COL_GOLD, 14))
+	th.set_stylebox("pressed", "Button", box(COL_GOLD_DARK, 14))
+	th.set_stylebox("disabled", "Button", box(Color(0.18, 0.15, 0.13, 0.8), 14))
+	th.set_stylebox("focus", "Button", box(Color(0, 0, 0, 0), 14, 2, COL_GOLD))
+	th.set_color("font_color", "Button", COL_CREAM)
+	th.set_color("font_hover_color", "Button", COL_BG)
+	th.set_color("font_pressed_color", "Button", COL_CREAM)
+	th.set_color("font_disabled_color", "Button", COL_MUTED)
+	th.set_font_size("font_size", "Button", 22)
+
+	th.set_stylebox("panel", "Panel", box(COL_PANEL, 20, 1, COL_GOLD_DARK))
+	th.set_stylebox("panel", "PanelContainer", box(COL_PANEL, 20, 1, COL_GOLD_DARK))
+
+	# مسار شريط الخبرة لازم يبان: الخلفية الغامقة كانت بتختفي في البانل فيبقى شكله إطار فاضي
+	th.set_stylebox("background", "ProgressBar", box(Color(1.0, 0.95, 0.85, 0.16), 8))
+	th.set_stylebox("fill", "ProgressBar", box(COL_GOLD, 8))
+	th.set_color("font_color", "ProgressBar", COL_CREAM)
+
+	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.25), 4))
+	var grab := box(COL_GOLD_DARK, 4)
+	grab.content_margin_left = 3
+	grab.content_margin_right = 3
+	th.set_stylebox("grabber", "VScrollBar", grab)
+	th.set_stylebox("grabber_highlight", "VScrollBar", grab)
+	th.set_stylebox("grabber_pressed", "VScrollBar", grab)
+
+	# خط رفيع بدل الصندوق السميك: الصندوق كان بيتقري كأنه شريط تقدم مليان
+	var sep := StyleBoxLine.new()
+	sep.color = COL_GOLD_DARK
+	sep.thickness = 2
+	th.set_stylebox("separator", "HSeparator", sep)
+	th.set_constant("separation", "HSeparator", 8)
+
+	_theme = th
+	return th
+
+static func label(text: String, size: int = 22, color: Color = COL_CREAM, wrap: bool = false) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	l.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap else TextServer.OVERRUN_TRIM_ELLIPSIS
+	return l
+
+static func button(text: String, min_height: int = 58, size: int = 22) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(0, min_height)
+	b.add_theme_font_size_override("font_size", size)
+	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+## الزرار الأساسي: إطار ودهبي وده اللي اللاعب يدوس عليه في الشاشة.
+static func primary(btn: Button) -> Button:
+	btn.add_theme_stylebox_override("normal", box(Color(0.20, 0.16, 0.10, 1.0), 12, 2, COL_GOLD))
+	btn.add_theme_stylebox_override("hover", box(Color(0.26, 0.21, 0.13, 1.0), 12, 2, COL_GOLD))
+	btn.add_theme_stylebox_override("pressed", box(Color(0.16, 0.13, 0.08, 1.0), 12, 2, COL_GOLD))
+	btn.add_theme_color_override("font_color", COL_GOLD)
+	btn.add_theme_color_override("font_hover_color", COL_GOLD)
+	return btn
+
+static func icon_button(icon_path: String, text: String, min_height: int = 62) -> Button:
+	var b := button(text, min_height, 20)
+	if ResourceLoader.exists(icon_path):
+		b.icon = load(icon_path)
+		b.expand_icon = false
+		b.add_theme_constant_override("icon_max_width", 34)
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return b
+
+static func spacer(height: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, height)
+	return c
+
+static func hbox(separation: int = 10) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", separation)
+	return h
+
+static func vbox(separation: int = 10) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", separation)
+	return v

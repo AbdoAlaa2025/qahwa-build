@@ -1,0 +1,33 @@
+// بناء بلجن التحديث. بيتجمع مع تصدير أندرويد من Godot 4.8.
+// البناء بيحتاج JDK 17 + Android SDK (build-tools 35/36) + تصدير Godot.
+plugins {
+    id 'com.android.library' version '8.13.2'
+}
+
+android {
+    namespace 'com.aladdinadv.qahwetmasryeen.updater'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 23
+        targetSdk 35
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src']
+            manifest.srcFile 'AndroidManifest.xml'
+            res.srcDirs = ['res']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    compileOnly files('libs/godot-lib.4.8.stable.release.aar')
+}

@@ -1,0 +1,8 @@
+{
+ "note": "إعدادات التحديث داخل اللعبة. سيب manifest_url فاضي في نسخة التطوير: اللعبة بتشتغل عادي وبتسكت تمامًا.",
+ "enabled": true,
+ "manifest_url": "https://raw.githubusercontent.com/AbdoAlaa2025/qahwa-releases/main/update_manifest.json",
+ "check_timeout_sec": 10,
+ "download_dir": "user://updates",
+ "release_notes_locale": "ar"
+}

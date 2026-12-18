@@ -1,0 +1,446 @@
+{
+ "note": "كل عنصر أثاث/ديكور: السعر، المساحة، المستوى، والمحطة لو كان جهاز.",
+ "items": [
+  {
+   "id": "table_baladi",
+   "name_ar": "طربيزة بلدي",
+   "name_en": "Baladi table",
+   "type": "table",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 120,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/table.png",
+   "icon": "res://assets/art/furniture/table.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "table_wood",
+   "name_ar": "طربيزة خشب",
+   "name_en": "Wooden table",
+   "type": "table",
+   "category": "furnishing",
+   "style": "كلاسيكي",
+   "price": 260,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 2,
+   "sprite": "res://assets/art/furniture/table.png",
+   "icon": "res://assets/art/furniture/table.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "chair_straw",
+   "name_ar": "كرسي قش",
+   "name_en": "Straw chair",
+   "type": "chair",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 45,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 1,
+   "blocks": true,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/chair.png",
+   "icon": "res://assets/art/furniture/chair.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "chair_wood",
+   "name_ar": "كرسي خشب",
+   "name_en": "Wooden chair",
+   "type": "chair",
+   "category": "furnishing",
+   "style": "كلاسيكي",
+   "price": 80,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 1,
+   "blocks": true,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 2,
+   "sprite": "res://assets/art/furniture/chair.png",
+   "icon": "res://assets/art/furniture/chair.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "counter_display",
+   "name_ar": "كاونتر عرض",
+   "name_en": "Display counter",
+   "type": "counter",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 300,
+   "footprint": [
+    2,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "counter",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/counter.png",
+   "icon": "res://assets/art/furniture/counter.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "stove_basic",
+   "name_ar": "موقد بلدي",
+   "name_en": "Baladi stove",
+   "type": "stove",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 400,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "stove",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/stove.png",
+   "icon": "res://assets/art/furniture/stove.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "drinks_machine",
+   "name_ar": "آلة مشروبات",
+   "name_en": "Drinks machine",
+   "type": "drinks_machine",
+   "category": "furnishing",
+   "style": "مودرن",
+   "price": 450,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "drinks_machine",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/drinks_machine.png",
+   "icon": "res://assets/art/furniture/drinks_machine.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "fridge_old",
+   "name_ar": "تلاجة",
+   "name_en": "Fridge",
+   "type": "fridge",
+   "category": "furnishing",
+   "style": "مودرن",
+   "price": 350,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "fridge",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/fridge.png",
+   "icon": "res://assets/art/furniture/fridge.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "cashier_desk",
+   "name_ar": "كاشير",
+   "name_en": "Cashier desk",
+   "type": "cashier",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 500,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "cashier",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/cashier.png",
+   "icon": "res://assets/art/furniture/cashier.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "shelf_wood",
+   "name_ar": "رف خشب",
+   "name_en": "Wooden shelf",
+   "type": "shelf",
+   "category": "furnishing",
+   "style": "ريفي",
+   "price": 150,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/shelf.png",
+   "icon": "res://assets/art/furniture/shelf.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "plant_pot",
+   "name_ar": "نبات",
+   "name_en": "Potted plant",
+   "type": "plant",
+   "category": "decor",
+   "style": "ريفي",
+   "price": 60,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/plant.png",
+   "icon": "res://assets/art/furniture/plant.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "rug_baladi",
+   "name_ar": "سجادة بلدي",
+   "name_en": "Baladi rug",
+   "type": "rug",
+   "category": "decor",
+   "style": "شعبي مصري",
+   "price": 90,
+   "footprint": [
+    2,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/rug.png",
+   "icon": "res://assets/art/furniture/rug.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "poster_iskandarani",
+   "name_ar": "لوحة إسكندراني",
+   "name_en": "Alexandria poster",
+   "type": "poster",
+   "category": "decor",
+   "style": "إسكندراني",
+   "price": 110,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/poster_qahwa.png",
+   "icon": "res://assets/art/furniture/poster.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "rug_nubi",
+   "name_ar": "سجادة نوبية",
+   "name_en": "Nubian rug",
+   "type": "rug",
+   "category": "decor",
+   "style": "نوبي",
+   "price": 140,
+   "footprint": [
+    2,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 2,
+   "sprite": "res://assets/art/furniture/rug.png",
+   "icon": "res://assets/art/furniture/rug.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "poster_nubi",
+   "name_ar": "لوحة نوبية",
+   "name_en": "Nubian poster",
+   "type": "poster",
+   "category": "decor",
+   "style": "نوبي",
+   "price": 120,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": false,
+   "station": "",
+   "unlock_level": 3,
+   "sprite": "res://assets/art/furniture/poster_qahwa.png",
+   "icon": "res://assets/art/furniture/poster.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "oven_baladi",
+   "name_ar": "فرن بلدي",
+   "name_en": "Baladi oven",
+   "type": "oven",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 520,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "oven",
+   "unlock_level": 2,
+   "sprite": "res://assets/art/furniture/oven.png",
+   "icon": "res://assets/art/furniture/oven.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "fryer_baladi",
+   "name_ar": "قلاية",
+   "name_en": "Fryer",
+   "type": "fryer",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 380,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "fryer",
+   "unlock_level": 2,
+   "sprite": "res://assets/art/furniture/fryer.png",
+   "icon": "res://assets/art/furniture/fryer.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "grill_charcoal",
+   "name_ar": "شواية فحم",
+   "name_en": "Charcoal grill",
+   "type": "grill",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 480,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "grill",
+   "unlock_level": 3,
+   "sprite": "res://assets/art/furniture/grill.png",
+   "icon": "res://assets/art/furniture/grill.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "juicer_machine",
+   "name_ar": "عصارة",
+   "name_en": "Juicer",
+   "type": "juicer",
+   "category": "furnishing",
+   "style": "مودرن",
+   "price": 320,
+   "footprint": [
+    1,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "juicer",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/juicer.png",
+   "icon": "res://assets/art/furniture/juicer.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "counter_drinks",
+   "name_ar": "كاونتر مشروبات",
+   "name_en": "Drinks counter",
+   "type": "counter",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 340,
+   "footprint": [
+    2,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "counter_drinks",
+   "unlock_level": 1,
+   "sprite": "res://assets/art/furniture/counter_drinks.png",
+   "icon": "res://assets/art/furniture/counter_drinks.png",
+   "refund_ratio": 0.5
+  },
+  {
+   "id": "counter_sweets",
+   "name_ar": "كاونتر حلويات",
+   "name_en": "Sweets counter",
+   "type": "counter",
+   "category": "furnishing",
+   "style": "شعبي مصري",
+   "price": 380,
+   "footprint": [
+    2,
+    1
+   ],
+   "seats": 0,
+   "blocks": false,
+   "is_station": true,
+   "station": "counter_sweets",
+   "unlock_level": 3,
+   "sprite": "res://assets/art/furniture/counter_sweets.png",
+   "icon": "res://assets/art/furniture/counter_sweets.png",
+   "refund_ratio": 0.5
+  }
+ ]
+}

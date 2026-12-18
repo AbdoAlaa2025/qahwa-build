@@ -1,0 +1,22 @@
+# Godot
+.godot/
+build/
+*.tmp
+export_credentials.cfg
+
+# لا يوجد أي مفتاح توقيع أو كلمة سر في المستودع
+*.keystore
+*.jks
+
+# مخرجات البناء والقالب المولّد
+build/
+android/build/
+.gradle/
+tools/__pycache__/
+*.pyc
+build/
+android/build/build/
+android/plugin/build/
+android/plugin/libs/
+android/plugin/.gradle/
+*.apk

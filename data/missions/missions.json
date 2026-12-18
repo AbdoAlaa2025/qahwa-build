@@ -1,0 +1,215 @@
+{
+ "note": "metric إما اسم إحصائية (dishes_cooked) أو recipe_cooked:<id> / recipe_sold:<id>.",
+ "items": [
+  {
+   "id": "m_first_tea",
+   "kind": "main",
+   "title_ar": "حضّر أول كوب شاي",
+   "title_en": "Brew your first tea",
+   "metric": "recipe_cooked:tea_plain",
+   "target": 1,
+   "reward": {
+    "gold": 20,
+    "xp": 5,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 1
+  },
+  {
+   "id": "m_first_customer",
+   "kind": "main",
+   "title_ar": "استقبل أول زبون",
+   "title_en": "Welcome your first customer",
+   "metric": "customers_served",
+   "target": 1,
+   "reward": {
+    "gold": 30,
+    "xp": 8,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 2
+  },
+  {
+   "id": "m_first_sale",
+   "kind": "main",
+   "title_ar": "بع أول وجبة",
+   "title_en": "Sell your first meal",
+   "metric": "meals_sold",
+   "target": 1,
+   "reward": {
+    "gold": 40,
+    "xp": 10,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 3
+  },
+  {
+   "id": "m_buy_table",
+   "kind": "main",
+   "title_ar": "اشترِ أول طاولة",
+   "title_en": "Buy your first table",
+   "metric": "furniture_bought",
+   "target": 1,
+   "reward": {
+    "gold": 50,
+    "xp": 10,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 4
+  },
+  {
+   "id": "m_level_up",
+   "kind": "main",
+   "title_ar": "طوّر القهوة للمستوى الثاني",
+   "title_en": "Upgrade the cafe to level two",
+   "metric": "level",
+   "target": 2,
+   "reward": {
+    "gold": 100,
+    "xp": 0,
+    "gems": 1
+   },
+   "unlock_level": 1,
+   "order": 5
+  },
+  {
+   "id": "d_sell_drinks",
+   "kind": "daily",
+   "title_ar": "بيع 5 مشروبات",
+   "title_en": "Sell 5 drinks",
+   "metric": "drinks_sold",
+   "target": 5,
+   "reward": {
+    "gold": 60,
+    "xp": 15,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 1
+  },
+  {
+   "id": "d_cook_dishes",
+   "kind": "daily",
+   "title_ar": "حضّر 4 أكلات",
+   "title_en": "Cook 4 dishes",
+   "metric": "dishes_cooked",
+   "target": 4,
+   "reward": {
+    "gold": 70,
+    "xp": 18,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 2
+  },
+  {
+   "id": "d_serve_customers",
+   "kind": "daily",
+   "title_ar": "استقبل 6 زباين",
+   "title_en": "Serve 6 customers",
+   "metric": "customers_served",
+   "target": 6,
+   "reward": {
+    "gold": 80,
+    "xp": 20,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 3
+  },
+  {
+   "id": "d_earn_money",
+   "kind": "daily",
+   "title_ar": "اكسب 200 جنيه",
+   "title_en": "Earn 200 pounds",
+   "metric": "gold_earned",
+   "target": 200,
+   "reward": {
+    "gold": 90,
+    "xp": 22,
+    "gems": 0
+   },
+   "unlock_level": 1,
+   "order": 4
+  },
+  {
+   "id": "a_first_sale",
+   "kind": "achievements",
+   "title_ar": "أول عملية بيع",
+   "title_en": "First sale",
+   "metric": "meals_sold",
+   "target": 1,
+   "reward": {
+    "gold": 0,
+    "xp": 0,
+    "gems": 1
+   },
+   "unlock_level": 1,
+   "order": 1
+  },
+  {
+   "id": "a_100_customers",
+   "kind": "achievements",
+   "title_ar": "أول 100 زبون",
+   "title_en": "First 100 customers",
+   "metric": "customers_served",
+   "target": 100,
+   "reward": {
+    "gold": 0,
+    "xp": 0,
+    "gems": 5
+   },
+   "unlock_level": 1,
+   "order": 2
+  },
+  {
+   "id": "a_1000_gold",
+   "kind": "achievements",
+   "title_ar": "أول 1000 جنيه",
+   "title_en": "First 1000 pounds",
+   "metric": "gold_earned",
+   "target": 1000,
+   "reward": {
+    "gold": 0,
+    "xp": 0,
+    "gems": 3
+   },
+   "unlock_level": 1,
+   "order": 3
+  },
+  {
+   "id": "a_first_expansion",
+   "kind": "achievements",
+   "title_ar": "أول توسعة",
+   "title_en": "First expansion",
+   "metric": "furniture_bought",
+   "target": 5,
+   "reward": {
+    "gold": 0,
+    "xp": 0,
+    "gems": 2
+   },
+   "unlock_level": 1,
+   "order": 4
+  },
+  {
+   "id": "a_master_recipes",
+   "kind": "achievements",
+   "title_ar": "إتقان 3 وصفات",
+   "title_en": "Master 3 recipes",
+   "metric": "recipes_mastered",
+   "target": 3,
+   "reward": {
+    "gold": 0,
+    "xp": 0,
+    "gems": 4
+   },
+   "unlock_level": 1,
+   "order": 5
+  }
+ ]
+}

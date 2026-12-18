@@ -1,0 +1,505 @@
+{
+ "note": "كل مكوّن له سعر شراء ووحدة؛ الأسعار قابلة للضبط من هنا فقط.",
+ "items": [
+  {
+   "id": "tea_leaves",
+   "name_ar": "شاي",
+   "name_en": "Tea leaves",
+   "unit_ar": "جرام",
+   "buy_price": 4,
+   "pack_size": 20,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "mint",
+   "name_ar": "نعناع",
+   "name_en": "Mint",
+   "unit_ar": "حزمة",
+   "buy_price": 3,
+   "pack_size": 10,
+   "unit_dual_ar": "حزمتين",
+   "unit_plural_ar": "حزم"
+  },
+  {
+   "id": "coffee_beans",
+   "name_ar": "بن محوج",
+   "name_en": "Roasted coffee",
+   "unit_ar": "جرام",
+   "buy_price": 7,
+   "pack_size": 20,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "sugar",
+   "name_ar": "سكر",
+   "name_en": "Sugar",
+   "unit_ar": "جرام",
+   "buy_price": 2,
+   "pack_size": 50,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "water",
+   "name_ar": "مياه",
+   "name_en": "Water",
+   "unit_ar": "لتر",
+   "buy_price": 1,
+   "pack_size": 20,
+   "unit_dual_ar": "لترين",
+   "unit_plural_ar": "لترات"
+  },
+  {
+   "id": "milk",
+   "name_ar": "لبن",
+   "name_en": "Milk",
+   "unit_ar": "لتر",
+   "buy_price": 12,
+   "pack_size": 10,
+   "unit_dual_ar": "لترين",
+   "unit_plural_ar": "لترات"
+  },
+  {
+   "id": "hibiscus",
+   "name_ar": "كركديه",
+   "name_en": "Hibiscus",
+   "unit_ar": "جرام",
+   "buy_price": 5,
+   "pack_size": 20,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "fava_beans",
+   "name_ar": "فول",
+   "name_en": "Fava beans",
+   "unit_ar": "جرام",
+   "buy_price": 6,
+   "pack_size": 20,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "taameya_mix",
+   "name_ar": "خليط طعمية",
+   "name_en": "Taameya mix",
+   "unit_ar": "جرام",
+   "buy_price": 8,
+   "pack_size": 20,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "cooking_oil",
+   "name_ar": "زيت",
+   "name_en": "Cooking oil",
+   "unit_ar": "لتر",
+   "buy_price": 18,
+   "pack_size": 10,
+   "unit_dual_ar": "لترين",
+   "unit_plural_ar": "لترات"
+  },
+  {
+   "id": "rice",
+   "name_ar": "رز",
+   "name_en": "Rice",
+   "unit_ar": "كيلو",
+   "buy_price": 14,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "pasta",
+   "name_ar": "مكرونة",
+   "name_en": "Pasta",
+   "unit_ar": "كيلو",
+   "buy_price": 12,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "bread",
+   "name_ar": "عيش بلدي",
+   "name_en": "Baladi bread",
+   "unit_ar": "رغيف",
+   "buy_price": 1,
+   "pack_size": 40,
+   "unit_dual_ar": "رغيفين",
+   "unit_plural_ar": "أرغفة"
+  },
+  {
+   "id": "onion",
+   "name_ar": "بصل",
+   "name_en": "Onion",
+   "unit_ar": "كيلو",
+   "buy_price": 9,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "tomato",
+   "name_ar": "طماطم",
+   "name_en": "Tomato",
+   "unit_ar": "كيلو",
+   "buy_price": 8,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "garlic",
+   "name_ar": "توم",
+   "name_en": "Garlic",
+   "unit_ar": "حزمة",
+   "buy_price": 4,
+   "pack_size": 10,
+   "unit_dual_ar": "حزمتين",
+   "unit_plural_ar": "حزم"
+  },
+  {
+   "id": "salt",
+   "name_ar": "ملح",
+   "name_en": "Salt",
+   "unit_ar": "جرام",
+   "buy_price": 1,
+   "pack_size": 50,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "coconut",
+   "name_ar": "جوز هند",
+   "name_en": "Coconut",
+   "unit_ar": "جرام",
+   "buy_price": 11,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "semolina",
+   "name_ar": "سميد",
+   "name_en": "Semolina",
+   "unit_ar": "كيلو",
+   "buy_price": 10,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "flour",
+   "name_ar": "دقيق",
+   "name_en": "Flour",
+   "unit_ar": "كيلو",
+   "buy_price": 9,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "cheese",
+   "name_ar": "جبنة رومي",
+   "name_en": "Roumi cheese",
+   "unit_ar": "جرام",
+   "buy_price": 16,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "eggs",
+   "name_ar": "بيض",
+   "name_en": "Eggs",
+   "unit_ar": "بيضة",
+   "buy_price": 3,
+   "pack_size": 20,
+   "unit_dual_ar": "بيضتين",
+   "unit_plural_ar": "بيضات"
+  },
+  {
+   "id": "meat",
+   "name_ar": "لحمة",
+   "name_en": "Beef",
+   "unit_ar": "كيلو",
+   "buy_price": 45,
+   "pack_size": 4,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "chicken",
+   "name_ar": "فراخ",
+   "name_en": "Chicken",
+   "unit_ar": "كيلو",
+   "buy_price": 32,
+   "pack_size": 4,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "liver",
+   "name_ar": "كبدة",
+   "name_en": "Liver",
+   "unit_ar": "كيلو",
+   "buy_price": 26,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "sausage",
+   "name_ar": "سجق",
+   "name_en": "Sausage",
+   "unit_ar": "كيلو",
+   "buy_price": 24,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "lentils",
+   "name_ar": "عدس",
+   "name_en": "Lentils",
+   "unit_ar": "كيلو",
+   "buy_price": 9,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "eggplant",
+   "name_ar": "باذنجان",
+   "name_en": "Eggplant",
+   "unit_ar": "كيلو",
+   "buy_price": 8,
+   "pack_size": 6,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "potato",
+   "name_ar": "بطاطس",
+   "name_en": "Potato",
+   "unit_ar": "كيلو",
+   "buy_price": 7,
+   "pack_size": 8,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "green_pepper",
+   "name_ar": "فلفل أخضر",
+   "name_en": "Green pepper",
+   "unit_ar": "كيلو",
+   "buy_price": 9,
+   "pack_size": 6,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "molokhia",
+   "name_ar": "ملوخية",
+   "name_en": "Molokhia",
+   "unit_ar": "حزمة",
+   "buy_price": 12,
+   "pack_size": 4,
+   "unit_dual_ar": "حزمتين",
+   "unit_plural_ar": "حزم"
+  },
+  {
+   "id": "lemon",
+   "name_ar": "ليمون",
+   "name_en": "Lemon",
+   "unit_ar": "كيلو",
+   "buy_price": 6,
+   "pack_size": 10,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "yogurt",
+   "name_ar": "زبادي",
+   "name_en": "Yogurt",
+   "unit_ar": "علبة",
+   "buy_price": 9,
+   "pack_size": 6,
+   "unit_dual_ar": "علبتين",
+   "unit_plural_ar": "علب"
+  },
+  {
+   "id": "kunafa",
+   "name_ar": "كنافة",
+   "name_en": "Kunafa",
+   "unit_ar": "كيلو",
+   "buy_price": 22,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "mango",
+   "name_ar": "مانجو",
+   "name_en": "Mango",
+   "unit_ar": "كيلو",
+   "buy_price": 20,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "strawberry",
+   "name_ar": "فراولة",
+   "name_en": "Strawberry",
+   "unit_ar": "كيلو",
+   "buy_price": 18,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "orange",
+   "name_ar": "برتقان",
+   "name_en": "Orange",
+   "unit_ar": "كيلو",
+   "buy_price": 10,
+   "pack_size": 6,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "honey",
+   "name_ar": "عسل",
+   "name_en": "Honey",
+   "unit_ar": "برطمان",
+   "buy_price": 28,
+   "pack_size": 2,
+   "unit_dual_ar": "برطمانين",
+   "unit_plural_ar": "برطمانات"
+  },
+  {
+   "id": "fish",
+   "name_ar": "سمك بوري",
+   "name_en": "Mullet fish",
+   "unit_ar": "كيلو",
+   "buy_price": 30,
+   "pack_size": 2,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "shrimp",
+   "name_ar": "جمبري",
+   "name_en": "Shrimp",
+   "unit_ar": "كيلو",
+   "buy_price": 45,
+   "pack_size": 2,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "liquorice",
+   "name_ar": "عرقسوس",
+   "name_en": "Liquorice root",
+   "unit_ar": "جرام",
+   "buy_price": 8,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "tamarind",
+   "name_ar": "تمر هندي",
+   "name_en": "Tamarind",
+   "unit_ar": "جرام",
+   "buy_price": 8,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "carob",
+   "name_ar": "خروب",
+   "name_en": "Carob",
+   "unit_ar": "جرام",
+   "buy_price": 8,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "sugarcane",
+   "name_ar": "قصب",
+   "name_en": "Sugarcane",
+   "unit_ar": "عود",
+   "buy_price": 10,
+   "pack_size": 4,
+   "unit_dual_ar": "عود",
+   "unit_plural_ar": "أعواد"
+  },
+  {
+   "id": "guava",
+   "name_ar": "جوافة",
+   "name_en": "Guava",
+   "unit_ar": "كيلو",
+   "buy_price": 12,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "avocado",
+   "name_ar": "أفوكادو",
+   "name_en": "Avocado",
+   "unit_ar": "كيلو",
+   "buy_price": 20,
+   "pack_size": 3,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "watermelon",
+   "name_ar": "بطيخ",
+   "name_en": "Watermelon",
+   "unit_ar": "كيلو",
+   "buy_price": 15,
+   "pack_size": 2,
+   "unit_dual_ar": "كيلو",
+   "unit_plural_ar": "كيلو"
+  },
+  {
+   "id": "chickpeas",
+   "name_ar": "حمص",
+   "name_en": "Chickpeas",
+   "unit_ar": "جرام",
+   "buy_price": 6,
+   "pack_size": 10,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "dried_apricot",
+   "name_ar": "قمر الدين",
+   "name_en": "Dried apricot",
+   "unit_ar": "جرام",
+   "buy_price": 14,
+   "pack_size": 4,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  },
+  {
+   "id": "doum",
+   "name_ar": "دوم",
+   "name_en": "Doum",
+   "unit_ar": "جرام",
+   "buy_price": 10,
+   "pack_size": 6,
+   "unit_dual_ar": "جرام",
+   "unit_plural_ar": "جرام"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+extends Node
+## L — الترجمة وتنسيق الأرقام العربية (٠١٢٣).
+## كل رقم بيظهر للاعب لازم يعدي من هنا: num(), money(), وقوالب t().
+## Every player-facing number must pass through num()/money() so no Latin digit
+## ever reaches the screen.
+
+const AR_DIGITS: Array[String] = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
+const LATIN_DIGITS := "0123456789"
+const LOCALES: Array[String] = ["ar", "en"]
+
+var locale: String = "ar"
+var strings: Dictionary = {}
+var missing_keys: Array[String] = []
+
+func _ready() -> void:
+	set_locale("ar")
+
+func set_locale(code: String) -> bool:
+	if not LOCALES.has(code):
+		push_warning("L: unsupported locale '%s', falling back to ar" % code)
+		code = "ar"
+	var path := "res://localization/%s/strings.json" % code
+	var raw := FileAccess.get_file_as_string(path)
+	if raw.is_empty():
+		push_error("L: cannot read %s" % path)
+		return false
+	var parsed: Variant = JSON.parse_string(raw)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("L: bad JSON in %s" % path)
+		return false
+	locale = code
+	strings = (parsed as Dictionary).get("strings", {})
+	return true
+
+func is_rtl() -> bool:
+	return locale == "ar"
+
+func layout_direction() -> int:
+	return Control.LAYOUT_DIRECTION_RTL if is_rtl() else Control.LAYOUT_DIRECTION_LTR
+
+func t(key: String, args: Dictionary = {}) -> String:
+	var s: String = String(strings.get(key, key))
+	if s == key and not strings.has(key):
+		if not missing_keys.has(key):
+			missing_keys.append(key)
+	if args.is_empty():
+		return s
+	return s.format(args)
+
+func has(key: String) -> bool:
+	return strings.has(key)
+
+## يحوّل أي رقم لأرقام عربية-هندية (٠١٢٣) في الواجهة العربية.
+func num(value: Variant) -> String:
+	var s := ""
+	match typeof(value):
+		TYPE_INT:
+			s = str(int(value))
+		TYPE_FLOAT:
+			var f: float = float(value)
+			if is_equal_approx(f, roundf(f)):
+				s = str(int(roundf(f)))
+			else:
+				s = String.num(f, 1)
+		_:
+			s = str(value)
+	# قرار صاحب المشروع ١٨/١٢ ١٢:٠٣ ص: أرقام لاتينية 0-9 في كل الواجهة،
+	# والنص العربي يفضل عربي. الأرقام العربية-الهندية كانت بتطلع نقط مكان الصفر.
+	return s
+
+func money(value: Variant) -> String:
+	return t("money_format", {"value": num(value)})
+
+func seconds(value: Variant) -> String:
+	return count_noun(int(value), "second")
+
+## عدد + وحدة من البيانات (unit_ar / unit_dual_ar / unit_plural_ar) بقاعدة 1 · 2 · 3–10 · 11+.
+func unit_count(value: int, ingredient: Dictionary) -> String:
+	var one := String(ingredient.get("unit_ar", ""))
+	var two := String(ingredient.get("unit_dual_ar", one))
+	var few := String(ingredient.get("unit_plural_ar", one))
+	var word := one
+	if value == 2:
+		word = two
+	elif value >= 3 and value <= 10:
+		word = few
+	return "%s %s" % [num(value), word]
+
+## اسم عنصر من البيانات حسب اللغة الحالية (name_ar / name_en).
+func name_of(entry: Dictionary, field: String = "name") -> String:
+	var localized: String = String(entry.get(field + "_" + locale, ""))
+	if not localized.is_empty():
+		return localized
+	return String(entry.get(field + "_ar", entry.get("id", "")))
+
+func level_label(value: int) -> String:
+	return t("level_short", {"value": num(value)})
+
+## عدّ + اسم بالقاعدة العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11+ مفرد.
+## الكلمات نفسها في localization (dish_one/dish_two/dish_few/dish_many) مش في الكود.
+func count_noun(value: int, base: String) -> String:
+	var key := base + "_many"
+	if value == 1:
+		key = base + "_one"
+	elif value == 2:
+		key = base + "_two"
+	elif value >= 3 and value <= 10:
+		key = base + "_few"
+	return t(key, {"n": num(value)})
+
+## النسبة: الرقم الأول وبعده علامة النسبة (٪ في العربي) — العلامة مايجيش قبل الرقم.
+func pct(value: int) -> String:
+	# عزل الاتجاه (LRI…PDI): الرقم وبعده علامة النسبة، ومايتقلبوش في وسط الكلام العربي.
+	return "\u2066" + t("percent_format", {"value": num(value)}) + "\u2069"
+
+func progress_text(current: int, target: int) -> String:
+	return t("progress_format", {"current": num(current), "target": num(target)})
