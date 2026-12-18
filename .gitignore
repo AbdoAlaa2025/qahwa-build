@@ -1,6 +1,6 @@
 # Godot
 .godot/
-build/
+/build/
 *.tmp
 export_credentials.cfg
 
@@ -9,13 +9,14 @@ export_credentials.cfg
 *.jks
 
 # مخرجات البناء والقالب المولّد
-build/
-android/build/
+/build/
 .gradle/
 tools/__pycache__/
 *.pyc
-build/
+/build/
 android/build/build/
+android/build/libs/
+android/build/.gradle/
 android/plugin/build/
 android/plugin/libs/
 android/plugin/.gradle/
