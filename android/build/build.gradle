@@ -93,9 +93,6 @@ dependencies {
         }
     }
 
-    // بلجن التثبيت: AAR محلي جوه المشروع
-    implementation files('libs/plugins/QahwaUpdateInstaller.aar')
-
     // Godot user plugins local dependencies
     String[] pluginsBinaries = getGodotPluginsLocalBinaries()
     if (pluginsBinaries != null && pluginsBinaries.size() > 0) {

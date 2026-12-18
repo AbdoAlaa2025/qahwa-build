@@ -71,7 +71,3 @@ environment/defaults/default_clear_color=Color(0.149, 0.109, 0.086, 1)
 anti_aliasing/quality/msaa_2d=0
 
 [file_customization]
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/qahwa_update_installer/plugin.cfg")
