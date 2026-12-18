@@ -1,0 +1,4 @@
+{
+	"name": "QahwaUpdateInstaller",
+	"binary": "res://android/plugins/QahwaUpdateInstaller.release.aar"
+}
