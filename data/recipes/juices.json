@@ -11,7 +11,7 @@
    "prep_time": 12.0,
    "sell_price": 45,
    "cost": 14,
-   "unlock_level": 1,
+   "unlock_level": 12,
    "ingredients": {
     "mango": 2,
     "sugar": 1,
@@ -36,7 +36,7 @@
    "prep_time": 12.0,
    "sell_price": 45,
    "cost": 14,
-   "unlock_level": 1,
+   "unlock_level": 12,
    "ingredients": {
     "strawberry": 2,
     "sugar": 1,
@@ -61,7 +61,7 @@
    "prep_time": 10.0,
    "sell_price": 25,
    "cost": 2,
-   "unlock_level": 1,
+   "unlock_level": 5,
    "ingredients": {
     "lemon": 2,
     "mint": 1,
@@ -87,7 +87,7 @@
    "prep_time": 12.0,
    "sell_price": 30,
    "cost": 4,
-   "unlock_level": 1,
+   "unlock_level": 8,
    "ingredients": {
     "orange": 2,
     "sugar": 1,
@@ -112,7 +112,7 @@
    "prep_time": 14.0,
    "sell_price": 55,
    "cost": 16,
-   "unlock_level": 3,
+   "unlock_level": 18,
    "ingredients": {
     "mango": 1,
     "strawberry": 1,
@@ -138,7 +138,7 @@
    "prep_time": 9.0,
    "sell_price": 30,
    "cost": 5,
-   "unlock_level": 2,
+   "unlock_level": 9,
    "ingredients": {
     "lemon": 2,
     "sugar": 1,
@@ -164,7 +164,7 @@
    "prep_time": 10.0,
    "sell_price": 20,
    "cost": 4,
-   "unlock_level": 4,
+   "unlock_level": 2,
    "ingredients": {
     "sugarcane": 2,
     "lemon": 1
@@ -188,7 +188,7 @@
    "prep_time": 12.0,
    "sell_price": 40,
    "cost": 12,
-   "unlock_level": 4,
+   "unlock_level": 11,
    "ingredients": {
     "guava": 2,
     "sugar": 1,
@@ -213,7 +213,7 @@
    "prep_time": 14.0,
    "sell_price": 55,
    "cost": 18,
-   "unlock_level": 5,
+   "unlock_level": 17,
    "ingredients": {
     "avocado": 2,
     "milk": 1,
@@ -238,7 +238,7 @@
    "prep_time": 11.0,
    "sell_price": 35,
    "cost": 10,
-   "unlock_level": 4,
+   "unlock_level": 9,
    "ingredients": {
     "watermelon": 2,
     "sugar": 1

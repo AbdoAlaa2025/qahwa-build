@@ -11,7 +11,7 @@
    "prep_time": 30.0,
    "sell_price": 80,
    "cost": 20,
-   "unlock_level": 2,
+   "unlock_level": 26,
    "ingredients": {
     "flour": 2,
     "cooking_oil": 2,
@@ -36,7 +36,7 @@
    "prep_time": 26.0,
    "sell_price": 65,
    "cost": 5,
-   "unlock_level": 2,
+   "unlock_level": 22,
    "ingredients": {
     "semolina": 2,
     "coconut": 1,
@@ -62,7 +62,7 @@
    "prep_time": 32.0,
    "sell_price": 90,
    "cost": 18,
-   "unlock_level": 4,
+   "unlock_level": 32,
    "ingredients": {
     "kunafa": 2,
     "sugar": 2,
@@ -88,7 +88,7 @@
    "prep_time": 28.0,
    "sell_price": 65,
    "cost": 4,
-   "unlock_level": 3,
+   "unlock_level": 23,
    "ingredients": {
     "milk": 2,
     "bread": 2,
@@ -114,7 +114,7 @@
    "prep_time": 30.0,
    "sell_price": 70,
    "cost": 6,
-   "unlock_level": 4,
+   "unlock_level": 23,
    "ingredients": {
     "flour": 2,
     "sugar": 2,
@@ -140,7 +140,7 @@
    "prep_time": 24.0,
    "sell_price": 55,
    "cost": 12,
-   "unlock_level": 3,
+   "unlock_level": 19,
    "ingredients": {
     "rice": 1,
     "milk": 2,
@@ -165,7 +165,7 @@
    "prep_time": 20.0,
    "sell_price": 50,
    "cost": 10,
-   "unlock_level": 3,
+   "unlock_level": 16,
    "ingredients": {
     "milk": 2,
     "sugar": 1,
@@ -190,7 +190,7 @@
    "prep_time": 18.0,
    "sell_price": 45,
    "cost": 9,
-   "unlock_level": 4,
+   "unlock_level": 14,
    "ingredients": {
     "flour": 2,
     "sugar": 2,
@@ -215,7 +215,7 @@
    "prep_time": 20.0,
    "sell_price": 50,
    "cost": 11,
-   "unlock_level": 4,
+   "unlock_level": 14,
    "ingredients": {
     "flour": 2,
     "sugar": 2,
@@ -240,7 +240,7 @@
    "prep_time": 26.0,
    "sell_price": 60,
    "cost": 14,
-   "unlock_level": 5,
+   "unlock_level": 20,
    "ingredients": {
     "flour": 2,
     "sugar": 1,
@@ -266,7 +266,7 @@
    "prep_time": 24.0,
    "sell_price": 55,
    "cost": 12,
-   "unlock_level": 5,
+   "unlock_level": 18,
    "ingredients": {
     "flour": 2,
     "sugar": 1,
@@ -291,7 +291,7 @@
    "prep_time": 20.0,
    "sell_price": 50,
    "cost": 11,
-   "unlock_level": 6,
+   "unlock_level": 15,
    "ingredients": {
     "flour": 2,
     "sugar": 2,
@@ -316,7 +316,7 @@
    "prep_time": 30.0,
    "sell_price": 85,
    "cost": 20,
-   "unlock_level": 6,
+   "unlock_level": 28,
    "ingredients": {
     "flour": 2,
     "honey": 2,

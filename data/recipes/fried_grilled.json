@@ -36,7 +36,7 @@
    "prep_time": 18.0,
    "sell_price": 70,
    "cost": 21,
-   "unlock_level": 2,
+   "unlock_level": 24,
    "ingredients": {
     "sausage": 2,
     "tomato": 1,
@@ -62,7 +62,7 @@
    "prep_time": 20.0,
    "sell_price": 70,
    "cost": 22,
-   "unlock_level": 3,
+   "unlock_level": 24,
    "ingredients": {
     "liver": 2,
     "green_pepper": 1,
@@ -88,7 +88,7 @@
    "prep_time": 26.0,
    "sell_price": 95,
    "cost": 24,
-   "unlock_level": 2,
+   "unlock_level": 34,
    "ingredients": {
     "meat": 2,
     "onion": 1,
@@ -113,7 +113,7 @@
    "prep_time": 28.0,
    "sell_price": 90,
    "cost": 19,
-   "unlock_level": 3,
+   "unlock_level": 33,
    "ingredients": {
     "chicken": 2,
     "lemon": 1,
@@ -139,7 +139,7 @@
    "prep_time": 34.0,
    "sell_price": 110,
    "cost": 27,
-   "unlock_level": 4,
+   "unlock_level": 35,
    "ingredients": {
     "chicken": 3,
     "lemon": 1,
@@ -165,7 +165,7 @@
    "prep_time": 22.0,
    "sell_price": 80,
    "cost": 24,
-   "unlock_level": 6,
+   "unlock_level": 27,
    "ingredients": {
     "sausage": 1,
     "rice": 1,
@@ -191,7 +191,7 @@
    "prep_time": 20.0,
    "sell_price": 85,
    "cost": 26,
-   "unlock_level": 6,
+   "unlock_level": 30,
    "ingredients": {
     "sausage": 2,
     "tomato": 1,
@@ -217,7 +217,7 @@
    "prep_time": 22.0,
    "sell_price": 95,
    "cost": 30,
-   "unlock_level": 5,
+   "unlock_level": 33,
    "ingredients": {
     "liver": 2,
     "green_pepper": 1,
@@ -243,7 +243,7 @@
    "prep_time": 30.0,
    "sell_price": 120,
    "cost": 36,
-   "unlock_level": 6,
+   "unlock_level": 37,
    "ingredients": {
     "meat": 2,
     "onion": 1,
@@ -269,7 +269,7 @@
    "prep_time": 20.0,
    "sell_price": 75,
    "cost": 22,
-   "unlock_level": 4,
+   "unlock_level": 25,
    "ingredients": {
     "chicken": 2,
     "bread": 1,
@@ -295,7 +295,7 @@
    "prep_time": 22.0,
    "sell_price": 90,
    "cost": 26,
-   "unlock_level": 5,
+   "unlock_level": 31,
    "ingredients": {
     "meat": 2,
     "bread": 1,
@@ -321,7 +321,7 @@
    "prep_time": 22.0,
    "sell_price": 80,
    "cost": 22,
-   "unlock_level": 5,
+   "unlock_level": 26,
    "ingredients": {
     "chicken": 2,
     "bread": 1,
@@ -347,7 +347,7 @@
    "prep_time": 34.0,
    "sell_price": 135,
    "cost": 42,
-   "unlock_level": 6,
+   "unlock_level": 38,
    "ingredients": {
     "fish": 2,
     "lemon": 1,
@@ -374,7 +374,7 @@
    "prep_time": 26.0,
    "sell_price": 150,
    "cost": 50,
-   "unlock_level": 6,
+   "unlock_level": 40,
    "ingredients": {
     "shrimp": 2,
     "flour": 1,

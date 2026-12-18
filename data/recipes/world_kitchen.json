@@ -11,7 +11,7 @@
    "prep_time": 34.0,
    "sell_price": 110,
    "cost": 30,
-   "unlock_level": 6,
+   "unlock_level": 36,
    "ingredients": {
     "flour": 2,
     "cheese": 2,
@@ -36,7 +36,7 @@
    "prep_time": 36.0,
    "sell_price": 130,
    "cost": 38,
-   "unlock_level": 6,
+   "unlock_level": 38,
    "ingredients": {
     "flour": 2,
     "cheese": 2,
@@ -62,7 +62,7 @@
    "prep_time": 30.0,
    "sell_price": 105,
    "cost": 30,
-   "unlock_level": 6,
+   "unlock_level": 35,
    "ingredients": {
     "pasta": 2,
     "milk": 1,
