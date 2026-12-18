@@ -25,7 +25,7 @@ static func open_install_settings() -> bool:
 	var k: Variant = _wrapped()
 	if k == null:
 		return false
-	return bool(k.openSettings())
+	return bool(k.openPermission())
 
 static func install_apk(absolute_path: String) -> bool:
 	var k: Variant = _wrapped()
