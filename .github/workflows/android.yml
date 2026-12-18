@@ -46,6 +46,13 @@ jobs:
           sed -i "s|version/name=\".*\"|version/name=\"${{ inputs.version_name }}\"|" export_presets.cfg
           sed -i "s|config/version=\".*\"|config/version=\"${{ inputs.version_name }}\"|" project.godot
           sed -i "s|config/version_code=.*|config/version_code=${{ inputs.version_code }}|" project.godot
+      - name: Import + export (gradle build, plugin included)
+        run: |
+          set -eux
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import || true
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" build/qahwa-unsigned.apk
+          ls -l build/qahwa-unsigned.apk
+          unzip -l build/qahwa-unsigned.apk | grep -E "qahwa_file_paths|classes" | head -5
       - uses: actions/upload-artifact@v4
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
