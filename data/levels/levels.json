@@ -63,6 +63,852 @@
    "reward_gems": 3,
    "unlock_recipes": [],
    "unlock_furniture": []
+  },
+  {
+   "level": 7,
+   "xp_total": 1240,
+   "title_ar": "قهوة الصبحية",
+   "reward_gold": 520,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 8,
+   "xp_total": 1670,
+   "title_ar": "قهوة العصرية",
+   "reward_gold": 580,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 9,
+   "xp_total": 2145,
+   "title_ar": "قهوة السهرة",
+   "reward_gold": 640,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 10,
+   "xp_total": 2665,
+   "title_ar": "قهوة الحبايب",
+   "reward_gold": 700,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 11,
+   "xp_total": 3230,
+   "title_ar": "قهوة الشارع",
+   "reward_gold": 760,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 12,
+   "xp_total": 3840,
+   "title_ar": "قهوة الناصية",
+   "reward_gold": 820,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 13,
+   "xp_total": 4495,
+   "title_ar": "قهوة الزقاق",
+   "reward_gold": 880,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 14,
+   "xp_total": 5195,
+   "title_ar": "قهوة الحارة",
+   "reward_gold": 940,
+   "reward_gems": 1,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 15,
+   "xp_total": 5940,
+   "title_ar": "قهوة الميدان",
+   "reward_gold": 1000,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 16,
+   "xp_total": 6730,
+   "title_ar": "قهوة الكوبري",
+   "reward_gold": 1060,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 17,
+   "xp_total": 7565,
+   "title_ar": "قهوة المحطة",
+   "reward_gold": 1120,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 18,
+   "xp_total": 8445,
+   "title_ar": "قهوة السوق",
+   "reward_gold": 1180,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 19,
+   "xp_total": 9370,
+   "title_ar": "قهوة الجامع",
+   "reward_gold": 1240,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 20,
+   "xp_total": 10340,
+   "title_ar": "قهوة المدرسة",
+   "reward_gold": 1300,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 21,
+   "xp_total": 11355,
+   "title_ar": "قهوة النادي",
+   "reward_gold": 1360,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 22,
+   "xp_total": 12415,
+   "title_ar": "قهوة الكشري",
+   "reward_gold": 1420,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 23,
+   "xp_total": 13520,
+   "title_ar": "قهوة الفول",
+   "reward_gold": 1480,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 24,
+   "xp_total": 14670,
+   "title_ar": "قهوة الطعمية",
+   "reward_gold": 1540,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 25,
+   "xp_total": 15865,
+   "title_ar": "قهوة المشويات",
+   "reward_gold": 1600,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 26,
+   "xp_total": 17105,
+   "title_ar": "قهوة السمك",
+   "reward_gold": 1660,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 27,
+   "xp_total": 18390,
+   "title_ar": "قهوة الحلويات",
+   "reward_gold": 1720,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 28,
+   "xp_total": 19720,
+   "title_ar": "قهوة العصاير",
+   "reward_gold": 1780,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 29,
+   "xp_total": 21095,
+   "title_ar": "قهوة الشاي",
+   "reward_gold": 1840,
+   "reward_gems": 2,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 30,
+   "xp_total": 22515,
+   "title_ar": "قهوة القهوة",
+   "reward_gold": 1900,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 31,
+   "xp_total": 23980,
+   "title_ar": "قهوة الضحك",
+   "reward_gold": 1960,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 32,
+   "xp_total": 25490,
+   "title_ar": "قهوة الكلام",
+   "reward_gold": 2020,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 33,
+   "xp_total": 27045,
+   "title_ar": "قهوة الطرابيزة",
+   "reward_gold": 2080,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 34,
+   "xp_total": 28645,
+   "title_ar": "قهوة الشيشة",
+   "reward_gold": 2140,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 35,
+   "xp_total": 30290,
+   "title_ar": "قهوة الدوم",
+   "reward_gold": 2200,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 36,
+   "xp_total": 31980,
+   "title_ar": "قهوة التمر هندي",
+   "reward_gold": 2260,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 37,
+   "xp_total": 33715,
+   "title_ar": "قهوة الكركديه",
+   "reward_gold": 2320,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 38,
+   "xp_total": 35495,
+   "title_ar": "قهوة السحلب",
+   "reward_gold": 2380,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 39,
+   "xp_total": 37320,
+   "title_ar": "قهوة رمضان",
+   "reward_gold": 2440,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 40,
+   "xp_total": 39190,
+   "title_ar": "قهوة العيد",
+   "reward_gold": 2500,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 41,
+   "xp_total": 41105,
+   "title_ar": "قهوة الفطار",
+   "reward_gold": 2560,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 42,
+   "xp_total": 43065,
+   "title_ar": "قهوة السحور",
+   "reward_gold": 2620,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 43,
+   "xp_total": 45070,
+   "title_ar": "قهوة الفجر",
+   "reward_gold": 2680,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 44,
+   "xp_total": 47120,
+   "title_ar": "قهوة الضهر",
+   "reward_gold": 2740,
+   "reward_gems": 3,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 45,
+   "xp_total": 49215,
+   "title_ar": "قهوة المغرب",
+   "reward_gold": 2800,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 46,
+   "xp_total": 51355,
+   "title_ar": "قهوة نص الليل",
+   "reward_gold": 2860,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 47,
+   "xp_total": 53540,
+   "title_ar": "قهوة الصنايعية",
+   "reward_gold": 2920,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 48,
+   "xp_total": 55770,
+   "title_ar": "قهوة السواقين",
+   "reward_gold": 2980,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 49,
+   "xp_total": 58045,
+   "title_ar": "قهوة الطلبة",
+   "reward_gold": 3040,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 50,
+   "xp_total": 60365,
+   "title_ar": "قهوة الموظفين",
+   "reward_gold": 3100,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 51,
+   "xp_total": 62730,
+   "title_ar": "قهوة العمد",
+   "reward_gold": 3160,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 52,
+   "xp_total": 65140,
+   "title_ar": "قهوة البلد",
+   "reward_gold": 3220,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 53,
+   "xp_total": 67595,
+   "title_ar": "قهوة المركز",
+   "reward_gold": 3280,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 54,
+   "xp_total": 70095,
+   "title_ar": "قهوة المحافظة",
+   "reward_gold": 3340,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 55,
+   "xp_total": 72640,
+   "title_ar": "قهوة الجمهورية",
+   "reward_gold": 3400,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 56,
+   "xp_total": 75230,
+   "title_ar": "قهوة مصر",
+   "reward_gold": 3460,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 57,
+   "xp_total": 77865,
+   "title_ar": "قهوة القاهرة",
+   "reward_gold": 3520,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 58,
+   "xp_total": 80545,
+   "title_ar": "قهوة الإسكندرية",
+   "reward_gold": 3580,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 59,
+   "xp_total": 83270,
+   "title_ar": "قهوة الصعيد",
+   "reward_gold": 3640,
+   "reward_gems": 4,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 60,
+   "xp_total": 86040,
+   "title_ar": "قهوة الدلتا",
+   "reward_gold": 3700,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 61,
+   "xp_total": 88855,
+   "title_ar": "قهوة الساحل",
+   "reward_gold": 3760,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 62,
+   "xp_total": 91715,
+   "title_ar": "قهوة القناة",
+   "reward_gold": 3820,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 63,
+   "xp_total": 94620,
+   "title_ar": "قهوة سينا",
+   "reward_gold": 3880,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 64,
+   "xp_total": 97570,
+   "title_ar": "قهوة الواحات",
+   "reward_gold": 3940,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 65,
+   "xp_total": 100565,
+   "title_ar": "قهوة النيل",
+   "reward_gold": 4000,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 66,
+   "xp_total": 103565,
+   "title_ar": "قهوة البحر",
+   "reward_gold": 4060,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 67,
+   "xp_total": 106565,
+   "title_ar": "قهوة الجبل",
+   "reward_gold": 4120,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 68,
+   "xp_total": 109565,
+   "title_ar": "قهوة الصحرا",
+   "reward_gold": 4180,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 69,
+   "xp_total": 112565,
+   "title_ar": "قهوة الوادي",
+   "reward_gold": 4240,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 70,
+   "xp_total": 115565,
+   "title_ar": "قهوة الفيوم",
+   "reward_gold": 4300,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 71,
+   "xp_total": 118565,
+   "title_ar": "قهوة المنصورة",
+   "reward_gold": 4360,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 72,
+   "xp_total": 121565,
+   "title_ar": "قهوة طنطا",
+   "reward_gold": 4420,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 73,
+   "xp_total": 124565,
+   "title_ar": "قهوة أسيوط",
+   "reward_gold": 4480,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 74,
+   "xp_total": 127565,
+   "title_ar": "قهوة الأقصر",
+   "reward_gold": 4540,
+   "reward_gems": 5,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 75,
+   "xp_total": 130565,
+   "title_ar": "قهوة أسوان",
+   "reward_gold": 4600,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 76,
+   "xp_total": 133565,
+   "title_ar": "قهوة بورسعيد",
+   "reward_gold": 4660,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 77,
+   "xp_total": 136565,
+   "title_ar": "قهوة السويس",
+   "reward_gold": 4720,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 78,
+   "xp_total": 139565,
+   "title_ar": "قهوة الإسماعيلية",
+   "reward_gold": 4780,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 79,
+   "xp_total": 142565,
+   "title_ar": "قهوة دمياط",
+   "reward_gold": 4840,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 80,
+   "xp_total": 145565,
+   "title_ar": "قهوة رشيد",
+   "reward_gold": 4900,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 81,
+   "xp_total": 148565,
+   "title_ar": "قهوة المحروسة",
+   "reward_gold": 4960,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 82,
+   "xp_total": 151565,
+   "title_ar": "قهوة المعز",
+   "reward_gold": 5020,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 83,
+   "xp_total": 154565,
+   "title_ar": "قهوة الحسين",
+   "reward_gold": 5080,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 84,
+   "xp_total": 157565,
+   "title_ar": "قهوة الأزهر",
+   "reward_gold": 5140,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 85,
+   "xp_total": 160565,
+   "title_ar": "قهوة خان الخليلي",
+   "reward_gold": 5200,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 86,
+   "xp_total": 163565,
+   "title_ar": "قهوة الفيشاوي",
+   "reward_gold": 5260,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 87,
+   "xp_total": 166565,
+   "title_ar": "قهوة الست",
+   "reward_gold": 5320,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 88,
+   "xp_total": 169565,
+   "title_ar": "قهوة الظاهر",
+   "reward_gold": 5380,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 89,
+   "xp_total": 172565,
+   "title_ar": "قهوة السيدة",
+   "reward_gold": 5440,
+   "reward_gems": 6,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 90,
+   "xp_total": 175565,
+   "title_ar": "قهوة الروضة",
+   "reward_gold": 5500,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 91,
+   "xp_total": 178565,
+   "title_ar": "قهوة الجزيرة",
+   "reward_gold": 5560,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 92,
+   "xp_total": 181565,
+   "title_ar": "قهوة الزمالك",
+   "reward_gold": 5620,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 93,
+   "xp_total": 184565,
+   "title_ar": "قهوة المهندسين",
+   "reward_gold": 5680,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 94,
+   "xp_total": 187565,
+   "title_ar": "قهوة مصر الجديدة",
+   "reward_gold": 5740,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 95,
+   "xp_total": 190565,
+   "title_ar": "قهوة المعادي",
+   "reward_gold": 5800,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 96,
+   "xp_total": 193565,
+   "title_ar": "قهوة حلوان",
+   "reward_gold": 5860,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 97,
+   "xp_total": 196565,
+   "title_ar": "قهوة الكورنيش",
+   "reward_gold": 5920,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 98,
+   "xp_total": 199565,
+   "title_ar": "قهوة الأسطى",
+   "reward_gold": 5980,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 99,
+   "xp_total": 202565,
+   "title_ar": "قهوة المعلم",
+   "reward_gold": 6040,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
+  },
+  {
+   "level": 100,
+   "xp_total": 205565,
+   "title_ar": "قهوة المصريين",
+   "reward_gold": 6100,
+   "reward_gems": 7,
+   "unlock_recipes": [],
+   "unlock_furniture": []
   }
  ]
 }
