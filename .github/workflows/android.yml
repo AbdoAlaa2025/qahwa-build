@@ -49,6 +49,7 @@ jobs:
       - name: Import + export (gradle build, plugin included)
         run: |
           set -eux
+          mkdir -p build
           ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import || true
           ./Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" build/qahwa-unsigned.apk
           ls -l build/qahwa-unsigned.apk
