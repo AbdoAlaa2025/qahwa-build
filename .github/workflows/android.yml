@@ -34,6 +34,16 @@ jobs:
           unzip -q tpl.tpz -d /tmp/tpl
           mv /tmp/tpl/templates ~/.local/share/godot/export_templates/4.8.stable
           ls ~/.local/share/godot/export_templates/4.8.stable | head
+          # حقن كلاس التثبيت جوه قالب أندرويد قبل التصدير (Godot بيولّد android/build منه)
+          TPL=~/.local/share/godot/export_templates/4.8.stable/android_source.zip
+          rm -rf /tmp/tplpatch && mkdir -p /tmp/tplpatch && cd /tmp/tplpatch
+          unzip -q "$TPL"
+          D=src/main/java/com/aladdinadv/qahwetmasryeen/installer
+          mkdir -p "$D"
+          cp "$GITHUB_WORKSPACE/tools/android/Installer.java" "$D/Installer.java"
+          zip -qr "$TPL" .
+          unzip -l "$TPL" | grep -c Installer.java
+          cd "$GITHUB_WORKSPACE"
       - name: Android SDK (المستخدم هو اللي على الـrunner)
         run: |
           set -eux
