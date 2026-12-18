@@ -1,5 +1,6 @@
-[plugin]
-
-name="QahwaUpdateInstaller"
-binary_type="local"
-binary="res://android/plugins/QahwaUpdateInstaller.release.aar"
+{
+	"name": "QahwaUpdateInstaller",
+	"binary_type": "local",
+	"binary": "res://android/plugins/QahwaUpdateInstaller.release.aar",
+	"version": "1.0"
+}
