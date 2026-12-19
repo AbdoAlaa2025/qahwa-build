@@ -64,9 +64,17 @@ func num(value: Variant) -> String:
 				s = String.num(f, 1)
 		_:
 			s = str(value)
-	# قرار صاحب المشروع ١٨/١٢ ١٢:٠٣ ص: أرقام لاتينية 0-9 في كل الواجهة،
-	# والنص العربي يفضل عربي. الأرقام العربية-الهندية كانت بتطلع نقط مكان الصفر.
-	return s
+	# قرار صاحب المشروع ١٩/١٢ ١٠:٤٣ م: كل الأرقام في الواجهة العربية عربية-هندية
+	# (٠١٢٣٤٥٦٧٨٩) — المستوى والفلوس والنسبة واليوم وكل عدّاد. الإنجليزي بيفضل لاتيني.
+	# قبل كده كانت لاتينية، والخط كان بيحوّلها لوحده لما الرقم ييجي بعد حرف عربي،
+	# فكانت بتطلع مخلوطة في نفس السطر.
+	if locale != "ar":
+		return s
+	var out := ""
+	for ch in s:
+		var idx := LATIN_DIGITS.find(ch)
+		out += AR_DIGITS[idx] if idx >= 0 else ch
+	return out
 
 func money(value: Variant) -> String:
 	return t("money_format", {"value": num(value)})

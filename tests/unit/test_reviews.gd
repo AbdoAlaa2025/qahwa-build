@@ -16,7 +16,7 @@ func run() -> Array:
 	Reviews.add(3, "ماشي الحال")
 	eq("two reviews stored", Reviews.count(), 2)
 	truthy("average is 4.0", absf(Reviews.average() - 4.0) < 0.01, str(Reviews.average()))
-	eq("average text one decimal", Reviews.average_text(), "4.0")
+	eq("average text one decimal", Reviews.average_text(), "٤.٠")
 
 	var text := Reviews.comment_for(5)
 	truthy("comment is not empty", not text.is_empty(), text)

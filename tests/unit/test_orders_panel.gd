@@ -48,11 +48,11 @@ func run() -> Array:
 	truthy("empty state says there is nothing offered", empty_texts.contains(L.t("orders_empty_offered")), empty_texts)
 	truthy("empty state says there is nothing running", empty_texts.contains(L.t("orders_empty_active")), empty_texts)
 
-	eq("one dish reads 1 طبق", L.count_noun(1, "dish"), "1 طبق")
-	eq("two dishes reads 2 طبق", L.count_noun(2, "dish"), "2 طبق")
-	eq("three dishes reads 3 أطباق", L.count_noun(3, "dish"), "3 أطباق")
-	eq("ten dishes reads 10 أطباق", L.count_noun(10, "dish"), "10 أطباق")
-	eq("eleven dishes back to 11 طبق", L.count_noun(11, "dish"), "11 طبق")
+	eq("one dish reads 1 طبق", L.count_noun(1, "dish"), "١ طبق")
+	eq("two dishes reads 2 طبق", L.count_noun(2, "dish"), "٢ طبق")
+	eq("three dishes reads 3 أطباق", L.count_noun(3, "dish"), "٣ أطباق")
+	eq("ten dishes reads 10 أطباق", L.count_noun(10, "dish"), "١٠ أطباق")
+	eq("eleven dishes back to 11 طبق", L.count_noun(11, "dish"), "١١ طبق")
 
 	var o := Orders.offer()
 	var uid := int(o.get("uid", 0))

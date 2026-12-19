@@ -1,9 +1,9 @@
 extends TestCase
-## تدقيق الواجهة الحقيقية: بنفتح كل نافذة ونقرأ كل النصوص الظاهرة ونتأكد إن مفيش رقم عربي-هندي (٠-٩).
+## تدقيق الواجهة الحقيقية: بنفتح كل نافذة ونقرأ كل النصوص الظاهرة ونتأكد إن مفيش رقم لاتيني (0-9).
 ## Runtime UI audit: open every panel and scan every visible label/button text.
 
-# قرار ١٨/١٢: أرقام لاتينية في الواجهة — التدقيق بقى بيدوّر على الأرقام العربية-الهندية
-const LATIN := "٠١٢٣٤٥٦٧٨٩"
+# قرار ١٩/١٢: كل الأرقام في الواجهة العربية عربية-هندية — التدقيق بيدوّر على أي رقم لاتيني
+const LATIN := "0123456789"
 
 func _collect_texts(node: Node, out: Array[String]) -> void:
 	if node is Label:
@@ -43,7 +43,7 @@ func run() -> Array:
 	var texts: Array[String] = []
 	_collect_texts(hud.root, texts)
 	truthy("hud has text", texts.size() > 5, "count=%d" % texts.size())
-	check("no arabic-indic digits in the HUD", _latin_hits(texts).is_empty(), str(_latin_hits(texts)))
+	check("latin digits in the HUD", _latin_hits(texts).is_empty(), str(_latin_hits(texts)))
 
 	for key in ["recipes", "missions", "shop", "inventory", "staff", "settings"]:
 		var panel: PanelBase = hud.open_panel(key)
@@ -51,7 +51,7 @@ func run() -> Array:
 		var panel_texts: Array[String] = []
 		_collect_texts(panel, panel_texts)
 		truthy("panel %s has content" % key, panel_texts.size() > 3, "count=%d" % panel_texts.size())
-		check("no arabic-indic digits in panel %s" % key, _latin_hits(panel_texts).is_empty(), str(_latin_hits(panel_texts)))
+		check("latin digits in panel %s" % key, _latin_hits(panel_texts).is_empty(), str(_latin_hits(panel_texts)))
 		panel.close()
 		await host.get_tree().process_frame
 
@@ -65,7 +65,7 @@ func run() -> Array:
 		await host.get_tree().process_frame
 		var cook_texts: Array[String] = []
 		_collect_texts(hud.active_panel, cook_texts)
-		check("no arabic-indic digits in the cooking panel", _latin_hits(cook_texts).is_empty(), str(_latin_hits(cook_texts)))
+		check("latin digits in the cooking panel", _latin_hits(cook_texts).is_empty(), str(_latin_hits(cook_texts)))
 		hud.active_panel.close()
 
 	cafe.queue_free()

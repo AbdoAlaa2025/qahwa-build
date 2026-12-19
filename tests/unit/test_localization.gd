@@ -1,8 +1,9 @@
 extends TestCase
 ## تدقيق اللغة: مفيش أي رقم لاتيني في أي نص عربي بيظهر للاعب.
-## Localisation audit: numbers are Latin 0-9 (قرار ١٨/١٢), Arabic text stays Arabic.
+## Localisation audit: numbers are Arabic-Indic in Arabic UI (قرار ١٩/١٢), Latin in English.
 
-const LATIN := "٠١٢٣٤٥٦٧٨٩"  # قرار ١٨/١٢: ممنوع أرقام عربية-هندية في نص الواجهة
+const AR_DIGITS := "٠١٢٣٤٥٦٧٨٩"
+const LATIN := "0123456789"  # ممنوع أي رقم لاتيني جوه نص عربي بيظهر للاعب
 
 func _load_locale(code: String) -> Dictionary:
 	var raw := FileAccess.get_file_as_string("res://localization/%s/strings.json" % code)
@@ -14,6 +15,12 @@ func _load_locale(code: String) -> Dictionary:
 func _has_latin_digit(value: String) -> bool:
 	for i in value.length():
 		if LATIN.find(value.substr(i, 1)) >= 0:
+			return true
+	return false
+
+func _has_ar_digit(value: String) -> bool:
+	for i in value.length():
+		if AR_DIGITS.find(value.substr(i, 1)) >= 0:
 			return true
 	return false
 
@@ -34,7 +41,7 @@ func run() -> Array:
 	for key in ar:
 		if _has_latin_digit(String(ar[key])):
 			latin_in_ar.append(String(key))
-	check("no arabic-indic digit inside arabic UI strings", latin_in_ar.is_empty(), str(latin_in_ar))
+	check("no latin digit inside arabic UI strings", latin_in_ar.is_empty(), str(latin_in_ar))
 
 	var data_violations: Array[String] = []
 	for rid in Data.recipe_ids:
@@ -53,14 +60,16 @@ func run() -> Array:
 	for c in Data.customer_types:
 		if _has_latin_digit(String((c as Dictionary).get("name_ar", ""))):
 			data_violations.append("customer:" + String((c as Dictionary).get("id", "")))
-	check("no arabic-indic digit inside arabic data strings", data_violations.is_empty(), str(data_violations))
+	check("no latin digit inside arabic data strings", data_violations.is_empty(), str(data_violations))
 
 	L.set_locale("ar")
 	# قرار صاحب المشروع ١٨/١٢ ١٢:٠٣ ص: أرقام لاتينية 0-9 في الواجهة، النص العربي يفضل عربي
-	eq("num(1500) is latin", L.num(1500), "1500")
-	eq("num(0)", L.num(0), "0")
-	eq("num(7) single digit", L.num(7), "7")
-	check("money format has no arabic-indic digits", not _has_latin_digit(L.money(240)), L.money(240))
+	eq("num(1500) is arabic-indic", L.num(1500), "١٥٠٠")
+	eq("num(0) is the arabic-indic zero", L.num(0), "٠")
+	eq("num(7) single digit", L.num(7), "٧")
+	eq("money uses arabic-indic digits", L.money(240), "٢٤٠ ج.م")
+	eq("level label uses arabic-indic digits", L.level_label(12), L.t("level_short", {"value": "١٢"}))
+	eq("percent uses arabic-indic digits", L.pct(45).replace("\u2066", "").replace("\u2069", ""), "٤٥٪")
 	L.set_locale("en")
 	eq("english locale keeps latin digits", L.num(1500), "1500")
 	L.set_locale("ar")
