@@ -332,6 +332,9 @@
     "save_import_working": "مستني الملف…",
     "reviews_average_none": "تقييم القهوة: لسه متقيّمتش",
     "reviews_none": "لسه مفيش تقييمات",
-    "staff_team_line": "عدد الفريق {count}"
+    "staff_team_line": "عدد الفريق {count}",
+    "clock_am": "ص",
+    "clock_pm": "م",
+    "shift_over": "خلص الشيفت. نستنى بكرة"
   }
 }

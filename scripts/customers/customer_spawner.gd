@@ -25,7 +25,8 @@ func _process(delta: float) -> void:
 	timer -= delta
 	if timer <= 0.0:
 		spawn_now()
-		timer = rng.randf_range(float(cfg.get("spawn_min_sec", 9.0)), float(cfg.get("spawn_max_sec", 16.0))) * Decor.spawn_interval_multiplier()
+		# ساعات الزحمة: نفس المعامل بيرجّع ١ في الأوقات العادية
+		timer = rng.randf_range(float(cfg.get("spawn_min_sec", 9.0)), float(cfg.get("spawn_max_sec", 16.0))) * Decor.spawn_interval_multiplier() * DayClock.spawn_factor()
 
 func spawn_now(type_id: String = "") -> Customer:
 	if cafe == null:

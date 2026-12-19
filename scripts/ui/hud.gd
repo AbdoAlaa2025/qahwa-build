@@ -363,11 +363,14 @@ func _refresh_table_chip() -> void:
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_GREEN)
 		table_chip_buy.disabled = false
 		# النص دهبي صريح، مش رمادي: الزرار الفعّال يبان زي «اشتري» بالظبط
-		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_GOLD)
-		table_chip_buy.add_theme_color_override("font_hover_color", UITheme.COL_GOLD)
-		table_chip_buy.add_theme_color_override("font_pressed_color", UITheme.COL_GOLD)
-	# الارتفاع ثابت وواسع: العنوان بيلفّ سطرين، و١٢٠px كانوا أقل من المحتوى فبيتقص من فوق
-	table_chip.offset_top = table_chip.offset_bottom - 162.0
+		# نص أفتح من الإطار بدرجة عشان الزرار ما يتقريش كجزء من الإطار
+		var light_gold := Color(0.99, 0.90, 0.68)
+		table_chip_buy.add_theme_color_override("font_color", light_gold)
+		table_chip_buy.add_theme_color_override("font_hover_color", light_gold)
+		table_chip_buy.add_theme_color_override("font_pressed_color", light_gold)
+	# الارتفاع بيتحسب من المحتوى الفعلي بعد الليّاوت (مش رقم ثابت) — العنوان بيلفّ
+	# سطرين أحيانًا، والثابت كان بيقصّه من فوق
+	_fit_table_chip()
 
 func refresh() -> void:
 	if gold_label == null:
@@ -528,3 +531,13 @@ func _on_store() -> void:
 func _on_cancel_placement() -> void:
 	if cafe != null and cafe.placement != null:
 		cafe.placement.cancel()
+
+## ارتفاع كارت التربيزة من محتواه الفعلي بعد الليّاوت.
+func _fit_table_chip() -> void:
+	if table_chip == null or table_chip_title == null or table_chip_req == null or table_chip_buy == null:
+		return
+	await get_tree().process_frame
+	if table_chip == null or table_chip_title == null:
+		return
+	var need := table_chip_title.size.y + table_chip_req.size.y + table_chip_buy.size.y + 12.0 + 20.0
+	table_chip.offset_top = table_chip.offset_bottom - clampf(need, 120.0, 260.0)

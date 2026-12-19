@@ -332,6 +332,9 @@
     "save_import_working": "Waiting for the file…",
     "reviews_average_none": "Coffee rating: not rated yet",
     "reviews_none": "No reviews yet",
-    "staff_team_line": "Team of {count}"
+    "staff_team_line": "Team of {count}",
+    "clock_am": "AM",
+    "clock_pm": "PM",
+    "shift_over": "Shift over — see you tomorrow"
   }
 }

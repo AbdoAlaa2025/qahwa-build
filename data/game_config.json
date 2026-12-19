@@ -16,5 +16,20 @@
  "grid_width": 11,
  "grid_height": 10,
  "cafe_name_ar": "قهوة المصريين",
- "cafe_name_en": "Qahwet El Masryeen"
+ "cafe_name_en": "Qahwet El Masryeen",
+ "open_minute": 480,
+ "shift_minutes": 240,
+ "sec_per_game_min": 0.5,
+ "rush_windows": [
+  {
+   "start": "12:00",
+   "end": "14:00",
+   "spawn_factor": 0.6
+  },
+  {
+   "start": "18:00",
+   "end": "20:00",
+   "spawn_factor": 0.7
+  }
+ ]
 }

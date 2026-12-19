@@ -32,6 +32,9 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	L.set_locale(String(GameState.settings.get("locale", "ar")))
+	# ساعة اللعبة: شيفت جديد بيبدأ مع فتح الكافيه
+	DayClock.load_config(Data.config)
+	DayClock.start_shift()
 	_read_door()
 	_build_background()
 	_build_street()
