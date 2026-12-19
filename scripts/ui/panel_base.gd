@@ -9,6 +9,8 @@ var content: VBoxContainer = null
 var scroll: ScrollContainer = null
 var panel: PanelContainer = null
 var scroll_bar: VScrollBar = null
+## لوحة بارتفاع محتواها وبتتوسّط الشاشة (زي شاشة آخر اليوم) بدل ما تاخد الشاشة كلها
+var fit_content: bool = false
 var _scroll_hide: Timer = null
 
 func setup_panel(new_title_key: String) -> void:
@@ -25,6 +27,38 @@ func _ready() -> void:
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
+
+	if fit_content:
+		# لوحة قد محتواها وبتتوسّط: مفيش سكرول ومفيش فراغ تحت الزرار
+		var center := CenterContainer.new()
+		center.name = "Sheet"
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		center.offset_top = 84.0
+		center.offset_bottom = -18.0
+		center.offset_left = 18.0
+		center.offset_right = -18.0
+		add_child(center)
+		panel = PanelContainer.new()
+		panel.custom_minimum_size = Vector2(clampf(get_viewport_rect().size.x * 0.56, 560.0, 760.0), 0)
+		panel.add_theme_stylebox_override("panel", UITheme.box(Color(UITheme.COL_PANEL.r, UITheme.COL_PANEL.g, UITheme.COL_PANEL.b, 1.0), 20, 1, UITheme.COL_GOLD_DARK))
+		center.add_child(panel)
+		var fbody := UITheme.vbox(12)
+		panel.add_child(fbody)
+		var fheader := UITheme.hbox(10)
+		fbody.add_child(fheader)
+		title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_GOLD)
+		title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fheader.add_child(title_label)
+		var fclose := UITheme.icon_button("res://assets/art/ui/icon_close.png", L.t("close"), 54)
+		fclose.custom_minimum_size = Vector2(120, 54)
+		fclose.pressed.connect(close)
+		fheader.add_child(fclose)
+		fbody.add_child(HSeparator.new())
+		content = UITheme.vbox(10)
+		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fbody.add_child(content)
+		visible = false
+		return
 
 	# في وضع العرض النوافذ بتبقى لوحة جانبية على اليمين (جهة البداية في RTL)
 	var margin := MarginContainer.new()

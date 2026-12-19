@@ -5,6 +5,9 @@ extends PanelBase
 
 var summary: Dictionary = {}
 
+func _init() -> void:
+	fit_content = true
+
 func show_summary(data: Dictionary) -> void:
 	summary = data
 	_refresh()
