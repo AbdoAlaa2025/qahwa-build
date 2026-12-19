@@ -9,6 +9,8 @@ var content: VBoxContainer = null
 var scroll: ScrollContainer = null
 var panel: PanelContainer = null
 var scroll_bar: VScrollBar = null
+## تلاشي آخر منطقة السكرول: بيقول «في كلام تحت» بدل ما كارت يتقص نصّه عند الحد.
+var fade: TextureRect = null
 ## لوحة بارتفاع محتواها وبتتوسّط الشاشة (زي شاشة آخر اليوم) بدل ما تاخد الشاشة كلها
 var fit_content: bool = false
 var _scroll_hide: Timer = null
@@ -111,6 +113,10 @@ func _ready() -> void:
 	scroll_bar.modulate.a = 0.0
 	if scroll_bar.has_signal("scrolling"):
 		scroll_bar.scrolling.connect(show_scroll_bar)
+	_make_fade()
+	scroll.resized.connect(_sync_fade)
+	scroll_bar.changed.connect(_sync_fade)
+
 	_scroll_hide = Timer.new()
 	_scroll_hide.one_shot = true
 	_scroll_hide.wait_time = 1.0
@@ -118,6 +124,39 @@ func _ready() -> void:
 	add_child(_scroll_hide)
 
 	visible = false
+
+## تلاشي بلون اللوحة نفسه: شفاف من فوق ومعتم تحت، بارتفاع ٤٠ بكسل آخر السكرول.
+func _make_fade() -> void:
+	var g := Gradient.new()
+	var base := Color(UITheme.COL_PANEL.r, UITheme.COL_PANEL.g, UITheme.COL_PANEL.b, 0.0)
+	var solid := Color(UITheme.COL_PANEL.r, UITheme.COL_PANEL.g, UITheme.COL_PANEL.b, 1.0)
+	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	g.colors = PackedColorArray([base, Color(solid.r, solid.g, solid.b, 0.8), solid])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.width = 4
+	tex.height = 96
+	tex.fill_from = Vector2(0.0, 0.0)
+	tex.fill_to = Vector2(0.0, 1.0)
+	fade = TextureRect.new()
+	fade.texture = tex
+	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade.visible = false
+	add_child(fade)
+
+## يظهر بس لما يكون في محتوى تحت لسه ما اتشافش.
+func _sync_fade() -> void:
+	if fade == null or scroll == null or content == null:
+		return
+	var bar := scroll.get_v_scroll_bar()
+	var more := content.size.y > scroll.size.y + 1.0 and bar.value < bar.max_value - bar.page - 1.0
+	var r := scroll.get_global_rect()
+	var origin := get_global_rect().position
+	fade.position = Vector2(r.position.x - origin.x, r.end.y - origin.y - 48.0)
+	fade.size = Vector2(r.size.x, 48.0)
+	fade.visible = more
 
 ## بيتنادى مع أي حركة تمرير: يورّي الشريط ويبدأ عدّ السكون من الأول.
 func show_scroll_bar() -> void:
@@ -147,6 +186,9 @@ func _refresh() -> void:
 		title_label.text = L.t(title_key)
 	build_content()
 	_fit_width()
+	if fade != null:
+		await get_tree().process_frame
+		_sync_fade()
 
 ## كل نافذة بتعيد تعريف الدالة دي.
 func build_content() -> void:

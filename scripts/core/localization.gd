@@ -82,6 +82,16 @@ func money(value: Variant) -> String:
 func seconds(value: Variant) -> String:
 	return count_noun(int(value), "second")
 
+## مدة مقروءة: أقل من دقيقة بالثواني، وبعدها بالدقايق، وبعد ساعة بالساعات.
+## محدش بيعد ٣٠٠ ثانية في دماغه — بيقراها «٥ دقايق».
+func duration(value: Variant) -> String:
+	var s := maxi(0, int(value))
+	if s < 60:
+		return count_noun(s, "second")
+	if s < 3600:
+		return count_noun(int(ceil(s / 60.0)), "minute")
+	return count_noun(int(ceil(s / 3600.0)), "hour")
+
 ## عدد + وحدة من البيانات (unit_ar / unit_dual_ar / unit_plural_ar) بقاعدة 1 · 2 · 3–10 · 11+.
 func unit_count(value: int, ingredient: Dictionary) -> String:
 	var one := String(ingredient.get("unit_ar", ""))

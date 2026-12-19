@@ -346,6 +346,19 @@
     "shift_hint": "Counted from the start of the shift",
     "order_kind_delivery": "Delivery",
     "order_kind_takeaway": "Takeaway",
-    "order_kind_catering": "Catering"
+    "order_kind_catering": "Catering",
+    "minute_one": "{n} min",
+    "minute_two": "{n} min",
+    "minute_few": "{n} min",
+    "minute_many": "{n} min",
+    "hour_one": "{n} hr",
+    "hour_two": "{n} hr",
+    "hour_few": "{n} hr",
+    "hour_many": "{n} hr",
+    "worker_one": "{n} worker",
+    "worker_two": "{n} workers",
+    "worker_few": "{n} workers",
+    "worker_many": "{n} workers",
+    "order_short": "Missing: {items}"
   }
 }

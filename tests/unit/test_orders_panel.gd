@@ -49,7 +49,7 @@ func run() -> Array:
 	truthy("empty state says there is nothing running", empty_texts.contains(L.t("orders_empty_active")), empty_texts)
 
 	eq("one dish reads 1 طبق", L.count_noun(1, "dish"), "١ طبق")
-	eq("two dishes reads 2 طبق", L.count_noun(2, "dish"), "٢ طبق")
+	eq("two dishes reads the dual", L.count_noun(2, "dish"), "طبقين")
 	eq("three dishes reads 3 أطباق", L.count_noun(3, "dish"), "٣ أطباق")
 	eq("ten dishes reads 10 أطباق", L.count_noun(10, "dish"), "١٠ أطباق")
 	eq("eleven dishes back to 11 طبق", L.count_noun(11, "dish"), "١١ طبق")

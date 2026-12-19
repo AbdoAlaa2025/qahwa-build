@@ -15,7 +15,7 @@ func build_content() -> void:
 	else:
 		# سطر لكل رقم: «٠ ج.م، عدد الفريق ٠» كانت بتتلخبط في العرض
 		content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages)}), 22, UITheme.COL_MUTED, true))
-		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.num(team.size())}), 22, UITheme.COL_MUTED, true))
+		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.count_noun(team.size(), "worker")}), 22, UITheme.COL_MUTED, true))
 		content.add_child(UITheme.label(L.t("staff_current"), 24, UITheme.COL_GOLD))
 		for m in team:
 			content.add_child(_hired_card(m))

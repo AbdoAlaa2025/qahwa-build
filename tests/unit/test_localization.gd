@@ -63,6 +63,18 @@ func run() -> Array:
 	check("no latin digit inside arabic data strings", data_violations.is_empty(), str(data_violations))
 
 	L.set_locale("ar")
+	# قاعدة العدد العربي: ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد
+	eq("dual dish has no numeral", L.count_noun(2, "dish"), "طبقين")
+	eq("dual second has no numeral", L.count_noun(2, "second"), "ثانيتين")
+	eq("three dishes plural", L.count_noun(3, "dish"), "٣ أطباق")
+	eq("eleven dishes singular", L.count_noun(11, "dish"), "١١ طبق")
+	eq("one worker", L.count_noun(1, "worker"), "عامل واحد")
+	eq("two workers", L.count_noun(2, "worker"), "عاملين")
+	# المدة: ثواني تحت الدقيقة، دقايق بعدها، ساعات بعد الساعة
+	eq("duration under a minute", L.duration(45), "٤٥ ثانية")
+	eq("duration in minutes", L.duration(300), "٥ دقايق")
+	eq("duration two minutes", L.duration(120), "دقيقتين")
+	eq("duration in hours", L.duration(7200), "ساعتين")
 	# قرار صاحب المشروع ١٨/١٢ ١٢:٠٣ ص: أرقام لاتينية 0-9 في الواجهة، النص العربي يفضل عربي
 	eq("num(1500) is arabic-indic", L.num(1500), "١٥٠٠")
 	eq("num(0) is the arabic-indic zero", L.num(0), "٠")

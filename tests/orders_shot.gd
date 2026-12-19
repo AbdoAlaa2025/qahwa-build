@@ -29,6 +29,8 @@ func _ready() -> void:
 	print("KINDS ", want)
 	var p: PanelBase = cafe.hud.open_panel("orders")
 	await get_tree().create_timer(0.8).timeout
+	if p.fade != null:
+		print("FADE visible=", p.fade.visible, " rect=", p.fade.get_global_rect(), " scroll=", p.scroll.get_global_rect(), " content=", p.content.size)
 	await _shot("101_orders_kinds")
 	print("SHOT orders done")
 	get_tree().quit(0)
