@@ -1,7 +1,9 @@
 class_name SettingsPanel
 extends PanelBase
 ## الإعدادات: اللغة، الصوت، الحفظ، ومسح التقدم.
-## Settings: language, audio, save now, delete progress.
+## Settings: language, audio, save now, export/import save, delete progress.
+
+var _io_status: Label
 
 func build_content() -> void:
 	var n := Reviews.count()
@@ -51,6 +53,19 @@ func build_content() -> void:
 	save_btn.pressed.connect(_on_save)
 	content.add_child(save_btn)
 
+	content.add_child(UITheme.spacer(4))
+	var export_btn := UITheme.button(L.t("save_export"), 58, 20)
+	export_btn.pressed.connect(_on_export)
+	content.add_child(export_btn)
+	var import_btn := UITheme.button(L.t("save_import"), 58, 20)
+	import_btn.pressed.connect(_on_import)
+	content.add_child(import_btn)
+	# لابل بحجم ثابت: الـautowrap جوه VBox بيسقط الارتفاع لـ1px
+	_io_status = UITheme.label("", 17, UITheme.COL_MUTED)
+	_io_status.custom_minimum_size = Vector2(0, 26)
+	content.add_child(_io_status)
+
+	content.add_child(UITheme.spacer(10))
 	var delete_btn := UITheme.button(L.t("delete_save"), 60, 21)
 	delete_btn.pressed.connect(_on_delete)
 	content.add_child(delete_btn)
@@ -77,6 +92,98 @@ func _on_music(value: float) -> void:
 func _on_sfx(value: float) -> void:
 	GameState.settings["sfx"] = value
 	Audio.set_sfx_volume(value)
+
+func _on_export() -> void:
+	_io_status.text = L.t("save_export") + "…"
+	_hook_io()
+	SaveIO.export_save()
+
+func _on_import() -> void:
+	_io_status.text = L.t("save_import_working")
+	_hook_io()
+	SaveIO.start_import()
+
+func _hook_io() -> void:
+	if not SaveIO.export_done.is_connected(_on_export_done):
+		SaveIO.export_done.connect(_on_export_done)
+	if not SaveIO.import_ready.is_connected(_on_import_ready):
+		SaveIO.import_ready.connect(_on_import_ready)
+
+func _on_export_done(_ok: bool, message: String) -> void:
+	if is_instance_valid(_io_status):
+		_io_status.text = message
+
+func _on_import_ready(ok: bool, text: String, note: String) -> void:
+	if not is_instance_valid(_io_status):
+		return
+	if not ok:
+		match note:
+			"cancel":
+				_io_status.text = L.t("save_import_cancel")
+			"no_file":
+				_io_status.text = L.t("save_import_failed")
+			_:
+				_io_status.text = L.t("save_import_failed")
+		return
+	var info := SaveIO.inspect(text)
+	match String(info["kind"]):
+		"corrupt":
+			_io_status.text = L.t("save_import_corrupt")
+			return
+		"not_qahwa":
+			_io_status.text = L.t("save_import_failed")
+			return
+		"newer":
+			_io_status.text = L.t("save_import_newer")
+			return
+	_ask_import(text, info)
+
+func _ask_import(text: String, info: Dictionary) -> void:
+	var body := L.t("save_import_confirm_body", {
+		"level": L.num(str(info["level"])),
+		"gold": L.num(str(info["gold"])),
+		"day": L.num(str(info["day"])),
+	})
+	if String(info["kind"]) == "older":
+		body += "\n" + L.t("save_import_confirm_older", {"version": L.num(str(info["version"]))})
+	var dialog := ConfirmationDialog.new()
+	dialog.dialog_text = body
+	dialog.title = L.t("save_import_confirm")
+	dialog.ok_button_text = L.t("save_import_yes")
+	dialog.cancel_button_text = L.t("save_import_no")
+	dialog.add_theme_stylebox_override("panel", UITheme.box(Color(0.12, 0.09, 0.06, 1.0), 18, 2, UITheme.COL_GOLD))
+	dialog.get_label().add_theme_color_override("font_color", UITheme.COL_CREAM)
+	dialog.get_label().add_theme_font_size_override("font_size", 20)
+	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(Color(0.12, 0.09, 0.06, 1.0), 18, 2, UITheme.COL_GOLD))
+	dialog.add_theme_color_override("title_color", UITheme.COL_GOLD)
+	dialog.add_theme_font_size_override("title_font_size", 20)
+	dialog.min_size = Vector2i(620, 0)
+	dialog.borderless = true
+	var ok := dialog.get_ok_button()
+	ok.add_theme_stylebox_override("normal", UITheme.box(Color(0.20, 0.08, 0.08, 1.0), 12, 2, UITheme.COL_RED))
+	ok.add_theme_stylebox_override("hover", UITheme.box(Color(0.28, 0.10, 0.10, 1.0), 12, 2, UITheme.COL_RED))
+	ok.add_theme_color_override("font_color", UITheme.COL_RED)
+	ok.add_theme_color_override("font_hover_color", UITheme.COL_RED)
+	UITheme.primary(dialog.get_cancel_button())
+	var bar := ok.get_parent()
+	if bar:
+		bar.move_child(dialog.get_cancel_button(), 0)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	dialog.close_requested.connect(func() -> void: dim.queue_free())
+	dialog.confirmed.connect(func() -> void: dim.queue_free())
+	dialog.canceled.connect(func() -> void: dim.queue_free())
+	dialog.confirmed.connect(func() -> void:
+		var err := SaveManager.import_from_text(text)
+		if is_instance_valid(_io_status):
+			_io_status.text = L.t("save_import_ok") if err == "" else L.t("save_import_corrupt")
+		EventBus.notify.emit(L.t("save_import_ok") if err == "" else L.t("save_import_corrupt"), "success" if err == "" else "error")
+	)
+	add_child(dialog)
+	dialog.popup_centered()
 
 func _on_save() -> void:
 	if SaveManager.save_game():

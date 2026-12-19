@@ -312,6 +312,23 @@
     "reviews_count_two": "تقييمين",
     "reviews_count_few": "{value} تقييمات",
     "reviews_count_many": "{value} تقييم",
-    "settings_reviews_btn": "تقييم الزباين"
+    "settings_reviews_btn": "تقييم الزباين",
+    "save_export": "طلّع الحفظ برّه",
+    "save_import": "هات حفظ من ملف",
+    "save_export_ok": "الحفظ اتصدّر. الملف في المكان اللي اخترته.",
+    "save_export_cancel": "التصدير اتلغى.",
+    "save_export_failed": "التصدير ما نفعش. جرّب تاني.",
+    "save_import_cancel": "الاستيراد اتلغى.",
+    "save_import_failed": "الملف ده ما ينفعش — مش ملف حفظ بتاع قهوة المصريين.",
+    "save_import_corrupt": "الملف تالف أو ناقص. حفظك الحالي زي ما هو.",
+    "save_import_newer": "الملف من نسخة أحدث من اللعبة. حدّث اللعبة الأول، وحفظك الحالي زي ما هو.",
+    "save_import_ok": "الحفظ اترجع. أهلاً بيك تاني.",
+    "save_import_confirm": "استيراد الحفظ",
+    "save_import_confirm_body": "الحفظ ده: مستوى {level}، {gold} جنيه، يوم {day}.\nهيكتب فوق تقدمك الحالي. هعمل نسخة أمان الأول.",
+    "save_import_confirm_older": "الملف ده من نسخة قديمة ({version}). هيترقّى لوحده، بس راجع المستوى والفلوس بعد الاستيراد.",
+    "save_import_yes": "استورد",
+    "save_import_no": "سيبني",
+    "save_import_pick": "اختار ملف الحفظ",
+    "save_import_working": "مستني الملف…"
   }
 }

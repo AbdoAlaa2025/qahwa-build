@@ -35,11 +35,16 @@ func _on_autosave() -> void:
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(BACKUP_PATH)
 
-func save_game() -> bool:
-	last_error = ""
+func build_payload() -> Dictionary:
 	var payload := GameState.to_dict()
 	payload["saved_at"] = Time.get_datetime_string_from_system()
 	payload["game"] = "qahwet_el_masryeen"
+	payload["app_version"] = str(ProjectSettings.get_setting("application/config/version", ""))
+	return payload
+
+func save_game() -> bool:
+	last_error = ""
+	var payload := build_payload()
 	var text := JSON.stringify(payload, "\t")
 	if not _write_text(TMP_PATH, text):
 		return false
@@ -127,6 +132,54 @@ func _validate(d: Dictionary) -> bool:
 	if version <= 0 or version > GameState.SAVE_VERSION:
 		return false
 	return true
+
+## فحص ملف حفظ جاي من برّه: "ok" / "older" / "newer" / "corrupt"
+func validate_dict(d: Dictionary) -> String:
+	if d.is_empty():
+		return "corrupt"
+	if not d.has("gold") or not d.has("placed") or not d.has("level"):
+		return "corrupt"
+	var version := int(d.get("save_version", 0))
+	if version <= 0:
+		return "corrupt"
+	if version > GameState.SAVE_VERSION:
+		return "newer"
+	if version < GameState.SAVE_VERSION:
+		return "older"
+	return "ok"
+
+## استيراد حفظ من نص: بياخد نسخة أمان من الحفظ الحالي الأول، وبعدين يطبّق.
+## بيرجّع "" لو نجح، أو سبب الفشل.
+func import_from_text(text: String) -> String:
+	last_error = ""
+	var d := _read_dict_from_text(text)
+	if d.is_empty():
+		last_error = "corrupt_import"
+		return "corrupt"
+	var verdict := validate_dict(d)
+	if verdict == "corrupt" or verdict == "newer":
+		last_error = "import_" + verdict
+		return verdict
+	# نسخة أمان داخلية قبل أي كتابة فوق الحفظ الحالي
+	if FileAccess.file_exists(SAVE_PATH):
+		var bak := "user://savegame.before-import.json"
+		DirAccess.copy_absolute(SAVE_PATH, bak)
+	GameState.apply_dict(_migrate(d))
+	_after_load()
+	if not save_game():
+		last_error = "import_save_failed"
+		return "save_failed"
+	return ""
+
+func _read_dict_from_text(text: String) -> Dictionary:
+	if text.strip_edges().is_empty():
+		return {}
+	var json := JSON.new()
+	if json.parse(text) != OK:
+		return {}
+	if typeof(json.data) != TYPE_DICTIONARY:
+		return {}
+	return json.data as Dictionary
 
 ## ترقية ملف حفظ قديم لشكل أحدث. Phase 0 عندها إصدار واحد بس.
 func _migrate(d: Dictionary) -> Dictionary:

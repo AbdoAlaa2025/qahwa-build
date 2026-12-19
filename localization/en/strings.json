@@ -312,6 +312,23 @@
     "reviews_count_two": "2 reviews",
     "reviews_count_few": "{value} reviews",
     "reviews_count_many": "{value} reviews",
-    "settings_reviews_btn": "Customer reviews"
+    "settings_reviews_btn": "Customer reviews",
+    "save_export": "Export save",
+    "save_import": "Import save",
+    "save_export_ok": "Save exported to the place you picked.",
+    "save_export_cancel": "Export cancelled.",
+    "save_export_failed": "Export didn't work. Try again.",
+    "save_import_cancel": "Import cancelled.",
+    "save_import_failed": "That file isn't a Qahwet El Masryeen save.",
+    "save_import_corrupt": "The file is damaged or incomplete. Your current save is untouched.",
+    "save_import_newer": "That save comes from a newer version. Update the game first. Your current save is untouched.",
+    "save_import_ok": "Save restored. Welcome back.",
+    "save_import_confirm": "Import save",
+    "save_import_confirm_body": "This save: level {level}, {gold} EGP, day {day}.\nIt will overwrite your current progress. A safety copy is made first.",
+    "save_import_confirm_older": "This file is from an older version ({version}). It will be upgraded; check your level and money after importing.",
+    "save_import_yes": "Import",
+    "save_import_no": "Leave it",
+    "save_import_pick": "Pick a save file",
+    "save_import_working": "Waiting for the file…"
   }
 }

@@ -38,11 +38,34 @@ jobs:
           TPL=~/.local/share/godot/export_templates/4.8.stable/android_source.zip
           rm -rf /tmp/tplpatch && mkdir -p /tmp/tplpatch && cd /tmp/tplpatch
           unzip -q "$TPL"
-          D=src/main/java/com/aladdinadv/qahwetmasryeen/installer
-          mkdir -p "$D"
-          cp "$GITHUB_WORKSPACE/tools/android/Installer.java" "$D/Installer.java"
+          for d in "$GITHUB_WORKSPACE"/tools/android/*/; do
+            name=$(basename "$d")
+            dest="src/main/java/com/aladdinadv/qahwetmasryeen/$name"
+            mkdir -p "$dest"
+            cp "$d"*.java "$dest"/
+            echo "injected: $name -> $dest"
+          done
+          python3 - <<'PYEOF'
+import io
+p = "src/main/AndroidManifest.xml"
+s = io.open(p, encoding="utf-8").read()
+acts = """
+        <activity
+            android:name="com.aladdinadv.qahwetmasryeen.saveshare.ExportActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name="com.aladdinadv.qahwetmasryeen.saveshare.ImportActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+"""
+if "ExportActivity" not in s:
+    s = s.replace("</application>", acts + "    </application>")
+    io.open(p, "w", encoding="utf-8").write(s)
+print("manifest activities:", s.count("Activity"))
+PYEOF
           zip -qr "$TPL" .
-          unzip -l "$TPL" | grep -c Installer.java
+          unzip -l "$TPL" | grep -E "SaveIO.java|ExportActivity.java|ImportActivity.java|Installer.java" | wc -l
           cd "$GITHUB_WORKSPACE"
       - name: Android SDK (المستخدم هو اللي على الـrunner)
         run: |
