@@ -46,7 +46,8 @@ func _card_head(order: Dictionary) -> HBoxContainer:
 	}), 21, UITheme.COL_CREAM, true)
 	# نوع الطلب الأول في الصف (يمين في العربي): تيك أواي / توصيل / كاترينج
 	var kind := String(order.get("kind", "delivery"))
-	var kind_label := UITheme.label(L.t("order_kind_" + kind), 17, UITheme.COL_TEAL)
+	var kind_color: Color = UITheme.COL_GOLD if kind == "catering" else UITheme.COL_TEAL
+	var kind_label := UITheme.label(L.t("order_kind_" + kind), 17, kind_color)
 	kind_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	kind_label.custom_minimum_size = Vector2(76, 0)
 	head.add_child(kind_label)
@@ -63,9 +64,16 @@ func _card_meta(order: Dictionary) -> Label:
 	}), 19, UITheme.COL_RED if late else UITheme.COL_MUTED)
 	return meta
 
+## الكاترينج طلب كبير: كارت بحدّ ذهبي أتخن شوية عشان يبان من بعيد.
+func _style_card(card: PanelContainer, order: Dictionary) -> void:
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if String(order.get("kind", "")) == "catering":
+		card.add_theme_stylebox_override("panel",
+			UITheme.box(UITheme.COL_PANEL_LIGHT, 18, 2, UITheme.COL_GOLD))
+
 func _offered_card(order: Dictionary) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_card(card, order)
 	var col := UITheme.vbox(8)
 	card.add_child(col)
 	col.add_child(_card_head(order))
@@ -89,7 +97,7 @@ func _offered_card(order: Dictionary) -> PanelContainer:
 
 func _active_card(order: Dictionary) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_card(card, order)
 	var col := UITheme.vbox(8)
 	card.add_child(col)
 	col.add_child(_card_head(order))

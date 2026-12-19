@@ -104,6 +104,7 @@ func accept(uid: int) -> bool:
 			pending.remove_at(i)
 			active.append(d)
 			EventBus.notify.emit(L.t("order_accepted", {}), "info")
+			EventBus.order_accepted.emit(d)
 			return true
 	return false
 

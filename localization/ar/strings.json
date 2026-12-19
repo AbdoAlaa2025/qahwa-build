@@ -340,7 +340,7 @@
     "shift_income": "دخل النهاردة: {value}",
     "shift_expense": "مصروف النهاردة: {value}",
     "shift_net": "صافي النهاردة: {value}",
-    "shift_lost": "زباين مشيوا من غير خدمة: {value}",
+    "shift_lost": "مشيوا من غير خدمة: {value}",
     "shift_lost_zero": "كل الزباين اتخدموا",
     "shift_next": "ابدأ شيفت جديد",
     "shift_hint": "العداد بيبدأ من أول الشيفت",
@@ -366,6 +366,10 @@
     "order_one": "طلب واحد",
     "order_two": "طلبين",
     "order_few": "{n} طلبات",
-    "order_many": "{n} طلب"
+    "order_many": "{n} طلب",
+    "customer_one": "زبون واحد",
+    "customer_two": "زبونين",
+    "customer_few": "{n} زباين",
+    "customer_many": "{n} زبون"
   }
 }

@@ -366,6 +366,10 @@
     "order_one": "{n} order",
     "order_two": "{n} orders",
     "order_few": "{n} orders",
-    "order_many": "{n} orders"
+    "order_many": "{n} orders",
+    "customer_one": "{n} customer",
+    "customer_two": "{n} customers",
+    "customer_few": "{n} customers",
+    "customer_many": "{n} customers"
   }
 }

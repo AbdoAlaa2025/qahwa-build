@@ -67,6 +67,7 @@ func _ready() -> void:
 	placement.setup(self)
 
 	EventBus.order_delivered.connect(_on_order_delivered)
+	EventBus.order_accepted.connect(_on_order_accepted)
 	hud = HUD.new()
 	hud.name = "HUD"
 	add_child(hud)
@@ -1055,14 +1056,20 @@ func _process(delta: float) -> void:
 		return
 	_update_bubbles()
 
-## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب.
+## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب بعد التسليم.
 func _on_order_delivered(_order: Dictionary) -> void:
-	var from: Vector2 = get_cashier_position()
-	var door: Vector2 = get_door_position()
+	_spawn_courier([get_cashier_position(), get_door_position()])
+
+## وقبلها، لما تقبل الطلب، بييجي من الباب للكاشير يستلمه — الحركة دي بتخلي
+## الطلب يبان إنه اتحرّك فعلًا مش رقم في لستة.
+func _on_order_accepted(_order: Dictionary) -> void:
+	_spawn_courier([get_door_position(), get_cashier_position()])
+
+func _spawn_courier(points: Array) -> void:
 	var w := DeliveryWorker.new()
 	w.name = "Courier"
-	w.setup("res://assets/art/customers/customer_businessman.png", [from, door], 115.0)
-	w.position = from
+	w.setup("res://assets/art/customers/customer_businessman.png", points, 115.0)
+	w.position = points[0]
 	w.gone.connect(func() -> void: couriers.erase(w))
 	add_child(w)
 	couriers.append(w)
