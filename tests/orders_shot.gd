@@ -29,6 +29,8 @@ func _ready() -> void:
 	print("KINDS ", want)
 	var p: PanelBase = cafe.hud.open_panel("orders")
 	await get_tree().create_timer(0.8).timeout
+	for o in Orders.pending:
+		print("PRINT ORDERS ", o.get("kind"), " left=", o.get("deadline_left"), " total=", o.get("deadline_total"), " -> ", L.duration(int(ceil(float(o.get("deadline_left", 0.0))))))
 	if p.fade != null:
 		print("FADE visible=", p.fade.visible, " rect=", p.fade.get_global_rect(), " scroll=", p.scroll.get_global_rect(), " content=", p.content.size)
 	await _shot("101_orders_kinds")

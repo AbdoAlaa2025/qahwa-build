@@ -107,10 +107,9 @@ func _active_card(order: Dictionary) -> PanelContainer:
 		col.add_child(UITheme.label(L.t("order_not_ready"), 18, UITheme.COL_GOLD))
 	return card
 
-## سطر الأطباق: كل طبق واسمه وعدده بلون عادي، والناقص في سطر لوحده.
-## الأحمر معناه «فيه مشكلة» — فلازم جنبه كلمة تقول إيه المشكلة.
-func _dish_line(order: Dictionary) -> VBoxContainer:
-	var col := UITheme.vbox(4)
+## سطر الأطباق: كل صنف على سطره بعدده، والنقص جوّه نفس السطر («· ناقصك»).
+## الأحمر معناه «فيه مشكلة» — فالكلمة جنبه تقول إيه المشكلة.
+func _dish_line(order: Dictionary) -> HFlowContainer:
 	# الأطباق بتلفّ على أكتر من سطر لما تكون كتير (الكاترينج ٤–٦ أطباق)
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", 14)
@@ -121,7 +120,6 @@ func _dish_line(order: Dictionary) -> VBoxContainer:
 	for rid in dishes:
 		var key := String(rid)
 		seen[key] = int(seen.get(key, 0)) + 1
-	var missing: Array = []
 	for key in seen.keys():
 		var need: int = int(seen[key])
 		var have: int = GameState.ready_count(String(key))
@@ -129,18 +127,15 @@ func _dish_line(order: Dictionary) -> VBoxContainer:
 		var name := L.name_of(recipe)
 		# عزل الرقم (LRI…PDI) عشان «اسم × عدد» تفضل بنفس الترتيب جوه السطر العربي
 		var txt := "%s × %s" % [name, "\u2066" + L.num(need) + "\u2069"]
-		if have < need:
-			missing.append(name)
-		var pill := UITheme.label(txt, 18, UITheme.COL_CREAM)
-		# لازم نص صريح للعرض: OVERRUN_TRIM بيخلّي أقل عرض = ١ بكسل فالكلمة تختفي جوه HBox
+		var missing: bool = have < need
+		if missing:
+			txt += " · " + L.t("order_short_tag")
+		var pill := UITheme.label(txt, 18, UITheme.COL_RED if missing else UITheme.COL_CREAM)
+		# لازم نص صريح للعرض: OVERRUN_TRIM بيخلّي أقل عرض = ١ بكسل فالكلمة تختفي جوه HFlow
 		pill.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-		# الواجهة RTL، فـ LEFT هنا معناه آخر السطر ناحية اليمين على الشاشة
 		pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.add_child(pill)
-	col.add_child(row)
-	if not missing.is_empty():
-		col.add_child(UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 18, UITheme.COL_RED))
-	return col
+	return row
 
 func _on_accept(uid: int) -> void:
 	Audio.play_sfx("click")

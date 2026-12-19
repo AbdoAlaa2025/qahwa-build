@@ -359,6 +359,7 @@
     "worker_two": "عاملين",
     "worker_few": "{n} عمال",
     "worker_many": "{n} عامل",
-    "order_short": "ناقصك: {items}"
+    "order_short": "ناقصك: {items}",
+    "order_short_tag": "ناقصك"
   }
 }
