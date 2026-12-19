@@ -69,7 +69,7 @@ func _recipe_row(recipe_id: String) -> PanelContainer:
 	row.add_child(col)
 	var unlocked := GameState.is_recipe_unlocked(recipe_id)
 	col.add_child(UITheme.label(L.name_of(recipe), 21, UITheme.COL_CREAM if unlocked else UITheme.COL_MUTED))
-	col.add_child(UITheme.label("%s: %s   ·   %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
+	col.add_child(UITheme.label("%s: %s، %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
 		L.t("prep_time_label"), L.seconds(int(recipe.get("prep_time", 0)))], 17, UITheme.COL_GOLD, true))
 
 	var missing := GameState.missing_ingredients(recipe)

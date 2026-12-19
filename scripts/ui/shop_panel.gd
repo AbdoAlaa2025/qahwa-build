@@ -52,7 +52,7 @@ func _furniture_card(item: Dictionary) -> PanelContainer:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
 	col.add_child(UITheme.label(L.name_of(item), 21, UITheme.COL_CREAM))
-	col.add_child(UITheme.label("%s: %s   ·   %s: %s" % [L.t("price_label"), L.money(int(item.get("price", 0))),
+	col.add_child(UITheme.label("%s: %s، %s: %s" % [L.t("price_label"), L.money(int(item.get("price", 0))),
 		L.t("shop_style"), String(item.get("style", ""))], 17, UITheme.COL_GOLD))
 	if int(item.get("unlock_level", 1)) > GameState.level:
 		col.add_child(UITheme.label(L.t("unlock_level_label", {"value": L.num(int(item.get("unlock_level", 1)))}), 16, UITheme.COL_RED))
@@ -87,7 +87,7 @@ func _build_ingredients() -> void:
 		col.add_child(UITheme.label(L.name_of(ing), 21, UITheme.COL_CREAM))
 		var pack := int(ing.get("pack_size", 1))
 		var price := int(ing.get("buy_price", 1)) * pack
-		col.add_child(UITheme.label("%s: %s   ·   %s: %s %s" % [L.t("qty_col"),
+		col.add_child(UITheme.label("%s: %s، %s: %s %s" % [L.t("qty_col"),
 			L.num(GameState.ingredient_count(iid)), L.t("price_label"), L.money(price),
 			String(ing.get("unit_ar", ""))], 17, UITheme.COL_MUTED))
 

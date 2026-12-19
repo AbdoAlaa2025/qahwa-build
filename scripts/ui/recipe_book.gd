@@ -38,7 +38,7 @@ func _recipe_card(recipe: Dictionary) -> PanelContainer:
 	var title := UITheme.label(L.name_of(recipe), 22, UITheme.COL_CREAM if unlocked else UITheme.COL_MUTED)
 	col.add_child(title)
 
-	var details := "%s: %s   ·   %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
+	var details := "%s: %s، %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
 		L.t("prep_time_label"), L.seconds(int(recipe.get("prep_time", 0)))]
 	col.add_child(UITheme.label(details, 18, UITheme.COL_GOLD))
 

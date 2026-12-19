@@ -4,13 +4,16 @@ extends PanelBase
 ## Customer reviews: the average on top, then the latest reviews with stars and comment.
 
 func build_content() -> void:
-	var avg := Reviews.average_text()
-	var head := UITheme.label(L.t("reviews_average", {"value": avg}), 26, UITheme.COL_GOLD)
-	content.add_child(head)
 	var n := Reviews.count()
-	var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
-		L.t("reviews_count_few"), L.t("reviews_count_many"))
-	content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
+	# لو مفيش تقييمات: كلام بدل «★ —» — الشرطة مش قيمة
+	var head_text := L.t("reviews_average_none") if n == 0 else L.t("reviews_average", {"value": Reviews.average_text()})
+	var head := UITheme.label(head_text, 26, UITheme.COL_GOLD)
+	content.add_child(head)
+	# صفر مش معلومة: السطر بيتشال خالص بدل «آخر ٠ تقييم»
+	if n > 0:
+		var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
+			L.t("reviews_count_few"), L.t("reviews_count_many"))
+		content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
 	content.add_child(UITheme.spacer(10))
 	var items: Array = Reviews.list()
 	if items.is_empty():

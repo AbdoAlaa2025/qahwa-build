@@ -6,13 +6,16 @@ extends PanelBase
 func build_content() -> void:
 	var team := Staff.hired()
 	var wages := Staff.daily_wages()
-	content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages), "count": L.num(team.size())}), 20, UITheme.COL_MUTED, true))
 	content.add_child(UITheme.label(L.t("cleanliness_line", {"value": L.num(int(round(GameState.cleanliness)))}), 20, UITheme.COL_TEAL, true))
 	content.add_child(UITheme.label(L.t("staff_clean_note"), 18, UITheme.COL_MUTED, true))
 
 	if team.is_empty():
+		# مفيش فريق: سطر الرواتب بـ٠ مش بيضيف حاجة، بنقوله بالكلام بدله
 		content.add_child(UITheme.label(L.t("staff_empty"), 20, UITheme.COL_MUTED, true))
 	else:
+		# سطر لكل رقم: «٠ ج.م، عدد الفريق ٠» كانت بتتلخبط في العرض
+		content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages)}), 20, UITheme.COL_MUTED, true))
+		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.num(team.size())}), 20, UITheme.COL_MUTED, true))
 		content.add_child(UITheme.label(L.t("staff_current"), 24, UITheme.COL_GOLD))
 		for m in team:
 			content.add_child(_hired_card(m))
@@ -42,7 +45,7 @@ func _hired_card(member: Dictionary) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
 
-	var name_line := "%s — %s" % [String(member.get("name", "")), L.name_of(def)]
+	var name_line := "%s، %s" % [String(member.get("name", "")), L.name_of(def)]
 	col.add_child(UITheme.label(name_line, 21, UITheme.COL_CREAM))
 	col.add_child(UITheme.label(L.t("staff_level_line", {"value": L.num(int(member.get("level", 1)))}) + " / " + L.num(int(def.get("max_level", 5))), 18, UITheme.COL_MUTED))
 	col.add_child(UITheme.label(L.t("staff_wage_line", {"value": L.money(int(def.get("wage_per_day", 0)))}), 18, UITheme.COL_MUTED))

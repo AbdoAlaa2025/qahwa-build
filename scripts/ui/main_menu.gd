@@ -80,7 +80,7 @@ func _ready() -> void:
 
 func _refresh_status() -> void:
 	if SaveManager.has_save():
-		status_label.text = "%s · %s" % [L.level_label(GameState.level), L.money(GameState.gold)]
+		status_label.text = "%s، %s" % [L.level_label(GameState.level), L.money(GameState.gold)]
 	else:
 		status_label.text = ""
 
