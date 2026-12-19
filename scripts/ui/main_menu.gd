@@ -98,7 +98,11 @@ func _on_new_game() -> void:
 	Audio.play_sfx("click")
 	if SaveManager.has_save():
 		var dialog := ConfirmationDialog.new()
-		dialog.dialog_text = L.t("delete_save_confirm")
+		dialog.dialog_text = L.t("delete_save_confirm", {
+			"level": L.num(str(GameState.level)),
+			"gold": L.num(str(GameState.gold)),
+			"day": L.num(str(GameState.day_number)),
+		})
 		dialog.title = L.t("new_game")
 		dialog.confirmed.connect(func() -> void:
 			SaveManager.delete_save()

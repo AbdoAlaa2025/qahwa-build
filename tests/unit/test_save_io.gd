@@ -65,4 +65,13 @@ func run() -> Array:
 	GameState.reset_new_game()
 	truthy("save still loads", SaveManager.load_game(), SaveManager.last_error)
 	truthy("loaded gold is not the overwritten one", GameState.gold >= 500 and GameState.gold != 999, str(GameState.gold))
+	# المسح بياخد نسخة أمان الأول
+	GameState.gold = 777
+	SaveManager.save_game()
+	SaveManager.delete_save()
+	truthy("delete keeps a safety copy", FileAccess.file_exists("user://savegame.before-delete.json"), "")
+	truthy("save itself is gone", not FileAccess.file_exists("user://savegame.json"), "")
+	var keep: Variant = JSON.parse_string(FileAccess.get_file_as_string("user://savegame.before-delete.json"))
+	eq("safety copy holds the deleted save", int((keep as Dictionary).get("gold", 0)), 777)
+
 	return results

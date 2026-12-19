@@ -5,6 +5,8 @@ extends Node
 const SAVE_PATH := "user://savegame.json"
 const BACKUP_PATH := "user://savegame.bak.json"
 const TMP_PATH := "user://savegame.tmp.json"
+const BEFORE_DELETE_PATH := "user://savegame.before-delete.json"
+const BEFORE_IMPORT_PATH := "user://savegame.before-import.json"
 
 var last_error: String = ""
 var last_load_note: String = "none"
@@ -90,6 +92,9 @@ func _after_load() -> void:
 	EventBus.game_loaded.emit(SAVE_PATH)
 
 func delete_save() -> void:
+	# نسخة أمان قبل المسح — المسح مالوش رجعة غير بالملف ده
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.copy_absolute(SAVE_PATH, BEFORE_DELETE_PATH)
 	for path in [SAVE_PATH, BACKUP_PATH, TMP_PATH]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
@@ -162,8 +167,7 @@ func import_from_text(text: String) -> String:
 		return verdict
 	# نسخة أمان داخلية قبل أي كتابة فوق الحفظ الحالي
 	if FileAccess.file_exists(SAVE_PATH):
-		var bak := "user://savegame.before-import.json"
-		DirAccess.copy_absolute(SAVE_PATH, bak)
+		DirAccess.copy_absolute(SAVE_PATH, BEFORE_IMPORT_PATH)
 	GameState.apply_dict(_migrate(d))
 	_after_load()
 	if not save_game():

@@ -34,4 +34,16 @@ func _ready() -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://shots/80_import_confirm.png")
 	print("SHOT import confirm")
+
+	# اقفل نافذة الاستيراد وافتح نافذة مسح الحفظ
+	for c in p.get_children():
+		if c is ConfirmationDialog:
+			c.hide()
+			c.queue_free()
+	await get_tree().create_timer(0.4).timeout
+	p._on_delete()
+	await get_tree().create_timer(0.8).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://shots/81_delete_confirm.png")
+	print("SHOT delete confirm")
 	get_tree().quit(0)

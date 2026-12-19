@@ -139,6 +139,9 @@ func _on_import_ready(ok: bool, text: String, note: String) -> void:
 	_ask_import(text, info)
 
 func _ask_import(text: String, info: Dictionary) -> void:
+	# «مستني الملف…» مايفضلش مقطوع تحت النافذة
+	if is_instance_valid(_io_status):
+		_io_status.text = ""
 	var body := L.t("save_import_confirm_body", {
 		"level": L.num(str(info["level"])),
 		"gold": L.num(str(info["gold"])),
@@ -193,7 +196,11 @@ func _on_save() -> void:
 
 func _on_delete() -> void:
 	var dialog := ConfirmationDialog.new()
-	dialog.dialog_text = L.t("delete_save_confirm")
+	dialog.dialog_text = L.t("delete_save_confirm", {
+		"level": L.num(str(GameState.level)),
+		"gold": L.num(str(GameState.gold)),
+		"day": L.num(str(GameState.day_number)),
+	})
 	dialog.title = L.t("delete_save")
 	# الترتيب: «إلغاء» الذهبي على اليمين، و«امسح» الأحمر على الشمال — أخطر زرار مايكونش تحت الإيد.
 	dialog.ok_button_text = L.t("delete_confirm_yes")
