@@ -45,25 +45,7 @@ jobs:
             cp "$d"*.java "$dest"/
             echo "injected: $name -> $dest"
           done
-          python3 - <<'PYEOF'
-import io
-p = "src/main/AndroidManifest.xml"
-s = io.open(p, encoding="utf-8").read()
-acts = """
-        <activity
-            android:name="com.aladdinadv.qahwetmasryeen.saveshare.ExportActivity"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <activity
-            android:name="com.aladdinadv.qahwetmasryeen.saveshare.ImportActivity"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-"""
-if "ExportActivity" not in s:
-    s = s.replace("</application>", acts + "    </application>")
-    io.open(p, "w", encoding="utf-8").write(s)
-print("manifest activities:", s.count("Activity"))
-PYEOF
+          python3 "$GITHUB_WORKSPACE/tools/android/patch_manifest.py" src/main/AndroidManifest.xml
           zip -qr "$TPL" .
           unzip -l "$TPL" | grep -E "SaveIO.java|ExportActivity.java|ImportActivity.java|Installer.java" | wc -l
           cd "$GITHUB_WORKSPACE"
