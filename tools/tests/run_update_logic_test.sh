@@ -6,9 +6,13 @@ JAR="$(ls -d "$SDK"/platforms/android-*/android.jar 2>/dev/null | tail -1)"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="$(mktemp -d)"
+# org.json داخل android.jar مجرد stub بيرمي "Stub!" على الـJVM، فبنجيب تنفيذ حقيقي
+JSON_JAR="$OUT/json.jar"
+curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar" -o "$JSON_JAR"
+[ -s "$JSON_JAR" ] || { echo "no org.json"; exit 2; }
 curl -fsSL "https://api.github.com/repos/AbdoAlaa2025/qahwa-releases/releases?per_page=100" -o "$OUT/releases.json"
-javac -nowarn -cp "$JAR" -d "$OUT" \
+javac -nowarn -cp "$JSON_JAR:$JAR" -d "$OUT" \
   "$ROOT/tools/android/updater/UpdateNotifier.java" \
   "$ROOT/tools/android/updater/UpdateCheckReceiver.java" \
   "$ROOT/tools/tests/UpdateLogicTest.java"
-java -cp "$OUT:$JAR" com.aladdinadv.qahwetmasryeen.updater.UpdateLogicTest "$OUT/releases.json"
+java -cp "$OUT:$JSON_JAR:$JAR" com.aladdinadv.qahwetmasryeen.updater.UpdateLogicTest "$OUT/releases.json"
