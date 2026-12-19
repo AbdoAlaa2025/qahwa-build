@@ -33,7 +33,7 @@ func _daily_card() -> void:
 		parts.append(L.money(int(reward.get("gold", 0))))
 	if int(reward.get("gems", 0)) > 0:
 		parts.append("%s ◆" % L.num(int(reward.get("gems", 0))))
-	col.add_child(UITheme.label(" · ".join(parts), 19, UITheme.COL_CREAM))
+	col.add_child(UITheme.label(" • ".join(parts), 19, UITheme.COL_CREAM))
 
 	if Daily.can_claim():
 		var b := UITheme.primary(UITheme.button(L.t("daily_claim"), 56, 21))
@@ -86,15 +86,17 @@ func _mission_card(row: Dictionary) -> PanelContainer:
 	bar.max_value = float(row.get("target", 1))
 	bar.value = float(row.get("progress", 0))
 	bar.show_percentage = false
-	col.add_child(bar)
+	# التقدم أهم رقم في الكارت: جنب الشريط مش في الطرف التاني
+	var bar_row := UITheme.hbox(10)
+	col.add_child(bar_row)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar_row.add_child(bar)
 
+	var prog := UITheme.label(L.progress_text(int(row.get("progress", 0)), int(row.get("target", 1))), 19, UITheme.COL_CREAM)
+	prog.custom_minimum_size = Vector2(90, 0)
+	bar_row.add_child(prog)
 	var foot := UITheme.hbox(10)
 	col.add_child(foot)
-	var prog := UITheme.label(L.progress_text(int(row.get("progress", 0)), int(row.get("target", 1))), 17, UITheme.COL_MUTED)
-	# «٠ من ١» بياخد خُمس العرض، والمكافأة الباقي — وإلا سطر المكافأة بيتقص
-	prog.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	prog.size_flags_stretch_ratio = 0.18
-	foot.add_child(prog)
 	var reward: Dictionary = def.get("reward", {})
 	var parts: Array[String] = []
 	if int(reward.get("gold", 0)) > 0:
@@ -104,7 +106,7 @@ func _mission_card(row: Dictionary) -> PanelContainer:
 	if int(reward.get("xp", 0)) > 0:
 		parts.append(L.count_noun(int(reward["xp"]), "xp"))
 	if not parts.is_empty():
-		var reward_label := UITheme.label(L.t("reward_label") + ": " + " · ".join(parts), 17, UITheme.COL_GOLD, true)
+		var reward_label := UITheme.label(L.t("reward_label") + ": " + " • ".join(parts), 17, UITheme.COL_GOLD, true)
 		reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reward_label.size_flags_stretch_ratio = 1.0
 		reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

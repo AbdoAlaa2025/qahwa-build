@@ -107,14 +107,19 @@ func level_label(value: int) -> String:
 ## عدّ + اسم بالقاعدة العربية: 1 مفرد، 2 مثنى، 3–10 جمع، 11+ مفرد.
 ## الكلمات نفسها في localization (dish_one/dish_two/dish_few/dish_many) مش في الكود.
 func count_noun(value: int, base: String) -> String:
-	var key := base + "_many"
-	if value == 1:
-		key = base + "_one"
-	elif value == 2:
-		key = base + "_two"
-	elif value >= 3 and value <= 10:
-		key = base + "_few"
-	return t(key, {"n": num(value)})
+	return count(value, t(base + "_one"), t(base + "_two"), t(base + "_few"), t(base + "_many"))
+
+## القاعدة العربية الواحدة: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد.
+## كل اسم معدود لازم يعدي من هنا — الرقم لوحده مش كفاية.
+func count(n: int, one: String, two: String, few: String, many: String) -> String:
+	var phrase := many
+	if n == 1:
+		phrase = one
+	elif n == 2:
+		phrase = two
+	elif n >= 3 and n <= 10:
+		phrase = few
+	return phrase.replace("{n}", num(n))
 
 ## النسبة: الرقم الأول وبعده علامة النسبة (٪ في العربي) — العلامة مايجيش قبل الرقم.
 ## جمع عربي: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد.

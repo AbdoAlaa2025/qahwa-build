@@ -327,7 +327,7 @@
     "save_import_confirm_body": "This save: level {level} · {gold} EGP · day {day}\nIt will overwrite your current progress. A safety copy is made first",
     "save_import_confirm_older": "This file is from an older version ({version}). It will be upgraded; check your level and money after importing.",
     "save_import_yes": "Import",
-    "save_import_no": "Leave it",
+    "save_import_no": "Cancel",
     "save_import_pick": "Pick a save file",
     "save_import_working": "Waiting for the file…"
   }

@@ -74,7 +74,8 @@ func build_content() -> void:
 	content.add_child(UITheme.label(L.t("about_text"), 18, UITheme.COL_MUTED))
 	content.add_child(UITheme.label(L.t("offline_note"), 18, UITheme.COL_GREEN))
 	var version := str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
-	content.add_child(UITheme.label(L.t("version_label", {"value": L.num(version)}), 17, UITheme.COL_MUTED))
+	# رقم النسخة بيفضل لاتيني — زي التليفونات واللينكات
+	content.add_child(UITheme.label(L.t("version_label", {"value": version}), 17, UITheme.COL_MUTED))
 
 func _set_locale(code: String) -> void:
 	L.set_locale(code)

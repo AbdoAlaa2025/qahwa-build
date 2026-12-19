@@ -15,9 +15,15 @@ func _collect_texts(node: Node, out: Array[String]) -> void:
 	for child in node.get_children():
 		_collect_texts(child, out)
 
+## رقم النسخة لاتيني بقرار صاحب المشروع (زي التليفون واللينك) — مش مخالفة
+func _is_version_line(text: String) -> bool:
+	return text.begins_with("نسخة ") or text.begins_with("Version ")
+
 func _latin_hits(texts: Array[String]) -> Array[String]:
 	var hits: Array[String] = []
 	for text in texts:
+		if _is_version_line(text):
+			continue
 		for i in text.length():
 			if LATIN.find(text.substr(i, 1)) >= 0:
 				hits.append(text)
