@@ -109,6 +109,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm || true
       - name: emulator and real notification
+        id: emu
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -134,6 +135,10 @@ jobs:
             adb logcat -d | grep -aiE "qahwa|UpdateNotifier|UpdateCheck|AndroidRuntime|Stub!" | tail -60 || true
             adb shell dumpsys notification --noredact | grep -A4 com.aladdinadv.qahwetmasryeen || true
             if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "A_NOTIFICATION_OK"; else echo "A_NOTIFICATION_MISSING"; exit 1; fi
+            adb shell cmd statusbar expand-notifications || true
+            sleep 3
+            adb exec-out screencap -p > "$GITHUB_WORKSPACE/notif.png" || true
+            ls -l "$GITHUB_WORKSPACE/notif.png" || true
             echo "===== case B: permission denied ====="
             adb shell pm revoke com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
             adb shell cmd notification cancel_all 2>/dev/null || true
@@ -146,6 +151,13 @@ jobs:
             adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
             sleep 6
             adb shell pidof com.aladdinadv.qahwetmasryeen && echo "C_APP_RUNNING" || (echo "C_APP_CRASHED"; exit 1)
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notify-shot
+          path: notif.png
+          if-no-files-found: warn
 
   logic-test:
     runs-on: ubuntu-latest
