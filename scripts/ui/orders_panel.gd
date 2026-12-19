@@ -133,7 +133,7 @@ func _dish_line(order: Dictionary) -> VBoxContainer:
 		if have < need:
 			missing.append(txt)
 			continue
-		var pill := UITheme.label(txt, 18, UITheme.COL_CREAM)
+		var pill := UITheme.label(txt, 21, UITheme.COL_CREAM)
 		# لازم نص صريح للعرض: OVERRUN_TRIM بيخلّي أقل عرض = ١ بكسل فالكلمة تختفي جوه HFlow
 		pill.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -141,7 +141,7 @@ func _dish_line(order: Dictionary) -> VBoxContainer:
 	if have_row.get_child_count() > 0:
 		col.add_child(have_row)
 	if not missing.is_empty():
-		var short := UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 18, UITheme.COL_RED)
+		var short := UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 21, UITheme.COL_RED)
 		short.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		short.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		short.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
