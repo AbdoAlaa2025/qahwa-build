@@ -8,6 +8,8 @@ var root: Control = null
 var gold_label: Label = null
 var gems_label: Label = null
 var level_label: Label = null
+var pct_label: Label = null
+var pct_sign: Label = null
 var xp_bar: ProgressBar = null
 var mission_label: Label = null
 ## كارت «التربيزة الجاية»: بيقول للاعب بالظبط محتاج إيه عشان يفتح تربيزة جديدة
@@ -80,9 +82,16 @@ func _build_top_bar() -> void:
 	box.add_child(row)
 
 	level_label = UITheme.label("", 24, UITheme.COL_GOLD)
-	level_label.custom_minimum_size = Vector2(260, 0)
+	level_label.custom_minimum_size = Vector2(150, 0)
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(level_label)
+	# النسبة عنصرين منفصلين جنب المستوى: الترتيب من التخطيط مش من bidi — «٠٪» مش «٪٠»
+	pct_label = UITheme.label("", 24, UITheme.COL_MUTED)
+	pct_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pct_label.custom_minimum_size = Vector2(64, 0)
+	# اتجاه LTR صريح: الرقم وبعده النسبة زي ما هما مكتوبين — مفيش قلب bidi
+	pct_label.text_direction = Control.TEXT_DIRECTION_LTR
+	row.add_child(pct_label)
 
 	gold_label = UITheme.label("", 24, UITheme.COL_CREAM)
 	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -352,7 +361,8 @@ func refresh() -> void:
 	if gold_label == null:
 		return
 	var xp_pct: int = int(round(Progression.ratio() * 100.0))
-	level_label.text = "%s  ·  %s" % [L.level_label(GameState.level), L.pct(xp_pct)]
+	level_label.text = L.level_label(GameState.level)
+	pct_label.text = L.num(xp_pct) + "٪"
 	gold_label.text = L.money(GameState.gold)
 	gems_label.text = "◆ " + L.num(GameState.gems)
 	xp_bar.value = Progression.ratio() * 100.0

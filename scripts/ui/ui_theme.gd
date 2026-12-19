@@ -91,10 +91,11 @@ static func build() -> Theme:
 	th.set_stylebox("fill", "ProgressBar", box(COL_GOLD, 8))
 	th.set_color("font_color", "ProgressBar", COL_CREAM)
 
-	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.25), 4))
-	var grab := box(COL_GOLD_DARK, 4)
-	grab.content_margin_left = 3
-	grab.content_margin_right = 3
+	# شريط تمرير مش باين: مفيش مسار خالص، والمقبض رفيع وشبه شفاف (كان عمود ذهبي بيشد العين)
+	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.0), 3))
+	var grab := box(Color(COL_GOLD_DARK.r, COL_GOLD_DARK.g, COL_GOLD_DARK.b, 0.35), 3)
+	grab.content_margin_left = 1
+	grab.content_margin_right = 1
 	th.set_stylebox("grabber", "VScrollBar", grab)
 	th.set_stylebox("grabber_highlight", "VScrollBar", grab)
 	th.set_stylebox("grabber_pressed", "VScrollBar", grab)
