@@ -138,3 +138,16 @@ jobs:
             adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
             sleep 6
             adb shell pidof com.aladdinadv.qahwetmasryeen && echo "C_APP_RUNNING" || (echo "C_APP_CRASHED"; exit 1)
+
+  logic-test:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: update logic on the real releases feed (JVM)
+        run: bash tools/tests/run_update_logic_test.sh

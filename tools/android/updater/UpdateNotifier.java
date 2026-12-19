@@ -75,38 +75,27 @@ public final class UpdateNotifier {
         try {
             String newestName = null;
             int newestCode = -1;
+            boolean listRead = false;
             try {
                 String body = fetch(RELEASES);
-                org.json.JSONArray arr = new org.json.JSONArray(body);
-                int[] best = null;
-                for (int i = 0; i < arr.length(); i++) {
-                    JSONObject r = arr.optJSONObject(i);
-                    if (r == null) continue;
-                    if (r.optBoolean("draft", false) || r.optBoolean("prerelease", false)) continue;
-                    int[] v = parseVersion(r.optString("tag_name", ""));
-                    if (v == null) continue;
-                    if (best == null || compare(v, best) > 0) {
-                        best = v;
-                        newestName = r.optString("tag_name", "");
-                    }
+                listRead = true;
+                newestName = decide(body, installedName(ctx));
+                if (newestName != null) {
+                    int[] v = parseVersion(newestName);
+                    if (v != null) newestCode = v[0] * 10000 + v[1] * 100 + v[2];
                 }
-                if (best != null) newestCode = best[0] * 10000 + best[1] * 100 + best[2];
             } catch (Throwable ignored) { /* القايمة مش متاحة: بنجرب الاحتياطي */ }
 
             int installedCode = installedCode(ctx);
-            if (newestName == null) {
+            if (newestName == null && !listRead) {
                 // احتياطي: المانيفست — نفس المقارنة بس بالكود
                 JSONObject o = new JSONObject(fetch(FEED));
                 int code = o.optInt(CODE_KEY, -1);
                 if (code <= 0 || installedCode <= 0 || code <= installedCode) return;
                 newestCode = code;
                 newestName = o.optString("version_name", "");
-            } else {
-                int[] installed = parseVersion(installedName(ctx));
-                if (installed == null) return;
-                int[] newest = parseVersion(newestName);
-                if (newest == null || compare(newest, installed) <= 0) return;
             }
+            if (newestName == null) return;          // القايمة اتقرت ومفيش تحديث
 
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             if (sp.getInt(KEY_LAST, 0) >= newestCode) return;
@@ -114,6 +103,29 @@ public final class UpdateNotifier {
             post(ctx, cleanTag(newestName), newestCode);
             sp.edit().putInt(KEY_LAST, newestCode).apply();
         } catch (Throwable ignored) { /* شبكة: الفحص الجاي بيحاول */ }
+    }
+
+    /** قرار نقي: JSON الإصدارات + اسم النسخة المثبتة → اسم النسخة اللي نعلن عنها، أو null. */
+    public static String decide(String releasesJson, String installedVersionName) {
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray(releasesJson);
+            int[] best = null;
+            String bestTag = null;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject r = arr.optJSONObject(i);
+                if (r == null) continue;
+                if (r.optBoolean("draft", false) || r.optBoolean("prerelease", false)) continue;
+                int[] v = parseVersion(r.optString("tag_name", ""));
+                if (v == null) continue;
+                if (best == null || compare(v, best) > 0) { best = v; bestTag = r.optString("tag_name", ""); }
+            }
+            if (bestTag == null) return null;
+            int[] inst = parseVersion(installedVersionName);
+            if (inst == null) return null;
+            return compare(best, inst) > 0 ? cleanTag(bestTag) : null;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     /** «v0.7.9» → {0,7,9}. بترجع null لو مفيش أرقام مفهومة. */
