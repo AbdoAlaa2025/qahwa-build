@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.os.Build;
+import android.util.Log;
 import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -31,7 +32,13 @@ public final class UpdateNotifier {
     private static final String FEED = "https://raw.githubusercontent.com/AbdoAlaa2025/qahwa-releases/main/update_manifest.json";
     private static final String CODE_KEY = "version_code";
 
+    private static final String TAG = "QahwaUpdate";
+
     private UpdateNotifier() {}
+
+    private static void log(String msg) {
+        try { Log.i(TAG, msg); } catch (Throwable ignored) {}
+    }
 
     /** نقطة الدخول من GDScript: بتجيب الـContext بنفس طريقة Installer وتظبّط الفحص. */
     public static void install() {
@@ -76,17 +83,20 @@ public final class UpdateNotifier {
             String newestName = null;
             int newestCode = -1;
             boolean listRead = false;
+            log("check start, installed=" + installedName(ctx) + " code=" + installedCode(ctx));
             try {
                 String body = fetch(RELEASES);
                 listRead = true;
+                log("releases feed fetched, " + body.length() + " bytes");
                 newestName = decide(body, installedName(ctx));
                 if (newestName != null) {
                     int[] v = parseVersion(newestName);
                     if (v != null) newestCode = v[0] * 10000 + v[1] * 100 + v[2];
                 }
-            } catch (Throwable ignored) { /* القايمة مش متاحة: بنجرب الاحتياطي */ }
+            } catch (Throwable t) { log("releases feed failed: " + t); }
 
             int installedCode = installedCode(ctx);
+            log("decide -> " + newestName + " (listRead=" + listRead + ")");
             if (newestName == null && !listRead) {
                 // احتياطي: المانيفست — نفس المقارنة بس بالكود
                 JSONObject o = new JSONObject(fetch(FEED));
@@ -99,10 +109,11 @@ public final class UpdateNotifier {
 
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             if (sp.getInt(KEY_LAST, 0) >= newestCode) return;
-            if (!canPost(ctx)) return;               // الإذن مقفول: منسجلش حاجة عشان يتكلم أول ما يتفتح
+            if (!canPost(ctx)) { log("cannot post (permission off)"); return; }               // الإذن مقفول: منسجلش حاجة عشان يتكلم أول ما يتفتح
+            log("posting " + newestName);
             post(ctx, cleanTag(newestName), newestCode);
             sp.edit().putInt(KEY_LAST, newestCode).apply();
-        } catch (Throwable ignored) { /* شبكة: الفحص الجاي بيحاول */ }
+        } catch (Throwable t) { log("check failed: " + t); }
     }
 
     /** قرار نقي: JSON الإصدارات + اسم النسخة المثبتة → اسم النسخة اللي نعلن عنها، أو null. */
@@ -198,7 +209,8 @@ public final class UpdateNotifier {
              .setStyle(new Notification.BigTextStyle().bigText(text))
              .setContentIntent(pi).setAutoCancel(true).setOnlyAlertOnce(true);
             nm.notify(NOTIF_ID, b.build());
-        } catch (Throwable ignored) {}
+            log("notification posted id=" + NOTIF_ID);
+        } catch (Throwable t) { log("post failed: " + t); }
     }
 
     private static String fetch(String url) throws Exception {
