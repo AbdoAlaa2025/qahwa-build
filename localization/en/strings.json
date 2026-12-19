@@ -335,6 +335,14 @@
     "staff_team_line": "Team of {count}",
     "clock_am": "AM",
     "clock_pm": "PM",
-    "shift_over": "Shift over — see you tomorrow"
+    "shift_over": "Shift over — see you tomorrow",
+    "shift_title": "End of day",
+    "shift_income": "Today's income: {value}",
+    "shift_expense": "Today's spending: {value}",
+    "shift_net": "Net today: {value}",
+    "shift_lost": "Left unserved: {value}",
+    "shift_lost_zero": "Everyone got served",
+    "shift_next": "Start a new shift",
+    "shift_hint": "Counted from the start of the shift"
   }
 }

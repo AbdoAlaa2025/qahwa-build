@@ -16,6 +16,7 @@ var mission_label: Label = null
 var table_chip: PanelContainer = null
 var table_chip_title: Label = null
 var table_chip_req: Label = null
+var clock_label: Label = null
 var table_chip_buy: Button = null
 var table_chip_col: VBoxContainer = null
 var toast_label: Label = null
@@ -105,6 +106,12 @@ func _build_top_bar() -> void:
 	gems_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	gems_label.custom_minimum_size = Vector2(120, 0)
 	row.add_child(gems_label)
+
+	# ساعة اللعبة: بتتحدّث كل دقيقة لعب
+	clock_label = UITheme.label("", 24, UITheme.COL_CREAM)
+	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	clock_label.custom_minimum_size = Vector2(118, 0)
+	row.add_child(clock_label)
 
 
 
@@ -280,6 +287,8 @@ func _connect_signals() -> void:
 	EventBus.notify.connect(show_toast)
 	EventBus.placement_mode_changed.connect(_on_placement_mode)
 	EventBus.staff_changed.connect(func() -> void: refresh())
+	DayClock.minute_changed.connect(_on_minute_changed)
+	DayClock.shift_ended.connect(_on_shift_ended)
 
 ## كارت التربيزة الجاية: اسم الخانة، السعر، وشرط الفتح، وزرار «افتحها».
 func _build_table_chip() -> void:
@@ -380,6 +389,8 @@ func refresh() -> void:
 	# النسبة بتظهر بس لما تبقى فوق الصفر — «٠٪» بتتقري علامة نسبة فاضية
 	pct_label.text = (L.num(xp_pct) + "٪") if xp_pct > 0 else ""
 	gold_label.text = L.money(GameState.gold)
+	if clock_label != null:
+		clock_label.text = DayClock.clock_text()
 	gems_label.text = "◆ " + L.num(GameState.gems)
 	xp_bar.value = Progression.ratio() * 100.0
 	refresh_missions()
@@ -481,6 +492,10 @@ func _make_panel(key: String) -> PanelBase:
 			var p7 := ExpansionPanel.new()
 			p7.setup_panel("expansion_title")
 			return p7
+		"shift":
+			var ps: PanelBase = load("res://scripts/ui/shift_panel.gd").new()
+			ps.setup_panel("shift_title")
+			return ps
 		"settings":
 			var p5 := SettingsPanel.new()
 			p5.setup_panel("settings_title")
@@ -541,3 +556,13 @@ func _fit_table_chip() -> void:
 		return
 	var need := table_chip_title.size.y + table_chip_req.size.y + table_chip_buy.size.y + 12.0 + 20.0
 	table_chip.offset_top = table_chip.offset_bottom - clampf(need, 120.0, 260.0)
+
+func _on_minute_changed(_minute: int) -> void:
+	if clock_label != null:
+		clock_label.text = DayClock.clock_text()
+
+## آخر الشيفت: شاشة الدخل والمصروف والصافي والزباين اللي مشيوا
+func _on_shift_ended(summary: Dictionary) -> void:
+	var p: PanelBase = open_panel("shift")
+	if p != null and p.has_method("show_summary"):
+		p.show_summary(summary)

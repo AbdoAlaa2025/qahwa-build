@@ -335,6 +335,14 @@
     "staff_team_line": "عدد الفريق {count}",
     "clock_am": "ص",
     "clock_pm": "م",
-    "shift_over": "خلص الشيفت. نستنى بكرة"
+    "shift_over": "خلص الشيفت. نستنى بكرة",
+    "shift_title": "آخر اليوم",
+    "shift_income": "دخل النهاردة: {value}",
+    "shift_expense": "مصروف النهاردة: {value}",
+    "shift_net": "صافي النهاردة: {value}",
+    "shift_lost": "زباين مشيوا من غير خدمة: {value}",
+    "shift_lost_zero": "كل الزباين اتخدموا",
+    "shift_next": "ابدأ شيفت جديد",
+    "shift_hint": "العداد بيبدأ من أول الشيفت"
   }
 }

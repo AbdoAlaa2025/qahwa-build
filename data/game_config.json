@@ -18,7 +18,7 @@
  "cafe_name_ar": "قهوة المصريين",
  "cafe_name_en": "Qahwet El Masryeen",
  "open_minute": 480,
- "shift_minutes": 240,
+ "shift_minutes": 720,
  "sec_per_game_min": 0.5,
  "rush_windows": [
   {

@@ -314,6 +314,7 @@ func _tick_waiting(delta: float) -> void:
 	patience_left -= delta
 	if patience_left <= 0.0:
 		GameState.add_stat("customers_angry", 1)
+		GameState.session_lost += 1
 		EventBus.notify.emit(L.t("customer_angry"), "error")
 		_leave(false)
 

@@ -38,11 +38,19 @@ var daily_streak: int = 0
 var daily_claim_date: String = ""
 var day_number: int = 1
 var session_earned: int = 0
+var session_spent: int = 0
+var session_lost: int = 0
 var started: bool = false
 
 func _ready() -> void:
 	if not started:
 		reset_new_game()
+
+## بيصفّر عدادات الشيفت من غير ما يلمس أي حاجة تانية.
+func reset_session() -> void:
+	session_earned = 0
+	session_spent = 0
+	session_lost = 0
 
 func reset_new_game() -> void:
 	var cfg: Dictionary = Data.config
@@ -62,6 +70,8 @@ func reset_new_game() -> void:
 	mission_state = {}
 	next_uid = 1
 	session_earned = 0
+	session_spent = 0
+	session_lost = 0
 	day_number = 1
 	daily_date = today_string()
 	staff = []

@@ -28,6 +28,7 @@ func spend_gold(amount: int, reason: String) -> bool:
 	if amount > GameState.gold:
 		return false
 	GameState.gold -= amount
+	GameState.session_spent += amount
 	_record(-amount, reason)
 	EventBus.gold_changed.emit(GameState.gold, -amount, reason)
 	return true

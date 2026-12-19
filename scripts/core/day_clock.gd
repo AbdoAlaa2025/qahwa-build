@@ -41,6 +41,7 @@ func load_config(cfg: Dictionary) -> void:
 
 ## بيبدأ شيفت جديد من أول اليوم.
 func start_shift() -> void:
+	GameState.reset_session()
 	minute_of_day = open_minute
 	_acc = 0.0
 	running = true
@@ -92,9 +93,14 @@ func is_rush() -> bool:
 
 ## ملخص آخر الشيفت — بيتعرض في شاشة آخر اليوم.
 func build_summary() -> Dictionary:
+	var earned := int(GameState.session_earned)
+	var spent := int(GameState.session_spent)
 	return {
 		"day": GameState.day_number,
-		"earned": int(GameState.session_earned),
+		"earned": earned,
+		"spent": spent,
+		"net": earned - spent,
+		"lost": int(GameState.session_lost),
 		"reviews": Reviews.count(),
 		"rating": Reviews.average_text() if Reviews.count() > 0 else "",
 	}
@@ -108,7 +114,9 @@ func clock_text() -> String:
 	var h12 := h24 % 12
 	if h12 == 0:
 		h12 = 12
-	return L.num(h12) + ":" + ("0" + L.num(mm) if mm < 10 else L.num(mm)) + " " + suffix
+	# الصفر اللي قبل الدقيقة عربي-هندي كمان: «٨:٠٥» مش «٨:0٥»
+	var mm_text := ("٠" + L.num(mm)) if mm < 10 else L.num(mm)
+	return L.num(h12) + ":" + mm_text + " " + suffix
 
 func _hhmm_to_min(s: String) -> int:
 	var parts := s.split(":")
