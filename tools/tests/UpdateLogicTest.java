@@ -19,12 +19,37 @@ public final class UpdateLogicTest {
         if (!ok) failures++;
     }
 
+    /** اعلى tag منشور (مش draft ولا prerelease) — محسوب هنا بشكل مستقل عن الكلاس. */
+    private static String newestTag(String json) throws Exception {
+        org.json.JSONArray arr = new org.json.JSONArray(json);
+        int[] best = null;
+        String tag = null;
+        for (int i = 0; i < arr.length(); i++) {
+            org.json.JSONObject r = arr.optJSONObject(i);
+            if (r == null || r.optBoolean("draft", false) || r.optBoolean("prerelease", false)) continue;
+            String t = r.optString("tag_name", "");
+            String v = t.startsWith("v") || t.startsWith("V") ? t.substring(1) : t;
+            String[] parts = v.split("\\.");
+            if (parts.length < 2) continue;
+            int[] n = new int[] {0, 0, 0};
+            boolean ok = true;
+            for (int k = 0; k < 3 && k < parts.length; k++) {
+                try { n[k] = Integer.parseInt(parts[k].trim()); } catch (Exception e) { ok = false; break; }
+            }
+            if (!ok) continue;
+            if (best == null || n[0] > best[0] || (n[0] == best[0] && (n[1] > best[1]
+                    || (n[1] == best[1] && n[2] > best[2])))) { best = n; tag = v; }
+        }
+        return tag;
+    }
+
     public static void main(String[] args) throws Exception {
         String real = read(args[0]);
+        String newest = newestTag(real);
 
-        check("real list, installed 0.7.6", UpdateNotifier.decide(real, "0.7.6"), null);
-        check("real list, installed 0.7.3", UpdateNotifier.decide(real, "0.7.3"), "0.7.6");
-        check("real list, installed 0.5.5", UpdateNotifier.decide(real, "0.5.5"), "0.7.6");
+        check("real feed, installed = newest (" + newest + ")", UpdateNotifier.decide(real, newest), null);
+        check("real feed, installed 0.0.1", UpdateNotifier.decide(real, "0.0.1"), newest);
+        check("real feed, installed 99.0.0", UpdateNotifier.decide(real, "99.0.0"), null);
 
         String mixed = "[{\"tag_name\":\"v9.9.9\",\"draft\":true,\"prerelease\":false},"
                 + "{\"tag_name\":\"v8.8.8\",\"draft\":false,\"prerelease\":true},"
