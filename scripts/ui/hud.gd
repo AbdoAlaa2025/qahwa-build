@@ -313,6 +313,8 @@ func _build_table_chip() -> void:
 	col.add_child(table_chip_req)
 	table_chip_buy = UITheme.button(L.t("slot_buy"), 44, 16)
 	table_chip_buy.layout_direction = L.layout_direction()
+	# الزرار الفعّال لازم يبان فعّال: إطار دهبي زي باقي الأزرار، والمقفول بس هو اللي باهت
+	UITheme.primary(table_chip_buy)
 	table_chip_buy.pressed.connect(_on_table_chip_buy)
 	col.add_child(table_chip_buy)
 

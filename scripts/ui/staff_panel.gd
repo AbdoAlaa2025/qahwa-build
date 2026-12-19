@@ -6,7 +6,7 @@ extends PanelBase
 func build_content() -> void:
 	var team := Staff.hired()
 	var wages := Staff.daily_wages()
-	content.add_child(UITheme.label(L.t("cleanliness_line", {"value": L.num(int(round(GameState.cleanliness)))}), 24, UITheme.COL_TEAL, true))
+	content.add_child(UITheme.label(L.t("cleanliness_line", {"value": L.num(int(round(GameState.cleanliness)))}), 30, UITheme.COL_TEAL, true))
 	content.add_child(UITheme.label(L.t("staff_clean_note"), 18, UITheme.COL_MUTED, true))
 
 	if team.is_empty():

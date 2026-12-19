@@ -9,7 +9,7 @@ func build_content() -> void:
 		"beauty": L.pct(int(round(clampf(float(r["beauty"]) / 120.0, 0.0, 1.0) * 100.0))),
 		"comfort": L.pct(int(round(clampf(float(r["comfort"]) / 20.0, 0.0, 1.0) * 100.0))),
 		"capacity": L.pct(int(round(clampf(float(r["capacity"]) / 8.0, 0.0, 1.0) * 100.0))),
-	}), 24, UITheme.COL_TEAL, true))
+	}), 30, UITheme.COL_TEAL, true))
 	content.add_child(UITheme.label(L.t("size_line", {
 		"w": L.num(GameState.grid_w), "h": L.num(GameState.grid_h)}), 21, UITheme.COL_MUTED))
 	content.add_child(UITheme.label(L.t("rating_note"), 17, UITheme.COL_MUTED, true))
@@ -23,11 +23,13 @@ func build_content() -> void:
 		var def: Dictionary = entry
 		var id := String(def.get("id", ""))
 		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", _card_box())
 		var row := UITheme.hbox(12)
 		card.add_child(row)
 		var col := UITheme.vbox(4)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
+		col.add_child(UITheme.spacer(2))
 		col.add_child(UITheme.label(L.name_of(def), 21, UITheme.COL_CREAM))
 		col.add_child(UITheme.label(L.t("expansion_desc_" + id), 18, UITheme.COL_MUTED, true))
 		var size: Array = def.get("size", [0, 0])
@@ -128,3 +130,22 @@ func build_content() -> void:
 					_refresh())
 			srow.add_child(place)
 			content.add_child(srow)
+
+## ستايل كارت التوسعة: هامش داخلي كامل من فوق عشان عنوان الكارت ما يتقصّش.
+func _card_box() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = UITheme.COL_PANEL_LIGHT
+	sb.corner_radius_top_left = 14
+	sb.corner_radius_top_right = 14
+	sb.corner_radius_bottom_left = 14
+	sb.corner_radius_bottom_right = 14
+	sb.border_width_left = 1
+	sb.border_width_right = 1
+	sb.border_width_top = 1
+	sb.border_width_bottom = 1
+	sb.border_color = UITheme.COL_GOLD_DARK
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 14
+	return sb
