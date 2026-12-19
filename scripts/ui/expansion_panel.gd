@@ -9,9 +9,9 @@ func build_content() -> void:
 		"beauty": L.pct(int(round(clampf(float(r["beauty"]) / 120.0, 0.0, 1.0) * 100.0))),
 		"comfort": L.pct(int(round(clampf(float(r["comfort"]) / 20.0, 0.0, 1.0) * 100.0))),
 		"capacity": L.pct(int(round(clampf(float(r["capacity"]) / 8.0, 0.0, 1.0) * 100.0))),
-	}), 20, UITheme.COL_TEAL, true))
+	}), 24, UITheme.COL_TEAL, true))
 	content.add_child(UITheme.label(L.t("size_line", {
-		"w": L.num(GameState.grid_w), "h": L.num(GameState.grid_h)}), 19, UITheme.COL_MUTED))
+		"w": L.num(GameState.grid_w), "h": L.num(GameState.grid_h)}), 21, UITheme.COL_MUTED))
 	content.add_child(UITheme.label(L.t("rating_note"), 17, UITheme.COL_MUTED, true))
 
 	# ------------------------------------------------------ التوسعات

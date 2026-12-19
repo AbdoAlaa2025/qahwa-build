@@ -6,7 +6,7 @@ extends PanelBase
 func build_content() -> void:
 	var team := Staff.hired()
 	var wages := Staff.daily_wages()
-	content.add_child(UITheme.label(L.t("cleanliness_line", {"value": L.num(int(round(GameState.cleanliness)))}), 20, UITheme.COL_TEAL, true))
+	content.add_child(UITheme.label(L.t("cleanliness_line", {"value": L.num(int(round(GameState.cleanliness)))}), 24, UITheme.COL_TEAL, true))
 	content.add_child(UITheme.label(L.t("staff_clean_note"), 18, UITheme.COL_MUTED, true))
 
 	if team.is_empty():
@@ -14,8 +14,8 @@ func build_content() -> void:
 		content.add_child(UITheme.label(L.t("staff_empty"), 20, UITheme.COL_MUTED, true))
 	else:
 		# سطر لكل رقم: «٠ ج.م، عدد الفريق ٠» كانت بتتلخبط في العرض
-		content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages)}), 20, UITheme.COL_MUTED, true))
-		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.num(team.size())}), 20, UITheme.COL_MUTED, true))
+		content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages)}), 22, UITheme.COL_MUTED, true))
+		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.num(team.size())}), 22, UITheme.COL_MUTED, true))
 		content.add_child(UITheme.label(L.t("staff_current"), 24, UITheme.COL_GOLD))
 		for m in team:
 			content.add_child(_hired_card(m))
@@ -48,7 +48,7 @@ func _hired_card(member: Dictionary) -> Control:
 	var name_line := "%s، %s" % [String(member.get("name", "")), L.name_of(def)]
 	col.add_child(UITheme.label(name_line, 21, UITheme.COL_CREAM))
 	col.add_child(UITheme.label(L.t("staff_level_line", {"value": L.num(int(member.get("level", 1)))}) + " / " + L.num(int(def.get("max_level", 5))), 18, UITheme.COL_MUTED))
-	col.add_child(UITheme.label(L.t("staff_wage_line", {"value": L.money(int(def.get("wage_per_day", 0)))}), 18, UITheme.COL_MUTED))
+	col.add_child(UITheme.label(L.t("staff_wage_line", {"value": L.money(int(def.get("wage_per_day", 0)))}), 21, UITheme.COL_MUTED))
 	col.add_child(UITheme.label(_effect_text(def), 18, UITheme.COL_TEAL))
 
 	var buttons := UITheme.vbox(6)
@@ -85,7 +85,7 @@ func _type_card(def: Dictionary) -> Control:
 	row.add_child(col)
 	col.add_child(UITheme.label(L.name_of(def), 21, UITheme.COL_CREAM))
 	col.add_child(UITheme.label(L.t("staff_desc_" + String(def.get("id", "")), {}), 18, UITheme.COL_MUTED, true))
-	col.add_child(UITheme.label(L.t("staff_wage_line", {"value": L.money(int(def.get("wage_per_day", 0)))}), 18, UITheme.COL_MUTED))
+	col.add_child(UITheme.label(L.t("staff_wage_line", {"value": L.money(int(def.get("wage_per_day", 0)))}), 21, UITheme.COL_MUTED))
 	col.add_child(UITheme.label(_effect_text(def), 18, UITheme.COL_TEAL))
 
 	var col2 := UITheme.vbox(6)

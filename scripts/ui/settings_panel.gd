@@ -7,18 +7,22 @@ var _io_status: Label
 
 func build_content() -> void:
 	var n := Reviews.count()
-	if n == 0:
-		# «—» و«آخر ٠ تقييم» بيتقروا كأنهم نقط — بنقولها بالكلام
-		content.add_child(UITheme.label(L.t("reviews_average_none"), 21, UITheme.COL_GOLD))
-		content.add_child(UITheme.label(L.t("reviews_none"), 18, UITheme.COL_MUTED))
-	else:
+	# سطر واحد بس: «تقييم القهوة: لسه متقيّمتش» والزر جنبه — مفيش تكرار
+	var row := UITheme.hbox(12)
+	content.add_child(row)
+	var line := L.t("reviews_average_none") if n == 0 else L.t("reviews_average", {"value": Reviews.average_text()})
+	var lbl := UITheme.label(line, 22, UITheme.COL_GOLD, true)
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(lbl)
+	var rev := UITheme.button(L.t("settings_reviews_btn"), 56, 20)
+	rev.custom_minimum_size = Vector2(210, 56)
+	rev.pressed.connect(func() -> void: _open_reviews())
+	row.add_child(rev)
+	if n > 0:
 		var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
 			L.t("reviews_count_few"), L.t("reviews_count_many"))
-		content.add_child(UITheme.label(L.t("reviews_average", {"value": Reviews.average_text()}), 21, UITheme.COL_GOLD))
-		content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
-	var rev := UITheme.button(L.t("settings_reviews_btn"), 56, 20)
-	rev.pressed.connect(func() -> void: _open_reviews())
-	content.add_child(rev)
+		content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 20, UITheme.COL_MUTED))
 	content.add_child(UITheme.spacer(8))
 
 	content.add_child(UITheme.label(L.t("language"), 21, UITheme.COL_GOLD))
