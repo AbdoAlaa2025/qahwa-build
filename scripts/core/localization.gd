@@ -133,9 +133,18 @@ func plural_ar(n: int, one: String, two: String, few: String, many: String) -> S
 		return few.replace("{value}", num(k))
 	return many.replace("{value}", num(k))
 
+## علامة النسبة: نسختين للتجربة (A = معزولة بالرقم، B = العلامة قبل الرقم)
+var pct_style: String = "A"
+
+func set_pct_style(style: String) -> void:
+	pct_style = style
+
 func pct(value: int) -> String:
-	# عزل الاتجاه (LRI…PDI): الرقم وبعده علامة النسبة، ومايتقلبوش في وسط الكلام العربي.
-	return "\u2066" + t("percent_format", {"value": num(value)}) + "\u2069"
+	if pct_style == "B":
+		# B: علامة النسبة قبل الرقم — عُرف عربي، ومفيش رمز بيلزق في آخر بلوك RTL
+		return "\u2066" + "٪" + num(value) + "\u2069"
+	# A: الرقم وعلامة النسبة في بلوك واحد معزول LTR
+	return "\u2066" + num(value) + "٪" + "\u2069"
 
 func progress_text(current: int, target: int) -> String:
 	return t("progress_format", {"current": num(current), "target": num(target)})

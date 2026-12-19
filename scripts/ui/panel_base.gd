@@ -31,8 +31,8 @@ func _ready() -> void:
 	margin.anchor_bottom = 1.0
 	var view_w: float = get_viewport_rect().size.x
 	var sheet_w: float = clampf(view_w * 0.56, 560.0, 760.0)
-	margin.offset_left = 14.0
-	margin.offset_right = 14.0 + sheet_w
+	margin.offset_left = 18.0
+	margin.offset_right = 18.0 + sheet_w
 	# اللوحة تبدأ تحت الشريط العلوي: عداد الفلوس مايتغطّاش أبدًا
 	margin.offset_top = 84.0
 	margin.offset_bottom = -14.0
@@ -62,6 +62,16 @@ func _ready() -> void:
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# شريط تمرير رفيع: العمود العريض كان بيبان جوه اللوحة ويلخبط الشكل
+	var thin := VScrollBar.new()
+	thin.custom_minimum_size = Vector2(6, 0)
+	thin.add_theme_stylebox_override("scroll", UITheme.box(Color(0.35, 0.29, 0.20, 0.55), 3))
+	thin.add_theme_stylebox_override("grabber", UITheme.box(UITheme.COL_GOLD, 3))
+	thin.add_theme_stylebox_override("grabber_highlight", UITheme.box(UITheme.COL_GOLD, 3))
+	thin.add_theme_stylebox_override("grabber_pressed", UITheme.box(UITheme.COL_GOLD, 3))
+	scroll.get_v_scroll_bar().custom_minimum_size = Vector2(6, 0)
+	scroll.get_v_scroll_bar().add_theme_stylebox_override("scroll", UITheme.box(Color(0.35, 0.29, 0.20, 0.40), 3))
+	scroll.get_v_scroll_bar().add_theme_stylebox_override("grabber", UITheme.box(UITheme.COL_GOLD, 3))
 	body.add_child(scroll)
 
 	content = UITheme.vbox(10)
