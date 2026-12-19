@@ -8,6 +8,8 @@ var title_label: Label = null
 var content: VBoxContainer = null
 var scroll: ScrollContainer = null
 var panel: PanelContainer = null
+var scroll_bar: VScrollBar = null
+var _scroll_hide: Timer = null
 
 func setup_panel(new_title_key: String) -> void:
 	title_key = new_title_key
@@ -68,7 +70,31 @@ func _ready() -> void:
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
 
+	# الشريط مش ثابت: بيبان وقت التمرير بس، وبعد ثانية سكون بيرجع مخفي.
+	# بنخفيه بـmodulate مش بـvisible عشان مساحة الليّاوت ما تتغيّرش والكتابة العربية تفضل في مكانها.
+	scroll_bar = scroll.get_v_scroll_bar()
+	scroll_bar.modulate.a = 0.0
+	if scroll_bar.has_signal("scrolling"):
+		scroll_bar.scrolling.connect(show_scroll_bar)
+	_scroll_hide = Timer.new()
+	_scroll_hide.one_shot = true
+	_scroll_hide.wait_time = 1.0
+	_scroll_hide.timeout.connect(hide_scroll_bar)
+	add_child(_scroll_hide)
+
 	visible = false
+
+## بيتنادى مع أي حركة تمرير: يورّي الشريط ويبدأ عدّ السكون من الأول.
+func show_scroll_bar() -> void:
+	if scroll_bar == null:
+		return
+	scroll_bar.modulate.a = 1.0
+	if _scroll_hide != null:
+		_scroll_hide.start()
+
+func hide_scroll_bar() -> void:
+	if scroll_bar != null:
+		scroll_bar.modulate.a = 0.0
 
 func open() -> void:
 	visible = true

@@ -91,11 +91,28 @@ static func build() -> Theme:
 	th.set_stylebox("fill", "ProgressBar", box(COL_GOLD, 8))
 	th.set_color("font_color", "ProgressBar", COL_CREAM)
 
-	# شريط تمرير مش باين: مفيش مسار خالص، والمقبض رفيع وشبه شفاف (كان عمود ذهبي بيشد العين)
-	th.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.0), 3))
-	var grab := box(Color(COL_GOLD_DARK.r, COL_GOLD_DARK.g, COL_GOLD_DARK.b, 0.35), 3)
-	grab.content_margin_left = 1
-	grab.content_margin_right = 1
+	# شريط تمرير مش باين: مفيش مسار خالص، والمقبض رفيع ٤px وشبه شفاف.
+	# لييه مش بنستخدم box()؟ لأن box() بيحط هامش داخلي ١٤ من كل ناحية، وعرض
+	# الـScrollBar في جودوت = أقصى (هامش المسار + هامش المقبض). فالشريط كان بيطلع
+	# ٢٨px مهما صغّرنا نصف القطر. هنا بنسطّب الهوامش بنفسنا = ٢ + ٢ = ٤px.
+	var bar_track := StyleBoxFlat.new()
+	bar_track.bg_color = Color(0, 0, 0, 0.0)
+	bar_track.content_margin_left = 2
+	bar_track.content_margin_right = 2
+	bar_track.content_margin_top = 0
+	bar_track.content_margin_bottom = 0
+	th.set_stylebox("scroll", "VScrollBar", bar_track)
+
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = Color(COL_GOLD_DARK.r, COL_GOLD_DARK.g, COL_GOLD_DARK.b, 0.55)
+	grab.corner_radius_top_left = 2
+	grab.corner_radius_top_right = 2
+	grab.corner_radius_bottom_left = 2
+	grab.corner_radius_bottom_right = 2
+	grab.content_margin_left = 0
+	grab.content_margin_right = 0
+	grab.content_margin_top = 0
+	grab.content_margin_bottom = 0
 	th.set_stylebox("grabber", "VScrollBar", grab)
 	th.set_stylebox("grabber_highlight", "VScrollBar", grab)
 	th.set_stylebox("grabber_pressed", "VScrollBar", grab)
