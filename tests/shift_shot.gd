@@ -26,5 +26,13 @@ func _ready() -> void:
 	DayClock.advance(3)
 	await get_tree().create_timer(0.8).timeout
 	await _shot("100_shift_end")
+	var panel: PanelBase = cafe.hud.active_panel
+	if panel != null:
+		print("MEASURE panel_w=", panel.panel.size.x, " panel_h=", panel.panel.size.y)
+		var widest := 0.0
+		for c in panel.content.get_children():
+			if c is Label:
+				widest = maxf(widest, (c as Label).get_minimum_size().x)
+		print("MEASURE widest_line=", widest)
 	print("SHOT shift done")
 	get_tree().quit(0)

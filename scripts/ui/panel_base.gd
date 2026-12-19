@@ -39,7 +39,8 @@ func _ready() -> void:
 		center.offset_right = -18.0
 		add_child(center)
 		panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(clampf(get_viewport_rect().size.x * 0.56, 560.0, 760.0), 0)
+		# العرض من المحتوى نفسه، وبحد أقصى ٨٠٪ من الشاشة
+		panel.custom_minimum_size = Vector2(0, 0)
 		panel.add_theme_stylebox_override("panel", UITheme.box(Color(UITheme.COL_PANEL.r, UITheme.COL_PANEL.g, UITheme.COL_PANEL.b, 1.0), 20, 1, UITheme.COL_GOLD_DARK))
 		center.add_child(panel)
 		var fbody := UITheme.vbox(12)
@@ -145,7 +146,30 @@ func _refresh() -> void:
 	if title_label != null:
 		title_label.text = L.t(title_key)
 	build_content()
+	_fit_width()
 
 ## كل نافذة بتعيد تعريف الدالة دي.
 func build_content() -> void:
 	pass
+
+## عرض لوحة fit_content = عرض أطول سطر فيها (بالخط الحقيقي)، بحد أقصى ٨٠٪ من الشاشة.
+func _fit_width() -> void:
+	if not fit_content or panel == null or content == null:
+		return
+	var widest := 0.0
+	for c in content.get_children():
+		if c is Label:
+			var l := c as Label
+			widest = maxf(widest, _text_width(l, l.text))
+	var header := 0.0
+	if title_label != null:
+		header = _text_width(title_label, title_label.text) + 130.0
+	var need := maxf(widest, header) + 52.0
+	panel.custom_minimum_size.x = clampf(need, 320.0, get_viewport_rect().size.x * 0.8)
+
+func _text_width(node: Label, text: String) -> float:
+	var f := node.get_theme_font("font")
+	var fs := node.get_theme_font_size("font_size")
+	if f == null:
+		return 0.0
+	return f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
