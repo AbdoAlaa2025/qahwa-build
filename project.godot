@@ -33,6 +33,7 @@ Audio="*res://scripts/core/audio_manager.gd"
 Updater="*res://scripts/update/update_service.gd"
 Orders="*res://scripts/orders/order_manager.gd"
 Daily="*res://scripts/core/daily_reward.gd"
+Reviews="*res://scripts/core/reviews.gd"
 
 [display]
 

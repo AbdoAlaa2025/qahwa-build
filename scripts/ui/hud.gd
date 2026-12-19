@@ -7,6 +7,7 @@ var cafe: Node = null
 var root: Control = null
 var gold_label: Label = null
 var gems_label: Label = null
+var review_btn: Button = null
 var level_label: Label = null
 var xp_bar: ProgressBar = null
 var mission_label: Label = null
@@ -96,6 +97,19 @@ func _build_top_bar() -> void:
 	gems_label.custom_minimum_size = Vector2(120, 0)
 	row.add_child(gems_label)
 
+	review_btn = Button.new()
+	review_btn.flat = true
+	review_btn.focus_mode = Control.FOCUS_NONE
+	review_btn.custom_minimum_size = Vector2(120, 0)
+	review_btn.add_theme_font_override("font", UITheme.font())
+	review_btn.add_theme_font_size_override("font_size", 20)
+	review_btn.add_theme_color_override("font_color", UITheme.COL_GOLD)
+	review_btn.text = "★ —"
+	review_btn.pressed.connect(func() -> void: open_panel("reviews"))
+	EventBus.review_added.connect(func(_e: Dictionary) -> void: _refresh_reviews())
+	_refresh_reviews()
+	row.add_child(review_btn)
+
 	xp_bar = ProgressBar.new()
 	xp_bar.visible = false  # الشريط كان بيبان كإطار ذهبي مقطوع من حافة الشاشة — الخبرة بقت في لافتة المستوى
 	xp_bar.custom_minimum_size = Vector2(0, 16)
@@ -151,6 +165,10 @@ func _build_bottom_bar() -> void:
 
 ## ارتفاع الرايل وزرايره بيتحسب من ارتفاع الشاشة، فكل الأزرار بتبان على ١٢٨٠×٧٢٠
 ## وعلى ١٠٢٤×٦٠٠ من غير ما حاجة تتقطع.
+func _refresh_reviews() -> void:
+	if review_btn != null:
+		review_btn.text = "★ " + Reviews.average_text()
+
 func _layout_rail() -> void:
 	if rail_panel == null or rail_buttons.is_empty():
 		return
@@ -420,6 +438,10 @@ func open_panel(key: String) -> PanelBase:
 
 func _make_panel(key: String) -> PanelBase:
 	match key:
+		"reviews":
+			var rp := ReviewsPanel.new()
+			rp.setup_panel("reviews_title")
+			return rp
 		"recipes":
 			var p := RecipeBookPanel.new()
 			p.setup_panel("recipe_book_title")

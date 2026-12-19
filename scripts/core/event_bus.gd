@@ -27,6 +27,7 @@ signal game_loaded(path: String)
 signal notify(message: String, kind: String)
 signal placement_mode_changed(mode: int, item_id: String)
 signal day_started(day_date: String)
+signal review_added(entry: Dictionary)
 signal staff_changed
 signal station_upgraded(station_type: String, level: int)
 signal cafe_expanded(width: int, height: int)

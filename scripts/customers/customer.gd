@@ -329,6 +329,7 @@ func serve_from_inventory() -> bool:
 	var ratio := clampf(patience_left / maxf(patience_total, 0.1), 0.0, 1.0)
 	satisfaction = roundf(100.0 * ratio * Staff.cleanliness_factor())
 	GameState.add_stat("satisfaction_sum", int(satisfaction))
+	Reviews.add_from_satisfaction(satisfaction, recipe_id)
 	claimed_by = -1
 	wait_elapsed = 0.0
 	_set_state(State.EATING)

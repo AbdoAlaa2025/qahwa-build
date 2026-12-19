@@ -19,6 +19,7 @@ var ready_meals_day: Dictionary = {}
 var station_levels: Dictionary = {}
 var placed: Array = []
 var stats: Dictionary = {}
+var reviews: Array = []
 var mission_state: Dictionary = {}
 var settings: Dictionary = {"locale": "ar", "music": 0.7, "sfx": 0.9}
 var staff: Array = []
@@ -57,6 +58,7 @@ func reset_new_game() -> void:
 	station_levels = {}
 	placed = []
 	stats = {}
+	reviews = []
 	mission_state = {}
 	next_uid = 1
 	session_earned = 0
@@ -269,6 +271,7 @@ func to_dict() -> Dictionary:
 		"floors_owned": floors_owned,
 		"expansions": expansions,
 		"storage": storage,
+		"reviews": reviews,
 	}
 
 func apply_dict(d: Dictionary) -> bool:
@@ -291,6 +294,10 @@ func apply_dict(d: Dictionary) -> bool:
 	station_levels = {}
 	for k in d.get("station_levels", {}):
 		station_levels[String(k)] = clampi(int(d["station_levels"][k]), 1, 9)
+	reviews = []
+	for r in d.get("reviews", []):
+		var rr: Dictionary = r
+		reviews.append({"stars": clampi(int(rr.get("stars", 3)), 1, 5), "text": String(rr.get("text", "")), "dish": String(rr.get("dish", "")), "day": int(rr.get("day", 1))})
 	placed = []
 	for entry in d.get("placed", []):
 		var p: Dictionary = entry
