@@ -7,6 +7,8 @@ var settings_panel: SettingsPanel = null
 var update_panel: UpdatePanel = null
 
 func _ready() -> void:
+	# مرة واحدة عند فتح اللعبة: نظبّط فحص التحديث في الخلفية (أندرويد بس)
+	AndroidBridge.schedule_update_check()
 	Audio.play_music("cafe")
 	theme = UITheme.build()
 	layout_direction = L.layout_direction()

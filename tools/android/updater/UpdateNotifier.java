@@ -30,6 +30,18 @@ public final class UpdateNotifier {
 
     private UpdateNotifier() {}
 
+    /** نقطة الدخول من GDScript: بتجيب الـContext بنفس طريقة Installer وتظبّط الفحص. */
+    public static void install() {
+        try { schedule(ctx()); } catch (Throwable ignored) {}
+    }
+
+    /** الـApplication context من غير Activity: نفس حيلة Installer.ctx() اللي شغالة عندنا. */
+    static Context ctx() throws Exception {
+        Class<?> at = Class.forName("android.app.ActivityThread");
+        Object thread = at.getMethod("currentActivityThread").invoke(null);
+        return (Context) at.getMethod("getApplication").invoke(thread);
+    }
+
     public static void schedule(Context ctx) {
         try {
             AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);

@@ -4,6 +4,8 @@ extends RefCounted
 ## الجسر بيسيب كل حاجة ترجع "unavailable" على الديسكتوب أو لو الكلاس مش موجود.
 
 const CLASS_NAME := "com.aladdinadv.qahwetmasryeen.installer.Installer"
+## كلاس اشعار التحديث في الخلفية (بيتظبط مرة واحدة اول ما اللعبة تفتح)
+const NOTIFIER_CLASS := "com.aladdinadv.qahwetmasryeen.updater.UpdateNotifier"
 
 static func _wrapped() -> Variant:
 	if OS.get_name() != "Android":
@@ -32,3 +34,15 @@ static func install_apk(absolute_path: String) -> bool:
 	if k == null:
 		return false
 	return bool(k.install(absolute_path))
+
+## بيظبط فحص التحديث في الخلفية كل 6 ساعات. بيتنادى مرة واحدة عند فتح اللعبة.
+static func schedule_update_check() -> bool:
+	if OS.get_name() != "Android":
+		return false
+	if not ClassDB.class_exists("JavaClassWrapper"):
+		return false
+	var k: Variant = JavaClassWrapper.wrap(NOTIFIER_CLASS)
+	if k == null:
+		return false
+	k.install()
+	return true
