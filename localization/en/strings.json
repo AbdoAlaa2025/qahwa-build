@@ -343,6 +343,9 @@
     "shift_lost": "Left unserved: {value}",
     "shift_lost_zero": "Everyone got served",
     "shift_next": "Start a new shift",
-    "shift_hint": "Counted from the start of the shift"
+    "shift_hint": "Counted from the start of the shift",
+    "order_kind_delivery": "Delivery",
+    "order_kind_takeaway": "Takeaway",
+    "order_kind_catering": "Catering"
   }
 }

@@ -343,6 +343,9 @@
     "shift_lost": "زباين مشيوا من غير خدمة: {value}",
     "shift_lost_zero": "كل الزباين اتخدموا",
     "shift_next": "ابدأ شيفت جديد",
-    "shift_hint": "العداد بيبدأ من أول الشيفت"
+    "shift_hint": "العداد بيبدأ من أول الشيفت",
+    "order_kind_delivery": "توصيل",
+    "order_kind_takeaway": "تيك أواي",
+    "order_kind_catering": "كاترينج"
   }
 }

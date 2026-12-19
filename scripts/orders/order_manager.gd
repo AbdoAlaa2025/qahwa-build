@@ -14,6 +14,7 @@ var active: Array = []
 var next_uid: int = 1
 var rng := RandomNumberGenerator.new()
 var _cfg: Dictionary = {}
+var _kinds: Array = []
 
 func _ready() -> void:
 	rng.randomize()
@@ -26,6 +27,7 @@ func load_config() -> void:
 	if j.parse(FileAccess.get_file_as_string(CONFIG_PATH)) == OK and j.data is Dictionary:
 		var items: Array = (j.data as Dictionary).get("items", [])
 		if not items.is_empty():
+			_kinds = items
 			_cfg = items[0]
 
 func config() -> Dictionary:
@@ -41,9 +43,29 @@ func next_arrival_seconds() -> float:
 func is_open() -> bool:
 	return not _cfg.is_empty()
 
+## بيختار نوع الطلب بالأوزان من بين الأنواع اللي مستوى اللاعب يسمح بيها.
+func pick_kind() -> Dictionary:
+	var pool: Array = []
+	var total := 0.0
+	for k in _kinds:
+		var d: Dictionary = k
+		if int(d.get("min_level", 1)) > GameState.level:
+			continue
+		pool.append(d)
+		total += float(d.get("weight", 1))
+	if pool.is_empty():
+		return config()
+	var roll := rng.randf() * total
+	for k in pool:
+		var d2: Dictionary = k
+		roll -= float(d2.get("weight", 1))
+		if roll <= 0.0:
+			return d2
+	return pool[pool.size() - 1]
+
 ## بيولّد طلب جديد من الأطباق المفتوحة عند اللاعب.
 func offer() -> Dictionary:
-	var cfg := config()
+	var cfg: Dictionary = pick_kind()
 	if cfg.is_empty():
 		return {}
 	var pool: Array = Data.recipes_unlocked(GameState.level)
@@ -55,6 +77,8 @@ func offer() -> Dictionary:
 		dishes.append(String(pool[rng.randi_range(0, pool.size() - 1)]))
 	var order := {
 		"uid": next_uid,
+		"kind": String(cfg.get("kind", "delivery")),
+		"kind_id": String(cfg.get("id", "")),
 		"dishes": dishes,
 		"pay": int(cfg.get("pay_per_dish", 16)) * count,
 		"deadline_total": float(cfg.get("deadline_sec", 200)),

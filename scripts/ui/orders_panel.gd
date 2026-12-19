@@ -44,6 +44,12 @@ func _card_head(order: Dictionary) -> HBoxContainer:
 		"num": L.num(int(order.get("uid", 0))),
 		"dishes": L.count_noun(dishes.size(), "dish"),
 	}), 21, UITheme.COL_CREAM, true)
+	# نوع الطلب الأول في الصف (يمين في العربي): تيك أواي / توصيل / كاترينج
+	var kind := String(order.get("kind", "delivery"))
+	var kind_label := UITheme.label(L.t("order_kind_" + kind), 17, UITheme.COL_TEAL)
+	kind_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	kind_label.custom_minimum_size = Vector2(76, 0)
+	head.add_child(kind_label)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	return head
