@@ -46,3 +46,22 @@ static func schedule_update_check() -> bool:
 		return false
 	k.install()
 	return true
+
+const NOTIF_PERM := "android.permission.POST_NOTIFICATIONS"
+
+## إذن الإشعارات (أندرويد 13+): من غيره مفيش إشعار تحديث خالص.
+## بنطلبه، وبعد لحظة بنشوف النتيجة؛ ولو مرفوض بنقول للاعب مرة واحدة بس.
+static func ensure_notification_permission(host: Node) -> void:
+	if OS.get_name() != "Android":
+		return
+	if NOTIF_PERM in OS.get_granted_permissions():
+		return
+	OS.request_permissions()
+	await host.get_tree().create_timer(1.5).timeout
+	if NOTIF_PERM in OS.get_granted_permissions():
+		return
+	if bool(GameState.settings.get("notif_warned", false)):
+		return
+	GameState.settings["notif_warned"] = true
+	SaveManager.save_game()
+	EventBus.notify.emit(L.t("notify_off_hint"), "warn")

@@ -371,6 +371,7 @@
     "customer_two": "{n} customers",
     "customer_few": "{n} customers",
     "customer_many": "{n} customers",
-    "review_order_failed": "I phoned an order and it never came. Not ordering again"
+    "review_order_failed": "I phoned an order and it never came. Not ordering again",
+    "notify_off_hint": "Turn on notifications in the app settings so updates can reach you"
   }
 }

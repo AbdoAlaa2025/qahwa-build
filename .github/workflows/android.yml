@@ -110,10 +110,21 @@ jobs:
           script: |
             set -eux
             adb install -r /tmp/qahwa-test.apk
+            echo "===== case A: permission granted ====="
             adb shell pm grant com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
             adb shell am broadcast -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
             sleep 10
-            echo "===== notifications ====="
             adb shell dumpsys notification --noredact | grep -A4 com.aladdinadv.qahwetmasryeen || true
-            echo "===== verdict ====="
-            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "NOTIFICATION_OK"; else echo "NOTIFICATION_MISSING"; exit 1; fi
+            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "A_NOTIFICATION_OK"; else echo "A_NOTIFICATION_MISSING"; exit 1; fi
+            echo "===== case B: permission denied ====="
+            adb shell pm revoke com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
+            adb shell cmd notification cancel_all 2>/dev/null || true
+            adb shell am force-stop com.aladdinadv.qahwetmasryeen || true
+            adb shell am broadcast -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
+            sleep 10
+            echo "process alive:"; adb shell pidof com.aladdinadv.qahwetmasryeen || true
+            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "B_UNEXPECTED_NOTIFICATION"; exit 1; else echo "B_SILENT_OK"; fi
+            echo "===== case C: app opens, no crash ====="
+            adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
+            sleep 6
+            adb shell pidof com.aladdinadv.qahwetmasryeen && echo "C_APP_RUNNING" || (echo "C_APP_CRASHED"; exit 1)

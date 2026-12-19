@@ -24,7 +24,10 @@ public final class UpdateNotifier {
     private static final String PREFS = "qahwa_update_notify";
     private static final String KEY_LAST = "last_announced_code";
     private static final long EVERY = 6L * 60L * 60L * 1000L;
-    // قهوة: الفيد اللي التطبيق نفسه بيقراه
+    // قهوة: قايمة الإصدارات الحقيقية. الرقم اللي بيحدد «فيه تحديث» هو tag_name
+    // (v0.7.9) مقارنة بـversionName المثبتة — مش versionCode من جسم المانيفست.
+    private static final String RELEASES = "https://api.github.com/repos/AbdoAlaa2025/qahwa-releases/releases?per_page=100";
+    // احتياطي: لو القايمة رجعت فاضية أو مش مفهومة
     private static final String FEED = "https://raw.githubusercontent.com/AbdoAlaa2025/qahwa-releases/main/update_manifest.json";
     private static final String CODE_KEY = "version_code";
 
@@ -70,16 +73,94 @@ public final class UpdateNotifier {
 
     public static void checkAndNotify(Context ctx) {
         try {
-            JSONObject o = new JSONObject(fetch(FEED));
-            int newest = o.optInt(CODE_KEY, -1);
-            int installed = installedCode(ctx);
-            if (newest <= 0 || installed <= 0 || newest <= installed) return;
+            String newestName = null;
+            int newestCode = -1;
+            try {
+                String body = fetch(RELEASES);
+                org.json.JSONArray arr = new org.json.JSONArray(body);
+                int[] best = null;
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject r = arr.optJSONObject(i);
+                    if (r == null) continue;
+                    if (r.optBoolean("draft", false) || r.optBoolean("prerelease", false)) continue;
+                    int[] v = parseVersion(r.optString("tag_name", ""));
+                    if (v == null) continue;
+                    if (best == null || compare(v, best) > 0) {
+                        best = v;
+                        newestName = r.optString("tag_name", "");
+                    }
+                }
+                if (best != null) newestCode = best[0] * 10000 + best[1] * 100 + best[2];
+            } catch (Throwable ignored) { /* القايمة مش متاحة: بنجرب الاحتياطي */ }
+
+            int installedCode = installedCode(ctx);
+            if (newestName == null) {
+                // احتياطي: المانيفست — نفس المقارنة بس بالكود
+                JSONObject o = new JSONObject(fetch(FEED));
+                int code = o.optInt(CODE_KEY, -1);
+                if (code <= 0 || installedCode <= 0 || code <= installedCode) return;
+                newestCode = code;
+                newestName = o.optString("version_name", "");
+            } else {
+                int[] installed = parseVersion(installedName(ctx));
+                if (installed == null) return;
+                int[] newest = parseVersion(newestName);
+                if (newest == null || compare(newest, installed) <= 0) return;
+            }
+
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            if (sp.getInt(KEY_LAST, 0) >= newest) return;
+            if (sp.getInt(KEY_LAST, 0) >= newestCode) return;
             if (!canPost(ctx)) return;               // الإذن مقفول: منسجلش حاجة عشان يتكلم أول ما يتفتح
-            post(ctx, o.optString("version_name", ""), newest);
-            sp.edit().putInt(KEY_LAST, newest).apply();
+            post(ctx, cleanTag(newestName), newestCode);
+            sp.edit().putInt(KEY_LAST, newestCode).apply();
         } catch (Throwable ignored) { /* شبكة: الفحص الجاي بيحاول */ }
+    }
+
+    /** «v0.7.9» → {0,7,9}. بترجع null لو مفيش أرقام مفهومة. */
+    static int[] parseVersion(String raw) {
+        if (raw == null) return null;
+        String s = raw.trim();
+        if (!s.isEmpty() && (s.charAt(0) == 'v' || s.charAt(0) == 'V')) s = s.substring(1);
+        if (s.isEmpty()) return null;
+        String[] parts = s.split("\\.");
+        int[] out = new int[] {0, 0, 0};
+        boolean any = false;
+        for (int i = 0; i < parts.length && i < 3; i++) {
+            String p = parts[i];
+            int n = 0;
+            boolean got = false;
+            for (int j = 0; j < p.length(); j++) {
+                char c = p.charAt(j);
+                if (c >= '0' && c <= '9') { n = n * 10 + (c - '0'); got = true; }
+                else break;
+            }
+            if (!got) { if (i == 0) return null; break; }
+            out[i] = n;
+            any = true;
+        }
+        return any ? out : null;
+    }
+
+    /** مقارنة رقمية: 0.10.0 أكبر من 0.9.0 (النص بيغلط هنا). */
+    static int compare(int[] a, int[] b) {
+        for (int i = 0; i < 3; i++) {
+            if (a[i] != b[i]) return a[i] > b[i] ? 1 : -1;
+        }
+        return 0;
+    }
+
+    static String cleanTag(String tag) {
+        if (tag == null) return "";
+        String s = tag.trim();
+        if (!s.isEmpty() && (s.charAt(0) == 'v' || s.charAt(0) == 'V')) s = s.substring(1);
+        return s;
+    }
+
+    static String installedName(Context ctx) {
+        try {
+            PackageInfo p = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
+            return p.versionName == null ? "" : p.versionName;
+        } catch (Throwable t) { return ""; }
     }
 
     private static void post(Context ctx, String versionName, int code) {
