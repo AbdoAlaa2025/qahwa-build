@@ -4,6 +4,16 @@ extends PanelBase
 ## Settings: language, audio, save now, delete progress.
 
 func build_content() -> void:
+	var n := Reviews.count()
+	var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
+		L.t("reviews_count_few"), L.t("reviews_count_many"))
+	content.add_child(UITheme.label(L.t("reviews_average", {"value": Reviews.average_text()}), 21, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
+	var rev := UITheme.button(L.t("settings_reviews_btn"), 56, 20)
+	rev.pressed.connect(func() -> void: _open_reviews())
+	content.add_child(rev)
+	content.add_child(UITheme.spacer(8))
+
 	content.add_child(UITheme.label(L.t("language"), 21, UITheme.COL_GOLD))
 	var lang_row := UITheme.hbox(10)
 	content.add_child(lang_row)
@@ -113,3 +123,11 @@ func _on_delete() -> void:
 		Router.goto_main_menu())
 	add_child(dialog)
 	dialog.popup_centered()
+
+
+func _open_reviews() -> void:
+	var hud := get_parent()
+	while hud != null and not hud.has_method("open_panel"):
+		hud = hud.get_parent()
+	if hud != null:
+		hud.open_panel("reviews")

@@ -109,6 +109,17 @@ func count_noun(value: int, base: String) -> String:
 	return t(key, {"n": num(value)})
 
 ## النسبة: الرقم الأول وبعده علامة النسبة (٪ في العربي) — العلامة مايجيش قبل الرقم.
+## جمع عربي: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد.
+func plural_ar(n: int, one: String, two: String, few: String, many: String) -> String:
+	var k := absi(n)
+	if k == 1:
+		return one
+	if k == 2:
+		return two
+	if k >= 3 and k <= 10:
+		return few.replace("{value}", num(k))
+	return many.replace("{value}", num(k))
+
 func pct(value: int) -> String:
 	# عزل الاتجاه (LRI…PDI): الرقم وبعده علامة النسبة، ومايتقلبوش في وسط الكلام العربي.
 	return "\u2066" + t("percent_format", {"value": num(value)}) + "\u2069"

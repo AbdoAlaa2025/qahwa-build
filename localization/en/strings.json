@@ -306,6 +306,12 @@
     "review_1_1": "Sat for half an hour and nobody came.",
     "review_1_2": "Honestly, I will not come back.",
     "review_1_3": "Cold coffee and bad service.",
-    "review_1_4": "Paid, waited, and left without being served."
+    "review_1_4": "Paid, waited, and left without being served.",
+    "reviews_count_line": "Last {value}",
+    "reviews_count_one": "review",
+    "reviews_count_two": "2 reviews",
+    "reviews_count_few": "{value} reviews",
+    "reviews_count_many": "{value} reviews",
+    "settings_reviews_btn": "Customer reviews"
   }
 }
