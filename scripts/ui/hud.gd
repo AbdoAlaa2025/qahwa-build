@@ -17,6 +17,7 @@ var table_chip: PanelContainer = null
 var table_chip_title: Label = null
 var table_chip_req: Label = null
 var table_chip_buy: Button = null
+var table_chip_col: VBoxContainer = null
 var toast_label: Label = null
 var toast_tween: Tween = null
 var toast_strip: ColorRect = null
@@ -300,10 +301,11 @@ func _build_table_chip() -> void:
 		table_chip.anchor_right = 0.0
 		table_chip.offset_left = 18.0
 		table_chip.offset_right = 18.0 + 292.0
-	table_chip.offset_top = -286.0
+	table_chip.offset_top = -328.0
 	table_chip.offset_bottom = -166.0
 	root.add_child(table_chip)
 	var col := UITheme.vbox(6)
+	table_chip_col = col
 	table_chip.add_child(col)
 	table_chip_title = UITheme.label("", 17, UITheme.COL_CREAM, true)
 	table_chip_title.layout_direction = L.layout_direction()
@@ -311,7 +313,7 @@ func _build_table_chip() -> void:
 	table_chip_req = UITheme.label("", 15, UITheme.COL_MUTED, true)
 	table_chip_req.layout_direction = L.layout_direction()
 	col.add_child(table_chip_req)
-	table_chip_buy = UITheme.button(L.t("slot_buy"), 44, 16)
+	table_chip_buy = UITheme.button(L.t("slot_buy"), 44, 18)
 	table_chip_buy.layout_direction = L.layout_direction()
 	# الزرار الفعّال لازم يبان فعّال: إطار دهبي زي باقي الأزرار، والمقفول بس هو اللي باهت
 	UITheme.primary(table_chip_buy)
@@ -350,14 +352,22 @@ func _refresh_table_chip() -> void:
 		table_chip_req.text = L.t("slot_need_level", {"value": L.num(need_level)})
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
 		table_chip_buy.disabled = true
+		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_MUTED)
 	elif not Economy.can_afford(price):
 		table_chip_req.text = L.t("slot_need_gold", {"price": L.money(price)})
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
 		table_chip_buy.disabled = true
+		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_MUTED)
 	else:
 		table_chip_req.text = L.t("slot_ready")
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_GREEN)
 		table_chip_buy.disabled = false
+		# النص دهبي صريح، مش رمادي: الزرار الفعّال يبان زي «اشتري» بالظبط
+		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_GOLD)
+		table_chip_buy.add_theme_color_override("font_hover_color", UITheme.COL_GOLD)
+		table_chip_buy.add_theme_color_override("font_pressed_color", UITheme.COL_GOLD)
+	# الارتفاع ثابت وواسع: العنوان بيلفّ سطرين، و١٢٠px كانوا أقل من المحتوى فبيتقص من فوق
+	table_chip.offset_top = table_chip.offset_bottom - 162.0
 
 func refresh() -> void:
 	if gold_label == null:
