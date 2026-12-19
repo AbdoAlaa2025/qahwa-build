@@ -360,6 +360,12 @@
     "worker_few": "{n} workers",
     "worker_many": "{n} workers",
     "order_short": "Missing: {items}",
-    "order_short_tag": "missing"
+    "order_short_tag": "missing",
+    "order_failed": "Order lost: the customer walked before it was ready",
+    "shift_orders_failed": "Orders lost: {value}",
+    "order_one": "{n} order",
+    "order_two": "{n} orders",
+    "order_few": "{n} orders",
+    "order_many": "{n} orders"
   }
 }

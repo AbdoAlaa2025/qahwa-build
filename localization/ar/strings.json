@@ -360,6 +360,12 @@
     "worker_few": "{n} عمال",
     "worker_many": "{n} عامل",
     "order_short": "ناقصك: {items}",
-    "order_short_tag": "ناقصك"
+    "order_short_tag": "ناقصك",
+    "order_failed": "طلب ضاع: الزبون مشي قبل ما يوصله",
+    "shift_orders_failed": "طلبات ضاعت: {value}",
+    "order_one": "طلب واحد",
+    "order_two": "طلبين",
+    "order_few": "{n} طلبات",
+    "order_many": "{n} طلب"
   }
 }

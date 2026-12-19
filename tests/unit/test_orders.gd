@@ -45,16 +45,14 @@ func run() -> Array:
 	om.tick(10000.0)
 	eq("expired offer is dropped", om.pending.size(), 0)
 
-	# تسليم متأخر → بيدفع أقل من الأساسي
+	# المدة خلصت قبل التسليم → الطلب بيضيع ومش بيتسلّم
 	var o3 := om.offer()
 	var u3 := int(o3.get("uid", 0))
 	om.accept(u3)
 	for rid in (o3.get("dishes", []) as Array):
 		GameState.add_ready_meal(String(rid), 1)
 	om.tick(float(o3.get("deadline_total", 200.0)) + 5.0)
-	var r3 := om.deliver(u3)
-	truthy("late delivery still delivers", bool(r3.get("ok", false)))
-	truthy("late pays less than base", int(r3.get("pay", 0)) < int(o3.get("pay", 0)), "pay=%d base=%d" % [int(r3.get("pay", 0)), int(o3.get("pay", 0))])
+	truthy("expired order cannot be delivered", not bool(om.deliver(u3).get("ok", true)))
 
 	# طلب مش موجود
 	truthy("unknown order is refused", not bool(om.deliver(9999).get("ok", true)))

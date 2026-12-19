@@ -22,6 +22,7 @@ func _ready() -> void:
 	GameState.session_earned = 480
 	GameState.session_spent = 210
 	GameState.session_lost = 3
+	GameState.session_orders_failed = 2
 	DayClock.minute_of_day = 480 + 718
 	DayClock.advance(3)
 	await get_tree().create_timer(0.8).timeout

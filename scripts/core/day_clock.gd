@@ -101,6 +101,7 @@ func build_summary() -> Dictionary:
 		"spent": spent,
 		"net": earned - spent,
 		"lost": int(GameState.session_lost),
+		"orders_failed": int(GameState.session_orders_failed),
 		"reviews": Reviews.count(),
 		"rating": Reviews.average_text() if Reviews.count() > 0 else "",
 	}

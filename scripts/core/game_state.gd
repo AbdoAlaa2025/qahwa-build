@@ -40,6 +40,8 @@ var day_number: int = 1
 var session_earned: int = 0
 var session_spent: int = 0
 var session_lost: int = 0
+## طلبات تليفون ضاعت في الشيفت (المدة خلصت قبل التسليم)
+var session_orders_failed: int = 0
 var started: bool = false
 
 func _ready() -> void:
@@ -51,6 +53,7 @@ func reset_session() -> void:
 	session_earned = 0
 	session_spent = 0
 	session_lost = 0
+	session_orders_failed = 0
 
 func reset_new_game() -> void:
 	var cfg: Dictionary = Data.config
@@ -72,6 +75,7 @@ func reset_new_game() -> void:
 	session_earned = 0
 	session_spent = 0
 	session_lost = 0
+	session_orders_failed = 0
 	day_number = 1
 	daily_date = today_string()
 	staff = []

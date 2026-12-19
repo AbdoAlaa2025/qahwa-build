@@ -31,6 +31,10 @@ func build_content() -> void:
 	else:
 		content.add_child(UITheme.label(L.t("shift_lost", {"value": L.num(lost)}), 22, UITheme.COL_RED))
 
+	var orders_failed := int(summary.get("orders_failed", 0))
+	if orders_failed > 0:
+		content.add_child(UITheme.label(L.t("shift_orders_failed", {"value": L.count_noun(orders_failed, "order")}), 22, UITheme.COL_RED))
+
 	var rating := String(summary.get("rating", ""))
 	if not rating.is_empty():
 		content.add_child(UITheme.label(L.t("reviews_average", {"value": rating}), 22, UITheme.COL_GOLD))

@@ -167,4 +167,12 @@ func tick(delta: float) -> void:
 	while i >= 0:
 		var a: Dictionary = active[i]
 		a["deadline_left"] = float(a.get("deadline_left", 0.0)) - delta
+		if float(a["deadline_left"]) <= 0.0:
+			# الطلب ضاع: الزبون مشي، وده بيتحسب في ملخص الشيفت
+			a["status"] = "failed"
+			active.remove_at(i)
+			GameState.session_orders_failed += 1
+			GameState.add_stat("orders_failed", 1)
+			EventBus.notify.emit(L.t("order_failed"), "error")
+			EventBus.order_failed.emit(a)
 		i -= 1
