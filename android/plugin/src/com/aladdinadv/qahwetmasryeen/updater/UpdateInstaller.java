@@ -82,4 +82,11 @@ public class UpdateInstaller extends GodotPlugin {
             return false;
         }
     }
+
+    /** أول ما التطبيق يفتح: بنظبّط فحص التحديث في الخلفية كل ٦ ساعات (مش RTC_WAKEUP). */
+    @Override
+    public void onMainActivityOnCreate(android.app.Activity activity) {
+        super.onMainActivityOnCreate(activity);
+        UpdateNotifier.schedule(activity);
+    }
 }

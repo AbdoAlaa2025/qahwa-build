@@ -8,6 +8,10 @@ on:
       version_code:
         description: 'versionCode (e.g. 19)'
         required: true
+      notify_test:
+        description: 'شغل اختبار اشعار التحديث على محاكي (true/false)'
+        required: false
+        default: 'false' 
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -73,3 +77,43 @@ jobs:
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
           path: build/qahwa-unsigned.apk
+
+  notify-test:
+    needs: build
+    if: ${{ inputs.notify_test == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qahwa-unsigned-${{ inputs.version_name }}
+          path: apk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: sign with throwaway test key (not the release key)
+        run: |
+          set -eux
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
+          keytool -genkeypair -keystore /tmp/test.jks -storepass test123 -keypass test123 \
+            -alias t -keyalg RSA -keysize 2048 -validity 2 -dname "CN=test"
+          $BT/apksigner sign --ks /tmp/test.jks --ks-key-alias t --ks-pass pass:test123 \
+            --key-pass pass:test123 --out /tmp/qahwa-test.apk apk/qahwa-unsigned.apk
+          ls -l /tmp/qahwa-test.apk
+      - name: emulator and real notification
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            set -eux
+            adb install -r /tmp/qahwa-test.apk
+            adb shell pm grant com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
+            adb shell am broadcast -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
+            sleep 10
+            echo "===== notifications ====="
+            adb shell dumpsys notification --noredact | grep -A4 com.aladdinadv.qahwetmasryeen || true
+            echo "===== verdict ====="
+            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "NOTIFICATION_OK"; else echo "NOTIFICATION_MISSING"; exit 1; fi
