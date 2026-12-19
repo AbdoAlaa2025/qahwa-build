@@ -30,6 +30,26 @@ func _latin_hits(texts: Array[String]) -> Array[String]:
 				break
 	return hits
 
+## «٥ نقاط» صح و«١٥ نقطة» صح — بنقرا النص الظاهر ونتأكد إن الاسم المعدود مطابق للرقم
+func _agreement_hits(texts: Array[String]) -> Array[String]:
+	var hits: Array[String] = []
+	var re := RegEx.new()
+	re.compile("([٠-٩]+)\\s*(نقاط|نقطة|أطباق|طبق|أيام|يوم|عمال|عامل|وصفات|وصفة|زباين|زبون)")
+	for text in texts:
+		for m in re.search_all(text):
+			var digits := m.get_string(1)
+			var word := m.get_string(2)
+			var n := 0
+			for i in digits.length():
+				n = n * 10 + "٠١٢٣٤٥٦٧٨٩".find(digits.substr(i, 1))
+			var plural_words := ["نقاط", "أطباق", "أيام", "عمال", "وصفات", "زباين"]
+			var is_plural := plural_words.has(word)
+			if n >= 3 and n <= 10 and not is_plural:
+				hits.append(text)
+			elif (n == 1 or n == 2 or n >= 11) and is_plural:
+				hits.append(text)
+	return hits
+
 func run() -> Array:
 	await host.get_tree().process_frame
 	L.set_locale("ar")
@@ -58,6 +78,7 @@ func run() -> Array:
 		_collect_texts(panel, panel_texts)
 		truthy("panel %s has content" % key, panel_texts.size() > 3, "count=%d" % panel_texts.size())
 		check("latin digits in panel %s" % key, _latin_hits(panel_texts).is_empty(), str(_latin_hits(panel_texts)))
+		check("counted nouns agree in panel %s" % key, _agreement_hits(panel_texts).is_empty(), str(_agreement_hits(panel_texts)))
 		panel.close()
 		await host.get_tree().process_frame
 

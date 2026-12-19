@@ -33,7 +33,7 @@ func _daily_card() -> void:
 		parts.append(L.money(int(reward.get("gold", 0))))
 	if int(reward.get("gems", 0)) > 0:
 		parts.append("%s ◆" % L.num(int(reward.get("gems", 0))))
-	col.add_child(UITheme.label(" • ".join(parts), 19, UITheme.COL_CREAM))
+	col.add_child(UITheme.label(" و".join(parts), 19, UITheme.COL_CREAM))
 
 	if Daily.can_claim():
 		var b := UITheme.primary(UITheme.button(L.t("daily_claim"), 56, 21))
@@ -106,7 +106,7 @@ func _mission_card(row: Dictionary) -> PanelContainer:
 	if int(reward.get("xp", 0)) > 0:
 		parts.append(L.count_noun(int(reward["xp"]), "xp"))
 	if not parts.is_empty():
-		var reward_label := UITheme.label(L.t("reward_label") + ": " + " • ".join(parts), 17, UITheme.COL_GOLD, true)
+		var reward_label := UITheme.label(L.t("reward_label") + ": " + " و".join(parts), 17, UITheme.COL_GOLD, true)
 		reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reward_label.size_flags_stretch_ratio = 1.0
 		reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
