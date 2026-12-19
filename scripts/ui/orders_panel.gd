@@ -107,35 +107,46 @@ func _active_card(order: Dictionary) -> PanelContainer:
 		col.add_child(UITheme.label(L.t("order_not_ready"), 18, UITheme.COL_GOLD))
 	return card
 
-## سطر الأطباق: كل صنف على سطره بعدده، والنقص جوّه نفس السطر («· ناقصك»).
-## الأحمر معناه «فيه مشكلة» — فالكلمة جنبه تقول إيه المشكلة.
-func _dish_line(order: Dictionary) -> HFlowContainer:
+## سطر الأطباق: الموجود في سطر عادي، والناقص في سطر أحمر واحد «ناقصك: …».
+## كل صنف بيتكتب مرة واحدة، وكلمة «ناقصك» مرة واحدة.
+func _dish_line(order: Dictionary) -> VBoxContainer:
+	var col := UITheme.vbox(4)
 	# الأطباق بتلفّ على أكتر من سطر لما تكون كتير (الكاترينج ٤–٦ أطباق)
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 14)
-	row.add_theme_constant_override("v_separation", 6)
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var have_row := HFlowContainer.new()
+	have_row.add_theme_constant_override("h_separation", 14)
+	have_row.add_theme_constant_override("v_separation", 6)
+	have_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var dishes: Array = order.get("dishes", [])
 	var seen := {}
 	for rid in dishes:
 		var key := String(rid)
 		seen[key] = int(seen.get(key, 0)) + 1
+	var missing: Array = []
 	for key in seen.keys():
 		var need: int = int(seen[key])
 		var have: int = GameState.ready_count(String(key))
 		var recipe := Data.recipe(String(key))
 		var name := L.name_of(recipe)
-		# عزل الرقم (LRI…PDI) عشان «اسم × عدد» تفضل بنفس الترتيب جوه السطر العربي
-		var txt := "%s × %s" % [name, "\u2066" + L.num(need) + "\u2069"]
-		var missing: bool = have < need
-		if missing:
-			txt += " · " + L.t("order_short_tag")
-		var pill := UITheme.label(txt, 18, UITheme.COL_RED if missing else UITheme.COL_CREAM)
+		# «×» والرقم جوه عزل LTR واحد (LRI…PDI): الترتيب ثابت في أي سياق عربي
+		var qty := "\u2066×" + L.num(need) + "\u2069"
+		var txt := "%s %s" % [name, qty]
+		if have < need:
+			missing.append(txt)
+			continue
+		var pill := UITheme.label(txt, 18, UITheme.COL_CREAM)
 		# لازم نص صريح للعرض: OVERRUN_TRIM بيخلّي أقل عرض = ١ بكسل فالكلمة تختفي جوه HFlow
 		pill.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.add_child(pill)
-	return row
+		have_row.add_child(pill)
+	if have_row.get_child_count() > 0:
+		col.add_child(have_row)
+	if not missing.is_empty():
+		var short := UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 18, UITheme.COL_RED)
+		short.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		short.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		short.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(short)
+	return col
 
 func _on_accept(uid: int) -> void:
 	Audio.play_sfx("click")

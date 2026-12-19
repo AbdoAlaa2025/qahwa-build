@@ -46,7 +46,7 @@ func _recipe_card(recipe: Dictionary) -> PanelContainer:
 	var ings: Dictionary = recipe.get("ingredients", {})
 	for key in ings:
 		var ing := Data.ingredient(String(key))
-		ing_parts.append("%s × %s" % [L.name_of(ing), L.num(int(ings[key]))])
+		ing_parts.append("%s %s" % [L.name_of(ing), "\u2066×" + L.num(int(ings[key])) + "\u2069"])
 	col.add_child(UITheme.label(L.t("ingredients_label") + ": " + "، ".join(ing_parts), 17, UITheme.COL_MUTED))
 
 	if not unlocked:

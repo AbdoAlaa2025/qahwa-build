@@ -27,6 +27,11 @@ func _ready() -> void:
 		if bool(want["delivery"]) and bool(want["takeaway"]) and bool(want["catering"]):
 			break
 	print("KINDS ", want)
+	# نوّره جزئيًا: أول صنف في كل طلب يبقى جاهز، والباقي ناقص — عشان السطرين يبانوا
+	for o in Orders.pending:
+		var ds: Array = o.get("dishes", [])
+		if not ds.is_empty():
+			GameState.add_ready_meal(String(ds[0]), 3)
 	var p: PanelBase = cafe.hud.open_panel("orders")
 	await get_tree().create_timer(0.8).timeout
 	for o in Orders.pending:
