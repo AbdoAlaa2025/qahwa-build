@@ -159,3 +159,25 @@ jobs:
           java-version: '17'
       - name: update logic on the real releases feed (JVM)
         run: bash tools/tests/run_update_logic_test.sh
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot 4.8
+        run: |
+          set -euo pipefail
+          curl -fL --retry 6 --retry-delay 5 --retry-all-errors -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+      - name: import (prep only)
+        run: |
+          set -euo pipefail
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import || true
+      - name: unit + integration tests
+        run: |
+          set -euo pipefail
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . tests/test_runner.tscn | tee /tmp/tests.log
+          grep -E "SUMMARY: [0-9]+ checks" /tmp/tests.log
+          grep -q "RESULT: PASS" /tmp/tests.log
+          grep -q "0 failed" /tmp/tests.log
