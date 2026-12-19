@@ -370,6 +370,7 @@
     "customer_one": "زبون واحد",
     "customer_two": "زبونين",
     "customer_few": "{n} زباين",
-    "customer_many": "{n} زبون"
+    "customer_many": "{n} زبون",
+    "review_order_failed": "طلبت تليفون والطلب مجاش خالص. مش هطلب تاني"
   }
 }

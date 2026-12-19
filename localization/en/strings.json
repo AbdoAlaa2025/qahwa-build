@@ -370,6 +370,7 @@
     "customer_one": "{n} customer",
     "customer_two": "{n} customers",
     "customer_few": "{n} customers",
-    "customer_many": "{n} customers"
+    "customer_many": "{n} customers",
+    "review_order_failed": "I phoned an order and it never came. Not ordering again"
   }
 }

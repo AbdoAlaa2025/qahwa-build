@@ -16,6 +16,8 @@ func run() -> Array:
 	eq("failed order counted in the shift", GameState.session_orders_failed, 1)
 	eq("failed order is gone", Orders.find_order(uid).size(), 0)
 	truthy("failed order cannot be delivered", not bool(Orders.deliver(uid).get("ok", true)))
+	eq("failed order leaves one bad review", Reviews.count(), 1)
+	eq("the review is one star", int((GameState.reviews as Array)[0].get("stars", 0)), 1)
 
 	# ٢) طلب معروض محدش قبله — بيتشال من غير ما يتحسب فشل
 	SaveManager.new_game()
@@ -25,6 +27,7 @@ func run() -> Array:
 	Orders.tick(float(o2.get("deadline_total", 200.0)) + 1.0)
 	eq("pending order dropped", Orders.pending.size(), 0)
 	eq("pending expiry is not a failure", GameState.session_orders_failed, 0)
+	eq("pending expiry leaves no review", Reviews.count(), 0)
 
 	# ٣) الطلب اللي بيتسلّم في وقته مايتحسبش فشل
 	SaveManager.new_game()

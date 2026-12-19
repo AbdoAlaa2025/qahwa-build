@@ -175,5 +175,7 @@ func tick(delta: float) -> void:
 			GameState.session_orders_failed += 1
 			GameState.add_stat("orders_failed", 1)
 			EventBus.notify.emit(L.t("order_failed"), "error")
+			# الطلب الضايع بيسيب أثر: تقييم نجمة واحدة بيتسجل في صفحة التقييمات
+			Reviews.add(1, L.t("review_order_failed"))
 			EventBus.order_failed.emit(a)
 		i -= 1
