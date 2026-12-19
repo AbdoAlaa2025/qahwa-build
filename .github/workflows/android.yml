@@ -122,8 +122,11 @@ jobs:
             adb install -r /tmp/qahwa-test.apk
             echo "===== case A: permission granted ====="
             adb shell pm grant com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
+            # التطبيق لسه متثبت جديد = stopped، واندرويد مابيوصلش برودكاست لتطبيق stopped غير بـFLAG_INCLUDE_STOPPED_PACKAGES.
+            adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
+            sleep 10
             adb logcat -c || true
-            adb shell am broadcast -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
+            adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
             sleep 12
             echo "===== permission state ====="
             adb shell dumpsys package com.aladdinadv.qahwetmasryeen | grep -i "POST_NOTIFICATIONS" || true
@@ -135,7 +138,7 @@ jobs:
             adb shell pm revoke com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
             adb shell cmd notification cancel_all 2>/dev/null || true
             adb shell am force-stop com.aladdinadv.qahwetmasryeen || true
-            adb shell am broadcast -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
+            adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
             sleep 10
             echo "process alive:"; adb shell pidof com.aladdinadv.qahwetmasryeen || true
             if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "B_UNEXPECTED_NOTIFICATION"; exit 1; else echo "B_SILENT_OK"; fi
