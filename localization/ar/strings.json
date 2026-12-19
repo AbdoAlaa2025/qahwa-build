@@ -329,6 +329,8 @@
     "save_import_yes": "استورد",
     "save_import_no": "إلغاء",
     "save_import_pick": "اختار ملف الحفظ",
-    "save_import_working": "مستني الملف…"
+    "save_import_working": "مستني الملف…",
+    "reviews_average_none": "تقييم القهوة: لسه متقيّمتش",
+    "reviews_none": "لسه مفيش تقييمات"
   }
 }

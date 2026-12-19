@@ -329,6 +329,8 @@
     "save_import_yes": "Import",
     "save_import_no": "Cancel",
     "save_import_pick": "Pick a save file",
-    "save_import_working": "Waiting for the file…"
+    "save_import_working": "Waiting for the file…",
+    "reviews_average_none": "Coffee rating: not rated yet",
+    "reviews_none": "No reviews yet"
   }
 }

@@ -7,10 +7,15 @@ var _io_status: Label
 
 func build_content() -> void:
 	var n := Reviews.count()
-	var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
-		L.t("reviews_count_few"), L.t("reviews_count_many"))
-	content.add_child(UITheme.label(L.t("reviews_average", {"value": Reviews.average_text()}), 21, UITheme.COL_GOLD))
-	content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
+	if n == 0:
+		# «—» و«آخر ٠ تقييم» بيتقروا كأنهم نقط — بنقولها بالكلام
+		content.add_child(UITheme.label(L.t("reviews_average_none"), 21, UITheme.COL_GOLD))
+		content.add_child(UITheme.label(L.t("reviews_none"), 18, UITheme.COL_MUTED))
+	else:
+		var word := L.plural_ar(n, L.t("reviews_count_one"), L.t("reviews_count_two"),
+			L.t("reviews_count_few"), L.t("reviews_count_many"))
+		content.add_child(UITheme.label(L.t("reviews_average", {"value": Reviews.average_text()}), 21, UITheme.COL_GOLD))
+		content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 18, UITheme.COL_MUTED))
 	var rev := UITheme.button(L.t("settings_reviews_btn"), 56, 20)
 	rev.pressed.connect(func() -> void: _open_reviews())
 	content.add_child(rev)
