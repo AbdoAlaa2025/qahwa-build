@@ -62,16 +62,6 @@ func _ready() -> void:
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	# شريط تمرير رفيع: العمود العريض كان بيبان جوه اللوحة ويلخبط الشكل
-	var thin := VScrollBar.new()
-	thin.custom_minimum_size = Vector2(6, 0)
-	thin.add_theme_stylebox_override("scroll", UITheme.box(Color(0.35, 0.29, 0.20, 0.55), 3))
-	thin.add_theme_stylebox_override("grabber", UITheme.box(UITheme.COL_GOLD, 3))
-	thin.add_theme_stylebox_override("grabber_highlight", UITheme.box(UITheme.COL_GOLD, 3))
-	thin.add_theme_stylebox_override("grabber_pressed", UITheme.box(UITheme.COL_GOLD, 3))
-	scroll.get_v_scroll_bar().custom_minimum_size = Vector2(6, 0)
-	scroll.get_v_scroll_bar().add_theme_stylebox_override("scroll", UITheme.box(Color(0.35, 0.29, 0.20, 0.40), 3))
-	scroll.get_v_scroll_bar().add_theme_stylebox_override("grabber", UITheme.box(UITheme.COL_GOLD, 3))
 	body.add_child(scroll)
 
 	content = UITheme.vbox(10)

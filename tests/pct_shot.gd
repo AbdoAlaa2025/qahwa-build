@@ -11,6 +11,13 @@ func _ready() -> void:
 	await get_tree().create_timer(1.6).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://shots/83_pct_A.png")
+	# نسبة غير صفر عشان تتقري بالعين
+	var span := Progression.level_span()
+	GameState.xp = Progression.xp_span_start() + int(round(float(span) * 0.45))
+	cafe.hud.refresh()
+	await get_tree().create_timer(0.4).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://shots/86_pct_45.png")
 	var p: PanelBase = cafe.hud.open_panel("settings")
 	await get_tree().create_timer(0.9).timeout
 	await RenderingServer.frame_post_draw

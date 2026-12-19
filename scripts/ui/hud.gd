@@ -362,7 +362,8 @@ func refresh() -> void:
 		return
 	var xp_pct: int = int(round(Progression.ratio() * 100.0))
 	level_label.text = L.level_label(GameState.level)
-	pct_label.text = L.num(xp_pct) + "٪"
+	# النسبة بتظهر بس لما تبقى فوق الصفر — «٠٪» بتتقري علامة نسبة فاضية
+	pct_label.text = (L.num(xp_pct) + "٪") if xp_pct > 0 else ""
 	gold_label.text = L.money(GameState.gold)
 	gems_label.text = "◆ " + L.num(GameState.gems)
 	xp_bar.value = Progression.ratio() * 100.0
