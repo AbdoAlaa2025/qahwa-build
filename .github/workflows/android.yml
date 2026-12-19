@@ -100,6 +100,14 @@ jobs:
           $BT/apksigner sign --ks /tmp/test.jks --ks-key-alias t --ks-pass pass:test123 \
             --key-pass pass:test123 --out /tmp/qahwa-test.apk apk/qahwa-unsigned.apk
           ls -l /tmp/qahwa-test.apk
+      - name: Enable KVM
+        run: |
+          set -eux
+          ls -l /dev/kvm || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
       - name: emulator and real notification
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -107,6 +115,8 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
             set -eux
             adb install -r /tmp/qahwa-test.apk
