@@ -107,17 +107,25 @@ func build_summary() -> Dictionary:
 	}
 
 ## «٨:٣٠ ص» — الأرقام عربية-هندية والاتجاه من التخطيط.
-func clock_text() -> String:
+## الأرقام لوحدها: «٨:٠٥»
+func clock_digits() -> String:
 	var m := minute_of_day % (24 * 60)
 	var h24 := m / 60
 	var mm := m % 60
-	var suffix := L.t("clock_am") if h24 < 12 else L.t("clock_pm")
 	var h12 := h24 % 12
 	if h12 == 0:
 		h12 = 12
 	# الصفر اللي قبل الدقيقة عربي-هندي كمان: «٨:٠٥» مش «٨:0٥»
 	var mm_text := ("٠" + L.num(mm)) if mm < 10 else L.num(mm)
-	return L.num(h12) + ":" + mm_text + " " + suffix
+	return L.num(h12) + ":" + mm_text
+
+## «ص» أو «م» لوحدها — بتتحط في لافتة أصغر جنب الأرقام
+func clock_suffix() -> String:
+	var h24 := (minute_of_day % (24 * 60)) / 60
+	return L.t("clock_am") if h24 < 12 else L.t("clock_pm")
+
+func clock_text() -> String:
+	return clock_digits() + " " + clock_suffix()
 
 func _hhmm_to_min(s: String) -> int:
 	var parts := s.split(":")

@@ -17,6 +17,7 @@ var table_chip: PanelContainer = null
 var table_chip_title: Label = null
 var table_chip_req: Label = null
 var clock_label: Label = null
+var clock_suffix_label: Label = null
 var table_chip_buy: Button = null
 var table_chip_col: VBoxContainer = null
 var toast_label: Label = null
@@ -107,11 +108,34 @@ func _build_top_bar() -> void:
 	gems_label.custom_minimum_size = Vector2(120, 0)
 	row.add_child(gems_label)
 
-	# ساعة اللعبة: بتتحدّث كل دقيقة لعب
+	# مسافة بين عدّاد الجواهر والساعة — الشمال كان مزنوق
+	var clock_gap := Control.new()
+	clock_gap.custom_minimum_size = Vector2(14, 0)
+	clock_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(clock_gap)
+
+	# ساعة اللعبة: الأرقام لوحدها، و«ص/م» لافتة أصغر جنبها.
+	# قبل كده كانوا نص واحد فذيل «ص» كان بيلزق في «٨» والاتنين يتقروا كرقم واحد.
+	var clock_box := HBoxContainer.new()
+	clock_box.name = "ClockBox"
+	clock_box.add_theme_constant_override("separation", 7)
+	clock_box.alignment = BoxContainer.ALIGNMENT_BEGIN
+	clock_box.custom_minimum_size = Vector2(104, 0)
+	row.add_child(clock_box)
+
 	clock_label = UITheme.label("", 24, UITheme.COL_CREAM)
 	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	clock_label.custom_minimum_size = Vector2(118, 0)
-	row.add_child(clock_label)
+	clock_label.text_direction = Control.TEXT_DIRECTION_LTR
+	# من غير كده اللافتة بتطلب عرض ١ بكسل (سلوك الـellipsis) فتتقص وتختفي
+	clock_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	clock_label.custom_minimum_size = Vector2(66, 0)
+	clock_box.add_child(clock_label)
+
+	clock_suffix_label = UITheme.label("", 17, UITheme.COL_MUTED)
+	clock_suffix_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	clock_suffix_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	clock_suffix_label.custom_minimum_size = Vector2(18, 0)
+	clock_box.add_child(clock_suffix_label)
 
 
 
@@ -390,7 +414,9 @@ func refresh() -> void:
 	pct_label.text = (L.num(xp_pct) + "٪") if xp_pct > 0 else ""
 	gold_label.text = L.money(GameState.gold)
 	if clock_label != null:
-		clock_label.text = DayClock.clock_text()
+		clock_label.text = DayClock.clock_digits()
+	if clock_suffix_label != null:
+		clock_suffix_label.text = DayClock.clock_suffix()
 	gems_label.text = "◆ " + L.num(GameState.gems)
 	xp_bar.value = Progression.ratio() * 100.0
 	refresh_missions()
@@ -559,7 +585,9 @@ func _fit_table_chip() -> void:
 
 func _on_minute_changed(_minute: int) -> void:
 	if clock_label != null:
-		clock_label.text = DayClock.clock_text()
+		clock_label.text = DayClock.clock_digits()
+	if clock_suffix_label != null:
+		clock_suffix_label.text = DayClock.clock_suffix()
 
 ## آخر الشيفت: شاشة الدخل والمصروف والصافي والزباين اللي مشيوا
 func _on_shift_ended(summary: Dictionary) -> void:
