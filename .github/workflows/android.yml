@@ -83,6 +83,7 @@ jobs:
     if: ${{ inputs.notify_test == 'true' }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
@@ -118,43 +119,7 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
-          script: |
-            set -eux
-            adb install -r /tmp/qahwa-test.apk
-            echo "===== case A: permission granted ====="
-            adb shell pm grant com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
-            # التطبيق لسه متثبت جديد = stopped، واندرويد مابيوصلش برودكاست لتطبيق stopped غير بـFLAG_INCLUDE_STOPPED_PACKAGES.
-            adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
-            sleep 10
-            adb logcat -c || true
-            for try in 1 2 3; do
-              adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
-              sleep 12
-              if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "try $try: notification present"; break; fi
-              echo "try $try: not yet"
-            done
-            echo "===== permission state ====="
-            adb shell dumpsys package com.aladdinadv.qahwetmasryeen | grep -i "POST_NOTIFICATIONS" || true
-            echo "===== LOGCAT ====="
-            adb logcat -d | grep -aiE "qahwa|UpdateNotifier|UpdateCheck|AndroidRuntime|Stub!" | tail -60 || true
-            adb shell dumpsys notification --noredact | grep -A4 com.aladdinadv.qahwetmasryeen || true
-            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "A_NOTIFICATION_OK"; else echo "A_NOTIFICATION_MISSING"; exit 1; fi
-            adb shell cmd statusbar expand-notifications || true
-            sleep 3
-            adb exec-out screencap -p > "$GITHUB_WORKSPACE/notif.png" || true
-            ls -l "$GITHUB_WORKSPACE/notif.png" || true
-            echo "===== case B: permission denied ====="
-            adb shell pm revoke com.aladdinadv.qahwetmasryeen android.permission.POST_NOTIFICATIONS || true
-            adb shell cmd notification cancel_all 2>/dev/null || true
-            adb shell am force-stop com.aladdinadv.qahwetmasryeen || true
-            adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
-            sleep 10
-            echo "process alive:"; adb shell pidof com.aladdinadv.qahwetmasryeen || true
-            if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "B_UNEXPECTED_NOTIFICATION"; exit 1; else echo "B_SILENT_OK"; fi
-            echo "===== case C: app opens, no crash ====="
-            adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
-            sleep 6
-            adb shell pidof com.aladdinadv.qahwetmasryeen && echo "C_APP_RUNNING" || (echo "C_APP_CRASHED"; exit 1)
+          script: bash tools/tests/emulator_notify_test.sh
 
       - uses: actions/upload-artifact@v4
         if: always()
