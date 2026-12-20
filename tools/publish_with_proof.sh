@@ -55,11 +55,14 @@ TESTS_COUNT="$(grep -oE "SUMMARY: [0-9]+ checks" "$OUT/tests.log" | tail -1 | gr
 [ -n "$TESTS_COUNT" ] || { echo "مرفوض: مش لاقي عدد الفحوص في اللوج"; exit 1; }
 # ملفات المصدر المعدّلة وقت البناء — القايمة الفاضية معناها الشجرة نضيفة
 DIRTY_JSON="$(cd "$ROOT" && git status --porcelain --untracked-files=no | awk '{print $NF}' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()], ensure_ascii=False))')"
+# الحارس بيطلبهم لو البناء محلي: أمر البناء + سبب البناء المحلي
+BUILD_CMD="${BUILD_CMD:-}"
+LOCAL_BUILD_REASON="${LOCAL_BUILD_REASON:-البناء محلي على صندوق التطوير؛ البناء الافتراضي بقى على GitHub Actions}"
 
-python3 - "$OUT/test-proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" "$TESTS_COUNT" "$DIRTY_JSON" <<'PYEOF'
+python3 - "$OUT/test-proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" "$TESTS_COUNT" "$DIRTY_JSON" "$BUILD_CMD" "$LOCAL_BUILD_REASON" <<'PYEOF'
 import json, sys, datetime
 (out, tag, repo, sha, size, vname, vcode, log_url, cmd,
- build_env, build_run, tests_count, dirty_json) = sys.argv[1:14]
+ build_env, build_run, tests_count, dirty_json, build_cmd, local_build_reason) = sys.argv[1:16]
 proof = {
  "tag": tag,
  "version_name": vname,
@@ -77,6 +80,11 @@ proof = {
  "dirty_files": json.loads(dirty_json),
  "ran_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }
+if build_env == "local":
+    proof["local_build"] = True
+    proof["local_build_reason"] = local_build_reason
+if build_cmd:
+    proof["build_cmd"] = build_cmd
 if build_run:
     proof["build_run"] = str(build_run)
 json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
