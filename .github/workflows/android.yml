@@ -127,8 +127,12 @@ jobs:
             adb shell monkey -p com.aladdinadv.qahwetmasryeen -c android.intent.category.LAUNCHER 1 || true
             sleep 10
             adb logcat -c || true
-            adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
-            sleep 12
+            for try in 1 2 3; do
+              adb shell am broadcast -f 32 -a com.aladdinadv.qahwetmasryeen.UPDATE_CHECK -n com.aladdinadv.qahwetmasryeen/com.aladdinadv.qahwetmasryeen.updater.UpdateCheckReceiver || true
+              sleep 12
+              if adb shell dumpsys notification --noredact | grep -q "pkg=com.aladdinadv.qahwetmasryeen"; then echo "try $try: notification present"; break; fi
+              echo "try $try: not yet"
+            done
             echo "===== permission state ====="
             adb shell dumpsys package com.aladdinadv.qahwetmasryeen | grep -i "POST_NOTIFICATIONS" || true
             echo "===== LOGCAT ====="
@@ -163,6 +167,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

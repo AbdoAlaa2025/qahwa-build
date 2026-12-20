@@ -10,7 +10,9 @@ OUT="$(mktemp -d)"
 JSON_JAR="$OUT/json.jar"
 curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar" -o "$JSON_JAR"
 [ -s "$JSON_JAR" ] || { echo "no org.json"; exit 2; }
-curl -fsSL "https://api.github.com/repos/AbdoAlaa2025/qahwa-releases/releases?per_page=100" -o "$OUT/releases.json"
+AUTH=()
+if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ]; then AUTH=(-H "Authorization: token ${GH_TOKEN:-$GITHUB_TOKEN}"); fi
+curl -fsSL "${AUTH[@]}" "https://api.github.com/repos/AbdoAlaa2025/qahwa-releases/releases?per_page=100" -o "$OUT/releases.json"
 javac -nowarn -cp "$JSON_JAR:$JAR" -d "$OUT" \
   "$ROOT/tools/android/updater/UpdateNotifier.java" \
   "$ROOT/tools/android/updater/UpdateCheckReceiver.java" \
