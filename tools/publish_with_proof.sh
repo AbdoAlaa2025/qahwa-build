@@ -29,37 +29,60 @@ cat "$OUT/tests.log" "$OUT/logic.log" > "$OUT/tests-full.log"
 
 APK_SHA="$(sha256sum "$APK" | cut -d' ' -f1)"
 APK_SIZE="$(stat -c%s "$APK")"
-LOG_URL="https://github.com/$REPO/releases/download/$TAG/tests.log"
+# اللوج لازم يبقى على لينك عام مستقل عن الإصدار: أصل جوّه إصدار draft بيرد 404
+export LOG_URL="https://raw.githubusercontent.com/$REPO/main/logs/$TAG-tests.log"
 TESTS_CMD="godot --headless --path . tests/test_runner.tscn ; bash tools/tests/run_update_logic_test.sh"
 
 echo "— الحارس + الرفع"
 TESTS_RC=0 TESTS_CMD="$TESTS_CMD" APK_PATH="$APK" \
   bash /tmp/tools/publish_apk.sh "$APK" "$TAG" "$REPO"
 
-echo "— رفع اللوج العام + إثبات كامل (proof.json واحد، فيه اللوج والبصمة)"
+echo "— رفع اللوج العام + إثبات كامل (test-proof.json، فيه اللوج والبصمة وعدد الفحوص)"
 cp "$OUT/tests-full.log" "$OUT/tests.log"
+# نسخة للبشر جوّه الإصدار
 gh release upload "$TAG" "$OUT/tests.log" --repo "$REPO" --clobber
+# ونسخة عامة في الريبو — دي اللي الـproof بيشاور عليها (بتشتغل والإصدار draft)
+gh api --method PUT "repos/$REPO/contents/logs/$TAG-tests.log" \
+  -f message="logs: $TAG tests.log" \
+  -f content="$(base64 -w0 "$OUT/tests.log")" > /dev/null
+echo "— اللوج العام: $LOG_URL"
 
-# فين اتبنى الـAPK: github-actions (مع رقم الـrun) أو local — عشان نعرف بعدين كل نسخة جاية منين
+# فين اتبنى الـAPK: github-actions (مع رقم الـrun) أو local
 BUILD_ENV="${BUILD_ENV:-local}"
 BUILD_RUN="${BUILD_RUN:-}"
+# عدد الفحوص من اللوج نفسه — مش من ذاكرتي
+TESTS_COUNT="$(grep -oE "SUMMARY: [0-9]+ checks" "$OUT/tests.log" | tail -1 | grep -oE "[0-9]+" || true)"
+[ -n "$TESTS_COUNT" ] || { echo "مرفوض: مش لاقي عدد الفحوص في اللوج"; exit 1; }
+# ملفات المصدر المعدّلة وقت البناء — القايمة الفاضية معناها الشجرة نضيفة
+DIRTY_JSON="$(cd "$ROOT" && git status --porcelain --untracked-files=no | awk '{print $NF}' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()], ensure_ascii=False))')"
 
-python3 - "$OUT/proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" <<'PY'
+python3 - "$OUT/test-proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" "$TESTS_COUNT" "$DIRTY_JSON" <<'PYEOF'
 import json, sys, datetime
-out, tag, repo, sha, size, vname, vcode, log_url, cmd, build_env, build_run = sys.argv[1:12]
+(out, tag, repo, sha, size, vname, vcode, log_url, cmd,
+ build_env, build_run, tests_count, dirty_json) = sys.argv[1:14]
 proof = {
- "tag": tag, "version_name": vname, "version_code": int(vcode),
- "apk": "qahwa-%s.apk" % vname, "apk_sha256": sha, "apk_size": int(size),
- "tests_rc": 0, "tests_cmd": cmd, "log": log_url,
+ "tag": tag,
+ "version_name": vname,
+ "version_code": int(vcode),
+ "apk": "qahwa-%s.apk" % vname,
+ "apk_sha256": sha,
+ "apk_size": int(size),
+ "mode": build_env,
  "build_env": build_env,
+ "tests_rc": 0,
+ "tests_count": int(tests_count),
+ "tests_cmd": cmd,
+ "log": log_url,
+ "log_url": log_url,
+ "dirty_files": json.loads(dirty_json),
  "ran_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }
 if build_run:
     proof["build_run"] = str(build_run)
 json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
 print(open(out).read())
-PY
-gh release upload "$TAG" "$OUT/proof.json" --repo "$REPO" --clobber
+PYEOF
+gh release upload "$TAG" "$OUT/test-proof.json" --repo "$REPO" --clobber
 
 echo "— التأكد إن اللوج عام وبمحتوى حقيقي"
 CODE=$(curl -s -o "$OUT/log-check.txt" -w "%{http_code}" -L "$LOG_URL")
