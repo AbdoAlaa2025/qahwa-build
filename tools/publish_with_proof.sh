@@ -40,15 +40,23 @@ echo "— رفع اللوج العام + إثبات كامل (proof.json واح�
 cp "$OUT/tests-full.log" "$OUT/tests.log"
 gh release upload "$TAG" "$OUT/tests.log" --repo "$REPO" --clobber
 
-python3 - "$OUT/proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" <<'PY'
+# فين اتبنى الـAPK: github-actions (مع رقم الـrun) أو local — عشان نعرف بعدين كل نسخة جاية منين
+BUILD_ENV="${BUILD_ENV:-local}"
+BUILD_RUN="${BUILD_RUN:-}"
+
+python3 - "$OUT/proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" <<'PY'
 import json, sys, datetime
-out, tag, repo, sha, size, vname, vcode, log_url, cmd = sys.argv[1:10]
-json.dump({
+out, tag, repo, sha, size, vname, vcode, log_url, cmd, build_env, build_run = sys.argv[1:12]
+proof = {
  "tag": tag, "version_name": vname, "version_code": int(vcode),
  "apk": "qahwa-%s.apk" % vname, "apk_sha256": sha, "apk_size": int(size),
  "tests_rc": 0, "tests_cmd": cmd, "log": log_url,
+ "build_env": build_env,
  "ran_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-}, open(out, "w"), ensure_ascii=False, indent=1)
+}
+if build_run:
+    proof["build_run"] = str(build_run)
+json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
 print(open(out).read())
 PY
 gh release upload "$TAG" "$OUT/proof.json" --repo "$REPO" --clobber
