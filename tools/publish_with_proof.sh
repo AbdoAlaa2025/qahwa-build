@@ -20,6 +20,9 @@ grep -q "RESULT: PASS" "$OUT/tests.log" || { echo "مرفوض: مفيش RESULT: 
 grep -q "0 failed" "$OUT/tests.log" || { echo "مرفوض: فيه فشل"; exit 1; }
 
 echo "— اختبار منطق التحديث (JVM على الفيد الحقيقي)"
+export JAVA_HOME="${JAVA_HOME:-/tmp/toolchain/jdk17x}"
+export PATH="$JAVA_HOME/bin:$PATH"
+export ANDROID_HOME="${ANDROID_HOME:-/tmp/toolchain/android}"
 bash "$ROOT/tools/tests/run_update_logic_test.sh" > "$OUT/logic.log" 2>&1 || { tail -20 "$OUT/logic.log"; echo "مرفوض: اختبار المنطق فشل"; exit 1; }
 grep -q "LOGIC_OK" "$OUT/logic.log" || { echo "مرفوض: مفيش LOGIC_OK"; exit 1; }
 cat "$OUT/tests.log" "$OUT/logic.log" > "$OUT/tests-full.log"

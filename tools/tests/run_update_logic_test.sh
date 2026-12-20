@@ -13,7 +13,7 @@ curl -fsSL "https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.
 AUTH=()
 if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ]; then AUTH=(-H "Authorization: token ${GH_TOKEN:-$GITHUB_TOKEN}"); fi
 curl -fsSL "${AUTH[@]}" "https://api.github.com/repos/AbdoAlaa2025/qahwa-releases/releases?per_page=100" -o "$OUT/releases.json"
-javac -nowarn -cp "$JSON_JAR:$JAR" -d "$OUT" \
+javac -nowarn -encoding UTF-8 -cp "$JSON_JAR:$JAR" -d "$OUT" \
   "$ROOT/tools/android/updater/UpdateNotifier.java" \
   "$ROOT/tools/android/updater/UpdateCheckReceiver.java" \
   "$ROOT/tools/tests/UpdateLogicTest.java"
