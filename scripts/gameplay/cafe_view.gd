@@ -1078,6 +1078,12 @@ func _spawn_courier(points: Array) -> void:
 func _update_orders(delta: float) -> void:
 	if not Orders.is_open():
 		return
+	# عقارب الطلبات بتتحرك بس والشيفت شغال ومفيش لوحة مفتوحة:
+	# قبل كده كانت بتعد ولوحة آخر اليوم مفتوحة، فالطلب يضيع واللاعب مش شايفه.
+	if not DayClock.running:
+		return
+	if hud != null and hud.active_panel != null and hud.active_panel.visible:
+		return
 	Orders.tick(delta)
 	offer_timer -= delta
 	if offer_timer <= 0.0:
