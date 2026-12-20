@@ -13,6 +13,8 @@ var waypoints: Array = []
 var index: int = 0
 var body_h: float = 96.0
 var walking: bool = true
+## تيك أواي: الزبون بيوصل الكاشير ويستنى هناك بدل ما يمشي
+var stay_on_arrival: bool = false
 
 func setup(tex_path: String, points: Array, sp: float = 115.0) -> void:
 	speed = sp
@@ -77,5 +79,15 @@ func _process(delta: float) -> void:
 
 func _finish() -> void:
 	walking = false
+	if stay_on_arrival:
+		return                      # مستني عند الكاشير لحد ما الطلب يتسلّم
 	gone.emit()
 	queue_free()
+
+## يمشي مسار جديد (خروج الزبون بعد ما ياخد الطلب).
+func leave(points: Array, sp: float = 115.0) -> void:
+	stay_on_arrival = false
+	waypoints = points
+	index = 0
+	speed = sp
+	walking = true

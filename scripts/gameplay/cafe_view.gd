@@ -27,6 +27,8 @@ var bubble_layer: CanvasLayer = null
 var bubbles: Dictionary = {}
 var offer_timer: float = 16.0
 var couriers: Array = []
+## طلبات التيك أواي اللي زباينها واقفين عند الكاشير (uid → العقدة)
+var waiting_takeaway: Dictionary = {}
 var staff_nodes: Array = []
 var _rng := RandomNumberGenerator.new()
 
@@ -68,6 +70,7 @@ func _ready() -> void:
 
 	EventBus.order_delivered.connect(_on_order_delivered)
 	EventBus.order_accepted.connect(_on_order_accepted)
+	EventBus.order_failed.connect(_on_order_failed)
 	hud = HUD.new()
 	hud.name = "HUD"
 	add_child(hud)
@@ -1057,22 +1060,46 @@ func _process(delta: float) -> void:
 	_update_bubbles()
 
 ## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب بعد التسليم.
-func _on_order_delivered(_order: Dictionary) -> void:
+func _on_order_delivered(order: Dictionary) -> void:
+	if String(order.get("kind", "")) == "takeaway":
+		_release_takeaway(order, true)
+		return
 	_spawn_courier([get_cashier_position(), get_door_position()])
+
+## طلب ضاع: زبون التيك أواي بيمشي من غير طلبه.
+func _on_order_failed(order: Dictionary) -> void:
+	_release_takeaway(order, false)
 
 ## وقبلها، لما تقبل الطلب، بييجي من الباب للكاشير يستلمه — الحركة دي بتخلي
 ## الطلب يبان إنه اتحرّك فعلًا مش رقم في لستة.
-func _on_order_accepted(_order: Dictionary) -> void:
+func _on_order_accepted(order: Dictionary) -> void:
+	if String(order.get("kind", "")) == "takeaway":
+		var c: DeliveryWorker = _spawn_courier([get_door_position(), get_cashier_position()], "customer_farmer.png")
+		if c != null:
+			c.stay_on_arrival = true
+			waiting_takeaway[int(order.get("uid", -1))] = c
+		return
 	_spawn_courier([get_door_position(), get_cashier_position()])
 
-func _spawn_courier(points: Array) -> void:
+## الزبون اللي كان مستني ياخد طلبه ويمشي، أو يمشي زعلان لو الطلب ضاع.
+func _release_takeaway(order: Dictionary, happy: bool) -> void:
+	var uid := int(order.get("uid", -1))
+	if not waiting_takeaway.has(uid):
+		return
+	var c: DeliveryWorker = waiting_takeaway[uid]
+	waiting_takeaway.erase(uid)
+	if c != null and is_instance_valid(c):
+		c.leave([get_cashier_position(), get_door_position()], 140.0 if happy else 90.0)
+
+func _spawn_courier(points: Array, art: String = "customer_businessman.png") -> DeliveryWorker:
 	var w := DeliveryWorker.new()
 	w.name = "Courier"
-	w.setup("res://assets/art/customers/customer_businessman.png", points, 115.0)
+	w.setup("res://assets/art/customers/" + art, points, 115.0)
 	w.position = points[0]
 	w.gone.connect(func() -> void: couriers.erase(w))
 	add_child(w)
 	couriers.append(w)
+	return w
 
 ## الطلبات الخارجية: عقارب وقت الطلبات + طلب جديد كل فترة (المدد من data/orders/orders.json).
 func _update_orders(delta: float) -> void:
