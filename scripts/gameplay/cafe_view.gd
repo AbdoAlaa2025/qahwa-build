@@ -85,7 +85,6 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(self)
 
-	EventBus.order_paid.connect(_on_order_paid_float)
 	bubble_layer = CanvasLayer.new()
 	bubble_layer.name = "Bubbles"
 	bubble_layer.layer = 5
@@ -1176,33 +1175,6 @@ func _auto_cook(delta: float) -> void:
 			if st.can_start(rid3):
 				st.start(rid3)
 				break
-
-## الفلوس اللي دفعها الزبون بتطلع فوق راسه وتطير لفوق، مش سطر مقطوع تحت الشاشة.
-func _on_order_paid_float(order: Dictionary) -> void:
-	if bubble_layer == null:
-		return
-	var uid := int(order.get("customer_uid", -1))
-	var head_pos := Vector2.ZERO
-	var found := false
-	for c in customers:
-		if is_instance_valid(c) and c.uid == uid:
-			head_pos = c.position + Vector2(0, -128)
-			found = true
-			break
-	if not found:
-		return
-	var canvas := get_viewport().get_canvas_transform()
-	var at: Vector2 = canvas * head_pos
-	var amount := int(order.get("price", 0)) + int(order.get("tip", 0))
-	var lb: Label = UITheme.label("+" + L.money(amount), 22, UITheme.COL_GREEN, true)
-	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lb.size = Vector2(160, 32)
-	lb.position = at - Vector2(80, 18)
-	bubble_layer.add_child(lb)
-	var tw := create_tween()
-	tw.tween_property(lb, "position:y", lb.position.y - 46.0, 1.0)
-	tw.parallel().tween_property(lb, "modulate:a", 0.0, 1.0)
-	tw.tween_callback(lb.queue_free)
 
 ## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب بعد التسليم.
 func _on_order_delivered(order: Dictionary) -> void:

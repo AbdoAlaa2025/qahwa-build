@@ -383,7 +383,7 @@ func _pay() -> void:
 	GameState.add_stat("recipe_sold:" + String(order.get("recipe_id", "")), 1)
 	Progression.add_xp(int(Data.recipe(String(order.get("recipe_id", ""))).get("xp", 1)), "order")
 	EventBus.order_paid.emit(order)
-	# الفلوس بتطلع فوق الزبون نفسه (في cafe_view) مش كسطر تحت الشاشة.
+	EventBus.notify.emit(L.t("order_paid", {"value": L.money(price + tip)}), "success")
 	Audio.play_sfx("coin")
 
 func _leave(happy: bool) -> void:

@@ -233,8 +233,8 @@ func _sync_toast_margin() -> void:
 	if w <= 0.0:
 		w = RAIL_W
 	toast_label.offset_left = w + 48.0
-	toast_label.clip_text = true
-	toast_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	toast_label.clip_text = false
+	toast_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	toast_label.offset_right = -20.0
 	# الشريط بياخد نفس صندوق النص بالظبط (نفس الاتجاه RTL) فمستحيل يتعدّى الرايل
 	if toast_strip != null:
@@ -250,8 +250,8 @@ func _build_toast() -> void:
 	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	strip.offset_left = 0.0
 	strip.offset_right = -(RAIL_W + 24.0)
-	strip.offset_top = -170.0
-	strip.offset_bottom = -104.0
+	strip.offset_top = -188.0
+	strip.offset_bottom = -96.0
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(strip)
 	toast_label = UITheme.label("", 22, UITheme.COL_CREAM, true)
@@ -260,8 +260,8 @@ func _build_toast() -> void:
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	toast_label.offset_left = RAIL_W + 34.0
 	toast_label.offset_right = -20.0
-	toast_label.offset_top = -178
-	toast_label.offset_bottom = -114
+	toast_label.offset_top = -196
+	toast_label.offset_bottom = -104
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	toast_label.modulate = Color(1, 1, 1, 0)
