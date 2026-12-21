@@ -142,6 +142,13 @@ sleep 12
 shot 5_cafe.png
 focus
 
+# نفس البناء المنشور على مقاس تاني: 1600×720 (الشمال واليمين بيوسّعوا، والـHUD ثابت)
+adb shell wm size 1600x720 >/dev/null 2>&1
+sleep 5
+shot 6_cafe_1600.png
+adb shell wm size 1280x720 >/dev/null 2>&1
+sleep 2
+
 echo "— ملخص"
 for f in "$OUT"/*.png; do
 	echo "$(basename "$f") $(md5sum "$f" | cut -d' ' -f1) $(stat -c%s "$f")"
