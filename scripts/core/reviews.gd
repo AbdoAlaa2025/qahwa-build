@@ -60,7 +60,9 @@ func average_text() -> String:
 	if list.is_empty():
 		return "—"
 	var tenths := int(round(average() * 10.0))
-	# الرقم العشري كله بيعدي على num() — الجزء اللي بعد الفاصلة كمان
+	# «٥» مش «٥.٠»: الصفر بعد الفاصلة بيتقري غلط (٥ دايرة و٠ نقطة)
+	if tenths % 10 == 0:
+		return L.num(tenths / 10)
 	return L.num(tenths / 10) + "." + L.num(tenths % 10)
 
 func list() -> Array:

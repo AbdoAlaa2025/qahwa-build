@@ -116,7 +116,7 @@ func _start_step(id: String) -> void:
 	for s in STEPS:
 		if String(s["id"]) == id:
 			step_label.text = String(s["text"])
-			_hint_base = "بنتأكد من التحديث" if id == "update" else ""
+			_hint_base = "بنشوف لو فيه نسخة أحدث" if id == "update" else ""
 			return
 
 func _finish_step(id: String) -> void:

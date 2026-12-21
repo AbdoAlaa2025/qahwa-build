@@ -16,7 +16,11 @@ func run() -> Array:
 	Reviews.add(3, "ماشي الحال")
 	eq("two reviews stored", Reviews.count(), 2)
 	truthy("average is 4.0", absf(Reviews.average() - 4.0) < 0.01, str(Reviews.average()))
-	eq("average text one decimal", Reviews.average_text(), "٤.٠")
+	# المتوسط الصحيح بيتكتب من غير كسر («٤» مش «٤.٠»)
+	eq("average text whole number", Reviews.average_text(), "٤")
+	Reviews.add(3, "ماشي")
+	truthy("average is 3.67", absf(Reviews.average() - 3.6667) < 0.01, str(Reviews.average()))
+	eq("average text keeps decimal", Reviews.average_text(), "٣.٧")
 
 	var text := Reviews.comment_for(5)
 	truthy("comment is not empty", not text.is_empty(), text)

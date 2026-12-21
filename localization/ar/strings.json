@@ -281,7 +281,7 @@
     "slot_need_level": "يتفتح عند المستوى {value}",
     "slot_need_gold": "محتاج {price}",
     "slot_bought": "ترابيزة جديدة اتفتحت بـ{price}",
-    "slot_chip_title": "تربيزة جديدة بـ{price}",
+    "slot_chip_title": "ترابيزة جديدة بـ{price}",
     "slot_ready": "جاهزة",
     "slot_buy": "افتحها",
     "reviews_title": "تقييم الزباين",
