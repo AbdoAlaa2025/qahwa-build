@@ -177,11 +177,20 @@ func _build_top_bar() -> void:
 	mission_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(mission_label)
 	_log_money.call_deferred()
+	_log_stars.call_deferred()
 
 ## تشخيص: النص الظاهر للفلوس بالحرف — بيتطبع مرة عند بناء الشريط (بيظهر في logcat على الجهاز)
 func _log_money() -> void:
 	if gold_label != null:
 		print("HUD_MONEY ", gold_label.text, " raw=", GameState.gold)
+
+## تشخيص التقييم: المتوسط اللي بيتكتب + عدد التقييمات + النجوم الملوّنة الفعلية.
+## أي كلام عن النجوم بيتحسم من السطر ده، مش من العين.
+func _log_stars() -> void:
+	var filled := 0
+	if stars != null and stars.has_method("filled_stars"):
+		filled = int(stars.call("filled_stars"))
+	print("HUD_STARS avg=", Reviews.average_text(), " n=", Reviews.count(), " filled=", filled)
 
 func _build_bottom_bar() -> void:
 	# شريط أيقونات تحت يمين: مفيش أزرار نص ولا رايل بياخد مساحة من الكافيه

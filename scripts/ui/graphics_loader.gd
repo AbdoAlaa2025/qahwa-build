@@ -70,7 +70,7 @@ func _build_ui() -> void:
 	pct_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(pct_label)
 
-	step_label = UITheme.label("بنجهّز الكافيه", 20, UITheme.COL_CREAM)
+	step_label = UITheme.label("بنجهّز الصور", 20, UITheme.COL_CREAM)
 	step_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(step_label)
 
@@ -127,10 +127,16 @@ func _run() -> void:
 		bar.value = clampf(ratio, 0.0, 1.0) * 100.0
 		if pct_label != null:
 			pct_label.text = "%s٪" % L.num(int(bar.value))
-		if _index >= _paths.size():
-			step_label.text = "آخر لمسة"
+		# سطر الخطوة بيقول اللي بيحصل فعلًا — مفيش كلام مبهم على شاشة البداية
+		if _index >= _paths.size() and not _scene_ready:
+			step_label.text = "بنجهّز الكافيه"
 		if ratio >= 1.0 and _elapsed >= MIN_SHOW_SEC:
+			# دليل من الجهاز إن الشريط وصل ١٠٠ فعلًا قبل ما الشاشة تقفل
+			print("LOADER_DONE pct=", int(bar.value), " images=", _paths.size(), " sec=", "%.2f" % _elapsed)
 			break
 	step_label.text = "يلا ندخل"
-	await get_tree().create_timer(0.12).timeout
+	# نقف لحظة على ١٠٠٪ — اللاعب لازم يشوف الشريط كمل قبل ما الشاشة تقفل
+	if pct_label != null:
+		pct_label.text = "%s٪" % L.num(100)
+	await get_tree().create_timer(0.35).timeout
 	Router.goto_cafe()

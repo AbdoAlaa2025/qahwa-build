@@ -116,8 +116,13 @@ if [ "$launched" != "1" ]; then
 	shot 0_fail.png
 	exit 1
 fi
-sleep 3
+# شاشة البداية بتترسم بعد أول كام فريم — بناخد كذا لقطة عشان واحدة منهم تلقطها
+sleep 2
 shot 1_loading.png
+sleep 2
+shot 1b_loading.png
+sleep 2
+shot 1c_loading.png
 focus
 
 # شاشة التحميل الأولى بتاخد وقت على المحاكي (خطوات حقيقية + انتظار فيد التحديث)
