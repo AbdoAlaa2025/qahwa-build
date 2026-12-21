@@ -125,8 +125,12 @@ gh release edit "$TAG" --repo "$REPO" --draft=false >/dev/null 2>&1 || true
 sleep "${PUBLISH_SETTLE:-45}"
 
 echo "— تحديث الفيد في نفس الخطوة (رقم الإصدار + البصمة + الحجم + لينك الـAPK)"
+NOTES_AR=""; NOTES_EN=""
+[ -f "$ROOT/release_notes_ar.txt" ] && NOTES_AR="$(cat "$ROOT/release_notes_ar.txt")"
+[ -f "$ROOT/release_notes_en.txt" ] && NOTES_EN="$(cat "$ROOT/release_notes_en.txt")"
 python3 "$ROOT/tools/update_manifest.py" --repo "$REPO" --tag "$TAG" \
   --version-name "$VNAME" --version-code "$VCODE" --sha256 "$APK_SHA" --size "$APK_SIZE" \
+  --notes-ar "$NOTES_AR" --notes-en "$NOTES_EN" \
   | tee "$OUT/manifest-update.log"
 grep -q "MANIFEST_UPDATED_OK" "$OUT/manifest-update.log" || {
   echo "مرفوض: الفيد ما اتحدّثش في نفس الخطوة"; exit 1; }

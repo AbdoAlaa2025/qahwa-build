@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--version-code", required=True)
     ap.add_argument("--sha256", required=True)
     ap.add_argument("--size", required=True)
+    ap.add_argument("--notes-ar", default="")
+    ap.add_argument("--notes-en", default="")
     ap.add_argument("--wait", type=int, default=240)
     a = ap.parse_args()
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -45,6 +47,10 @@ def main():
                       % (a.repo, a.tag, a.version_name))
     doc["sha256"] = a.sha256
     doc["size"] = int(a.size)
+    if a.notes_ar:
+        doc["notes_ar"] = a.notes_ar
+    if a.notes_en:
+        doc["notes_en"] = a.notes_en
     payload = {
         "message": "release: update manifest %s (vc%s)" % (a.version_name, a.version_code),
         "content": base64.b64encode(json.dumps(doc, ensure_ascii=False, indent=1).encode()).decode(),

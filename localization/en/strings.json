@@ -45,6 +45,7 @@
     "price_label": "Price",
     "prep_time_label": "Prep time",
     "seconds_value": "{value} sec",
+    "mb_value": "{value} MB",
     "second_one": "{n} second",
     "second_two": "{n} seconds",
     "second_few": "{n} seconds",

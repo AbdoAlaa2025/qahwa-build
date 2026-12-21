@@ -45,6 +45,7 @@
     "price_label": "السعر",
     "prep_time_label": "مدة التحضير",
     "seconds_value": "{value} ثانية",
+    "mb_value": "{value} ميجا",
     "second_one": "{n} ثانية",
     "second_two": "ثانيتين",
     "second_few": "{n} ثواني",

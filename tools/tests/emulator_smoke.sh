@@ -95,7 +95,13 @@ if [ -n "${OLD_APK_URL:-}" ]; then
 		shot 0b_update_panel.png
 		adb shell am force-stop "$PKG" >/dev/null 2>&1
 		adb uninstall "$PKG" >/dev/null 2>&1
-		sleep 2
+		# بعد الإزالة المحاكي بيرجع للانشر — نستنى لحد ما يظهر قبل تركيب النسخة الجديدة
+		for i in $(seq 1 12); do
+			f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
+			case "$f" in *launcher*|*Launcher*|*NexusLauncher*) echo "launcher back: $f"; break ;; esac
+			adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
+			sleep 3
+		done
 	else
 		echo "تعذّر تنزيل النسخة القديمة — بنكمّل من غير اختبار التحديث"
 	fi

@@ -23,9 +23,9 @@ func _ready() -> void:
 
 func build_content() -> void:
 	var version_name := String(info.get("version_name", ""))
-	var size_kb := int(info.get("size", 0)) / 1024
+	var size_mb: int = int(round(float(int(info.get("size", 0))) / 1048576.0))
 	content.add_child(UITheme.label(L.t("update_version", {"value": L.num(version_name)}), 24, UITheme.COL_GOLD))
-	content.add_child(UITheme.label(L.t("update_size", {"value": L.t("seconds_value", {"value": L.num(size_kb)})}), 18, UITheme.COL_MUTED))
+	content.add_child(UITheme.label(L.t("update_size", {"value": L.t("mb_value", {"value": L.num(size_mb)})}), 18, UITheme.COL_MUTED))
 
 	content.add_child(UITheme.spacer(8))
 	content.add_child(UITheme.label(L.t("update_notes"), 22, UITheme.COL_GOLD))

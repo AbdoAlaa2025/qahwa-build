@@ -1,0 +1,1 @@
+0.8.4: the loading screen now shows the update inside it (new version, download size in MB, and a wifi question before a big download), then the main menu (name and character), then the graphics loading, then play. Also: one warm rug on open floor, and street walkers are no longer cut at the bottom edge.
