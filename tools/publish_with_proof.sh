@@ -15,6 +15,17 @@ echo "— حارس النسخة"
 python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --apk "$APK" || {
   echo "مرفوض: رقم النسخة مش متوافق (شوف VERSION_GUARD_FAIL فوق)"; exit 3; }
 
+# الحارس المشترك من release-registry: أرقام الـAPK + البصمة + الحجم + التوقيع
+# + إن شهادة التوقيع ما اتغيرتش عن آخر نشر لنفس الحزمة (ده اللي بيكسر التحديث).
+echo "— حارس النشر المشترك"
+GUARD=/tmp/publish-guard.sh
+curl -fsSL https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/tools/publish-guard.sh -o "$GUARD" \
+  || { echo "مرفوض: مش قادر أنزّل حارس النشر المشترك"; exit 4; }
+chmod +x "$GUARD"
+"$GUARD" --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
+  --sha256 "$(sha256sum "$APK" | cut -d' ' -f1)" --size "$(stat -c%s "$APK")" \
+  || { echo "مرفوض: حارس النشر المشترك رفض الـAPK"; exit 4; }
+
 echo "— التستات (Godot headless)"
 set +e
 "${GODOT:-/tmp/toolchain/godot/Godot_v4.8-stable_linux.x86_64}" --headless --path "$ROOT" tests/test_runner.tscn > "$OUT/tests.log" 2>&1
@@ -142,6 +153,13 @@ python3 "$ROOT/tools/check_manifest_match.py" --url "$MANIFEST_URL" \
   | tee "$OUT/manifest-check.log"
 grep -q "MANIFEST_MATCH_OK" "$OUT/manifest-check.log" || {
   echo "مرفوض: مانيفست التحديث مش مطابق للـAPK — حدّث الفيد في نفس خطوة النشر"; exit 1; }
+
+# نفس الحارس المشترك، بس المرة دي مقابل الفيد المنشور — بيتأكد إن اللي على الموقع
+# هو اللي اتبنى بالحرف، وإن الشهادة لسه هي هي.
+echo "— حارس النشر المشترك مقابل الفيد"
+"$GUARD" --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
+  --version-json "$MANIFEST_URL" \
+  || { echo "مرفوض: الفيد المنشور مش مطابق للـAPK أو الشهادة اتغيرت"; exit 4; }
 
 echo "— التأكد إن الإصدار منشور (مش draft) والـAPK بيتنزّل من نفس اللينك اللي في الفيد"
 DRAFT="$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null || echo unknown)"
