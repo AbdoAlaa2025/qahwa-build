@@ -119,6 +119,9 @@ func _run() -> void:
 			if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_FAILED:
 				_scene_ready = true
 		var ratio: float = float(_index) / float(total)
+		# الصور خلصت بس المشهد لسه بيتحمّل: منسيبش الشريط على ١٠٠٪ وهو لسه شغال
+		if ratio >= 1.0 and not _scene_ready:
+			ratio = 0.98
 		if _scene_ready:
 			ratio = maxf(ratio, 1.0)
 		bar.value = clampf(ratio, 0.0, 1.0) * 100.0

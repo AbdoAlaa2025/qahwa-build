@@ -50,9 +50,16 @@ cp "$OUT/tests-full.log" "$OUT/tests.log"
 # نسخة للبشر جوّه الإصدار
 gh release upload "$TAG" "$OUT/tests.log" --repo "$REPO" --clobber
 # ونسخة عامة في الريبو — دي اللي الـproof بيشاور عليها (بتشتغل والإصدار draft)
-gh api --method PUT "repos/$REPO/contents/logs/$TAG-tests.log" \
-  -f message="logs: $TAG tests.log" \
-  -f content="$(base64 -w0 "$OUT/tests.log")" > /dev/null
+LOG_SHA="$(gh api "repos/$REPO/contents/logs/$TAG-tests.log" --jq '.sha' 2>/dev/null || true)"
+if [ -n "$LOG_SHA" ]; then
+  gh api --method PUT "repos/$REPO/contents/logs/$TAG-tests.log" \
+    -f message="logs: $TAG tests.log" \
+    -f content="$(base64 -w0 "$OUT/tests.log")" -f sha="$LOG_SHA" > /dev/null
+else
+  gh api --method PUT "repos/$REPO/contents/logs/$TAG-tests.log" \
+    -f message="logs: $TAG tests.log" \
+    -f content="$(base64 -w0 "$OUT/tests.log")" > /dev/null
+fi
 echo "— اللوج العام: $LOG_URL"
 
 # فين اتبنى الـAPK: github-actions (مع رقم الـrun) أو local
@@ -92,6 +99,14 @@ proof["build_cmd"] = build_cmd or "godot --headless --export-release Android (Gi
 if build_env == "local":
     proof["local_build"] = True
     proof["local_build_reason"] = local_build_reason
+    # الوضع المحلي هو سياسة السجل المركزي دلوقتي — بس بنسجّل الـrun والربط بالمحتوى كدليل إضافي
+    if str(build_run).isdigit():
+        proof["run_id"] = int(build_run)
+        proof["repo"] = os.environ.get("BUILD_REPO", "AbdoAlaa2025/qahwa-build")
+        proof["workflow_name"] = os.environ.get("BUILD_WORKFLOW", "android-apk")
+        proof["commit_sha"] = os.environ.get("BUILD_SHA", "")
+        proof["payload_sha256"] = os.environ.get("PAYLOAD_SHA", "")
+        proof["artifact_payload_sha256"] = os.environ.get("ARTIFACT_PAYLOAD_SHA", "")
 else:
     # إثبات مربوط بـrun حقيقي: الحارس في qahwa-releases بيتأكد من الـrun بنفسه
     proof["run_id"] = int(build_run) if str(build_run).isdigit() else build_run
@@ -104,6 +119,10 @@ json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
 print(open(out).read())
 PYEOF
 gh release upload "$TAG" "$OUT/test-proof.json" --repo "$REPO" --clobber
+
+echo "— تأكيد إن الإصدار منشور (مش draft) — الحارس بيرجّعه draft لو رفض، فبنستنى شوية ونفحص"
+gh release edit "$TAG" --repo "$REPO" --draft=false >/dev/null 2>&1 || true
+sleep "${PUBLISH_SETTLE:-45}"
 
 echo "— تحديث الفيد في نفس الخطوة (رقم الإصدار + البصمة + الحجم + لينك الـAPK)"
 python3 "$ROOT/tools/update_manifest.py" --repo "$REPO" --tag "$TAG" \

@@ -82,6 +82,25 @@ adb shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
 adb shell settings put system user_rotation 1 >/dev/null 2>&1
 sleep 3
 
+# نسخة قديمة (اختياري): بنركّبها ونفتحها عشان نثبت إن شاشة التحميل بتعرض التحديث من جواها
+if [ -n "${OLD_APK_URL:-}" ]; then
+	echo "— نسخة قديمة للتحديث: $OLD_APK_URL"
+	if curl -fsSL -o /tmp/old.apk "$OLD_APK_URL"; then
+		adb install -r -d /tmp/old.apk >/dev/null 2>&1 && echo "installed old apk"
+		adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$ACT" >/dev/null 2>&1
+		sleep 22
+		shot 0a_update_loading.png
+		focus
+		sleep 6
+		shot 0b_update_panel.png
+		adb shell am force-stop "$PKG" >/dev/null 2>&1
+		adb uninstall "$PKG" >/dev/null 2>&1
+		sleep 2
+	else
+		echo "تعذّر تنزيل النسخة القديمة — بنكمّل من غير اختبار التحديث"
+	fi
+fi
+
 echo "— التشغيل"
 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$ACT" >/dev/null 2>&1
 launched=0
