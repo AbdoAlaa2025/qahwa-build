@@ -36,6 +36,7 @@ Daily="*res://scripts/core/daily_reward.gd"
 Reviews="*res://scripts/core/reviews.gd"
 SaveIO="*res://scripts/core/save_io.gd"
 DayClock="*res://scripts/core/day_clock.gd"
+Profile="*res://scripts/core/player_profile.gd"
 
 [display]
 

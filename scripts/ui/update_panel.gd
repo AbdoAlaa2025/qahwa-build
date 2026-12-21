@@ -54,10 +54,44 @@ func build_content() -> void:
 	hint_label = UITheme.label(L.t("update_install_hint"), 17, UITheme.COL_MUTED, true)
 	content.add_child(hint_label)
 
+## أي تحديث أكبر من كده بنسأل قبله: واي فاي ولا بيانات؟ (الحجم بالبايت)
+const BIG_DOWNLOAD_BYTES := 20 * 1024 * 1024
+
 func _on_action() -> void:
 	if not downloaded_path.is_empty():
 		_install()
 		return
+	# تحديث كبير: نسأل عن الشبكة قبل ما نبدأ التنزيل
+	if int(info.get("size", 0)) >= BIG_DOWNLOAD_BYTES:
+		_ask_about_data()
+		return
+	_start_download()
+
+## سؤال الشبكة: اللعبة مش بتقدر تعرف نوع الشبكة من غير صلاحية إضافية،
+## فبنسأل اللاعب صريح — والزرار الافتراضي هو «استنى الواي فاي».
+func _ask_about_data() -> void:
+	var mb := int(info.get("size", 0)) / (1024 * 1024)
+	var dialog := ConfirmationDialog.new()
+	dialog.title = L.t("update_big_title")
+	dialog.dialog_text = L.t("update_big_body", {"value": L.num(mb)})
+	dialog.ok_button_text = L.t("update_download_now")
+	dialog.cancel_button_text = L.t("update_wait_wifi")
+	dialog.add_theme_stylebox_override("panel", UITheme.box(UITheme.COL_PANEL, 18, 2, UITheme.COL_GOLD))
+	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(UITheme.COL_PANEL, 18, 2, UITheme.COL_GOLD))
+	dialog.get_label().add_theme_color_override("font_color", UITheme.COL_CREAM)
+	dialog.get_label().add_theme_font_size_override("font_size", 20)
+	dialog.add_theme_color_override("title_color", UITheme.COL_GOLD)
+	dialog.add_theme_font_size_override("title_font_size", 20)
+	dialog.min_size = Vector2i(620, 0)
+	dialog.borderless = true
+	UITheme.primary(dialog.get_ok_button())
+	dialog.get_cancel_button().add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
+	dialog.get_cancel_button().add_theme_color_override("font_color", UITheme.COL_CREAM)
+	dialog.confirmed.connect(_start_download)
+	add_child(dialog)
+	dialog.popup_centered()
+
+func _start_download() -> void:
 	status_label.text = L.t("update_downloading")
 	action_button.disabled = true
 	Updater.download_update()

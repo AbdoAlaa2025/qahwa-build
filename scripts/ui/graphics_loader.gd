@@ -1,0 +1,121 @@
+extends Control
+## شاشة التحميل التانية: بعد ما اللاعب يختار «العب» بنحمّل الجرافيك قبل ما ندخل الكافيه.
+## الشريط من شغل حقيقي: بنعدّ الصور اللي اتحمّلت فعلًا، ومش بنقفل قبل ما المشهد نفسه يبقى جاهز.
+
+const CAFE_SCENE := "res://scenes/cafe/cafe.tscn"
+const ART_ROOT := "res://assets/art"
+const BATCH := 8            # كام صورة في الفريم — كفاية تخلّي الشريط يتحرك بسلاسة
+const MIN_SHOW_SEC := 0.55  # أقل مدة عشان الشاشة ما ترمش وتختفي في نفس الفريم
+
+var bar: ProgressBar = null
+var step_label: Label = null
+var hint_label: Label = null
+
+var _paths: Array = []
+var _index := 0
+var _elapsed := 0.0
+var _scene_ready := false
+var _started := false
+
+func _ready() -> void:
+	_build_ui()
+	await get_tree().process_frame
+	_run()
+
+func _build_ui() -> void:
+	var vp := get_viewport_rect().size
+	position = Vector2.ZERO
+	size = vp
+	theme = UITheme.build()
+	layout_direction = L.layout_direction()
+
+	var bg := ColorRect.new()
+	bg.color = UITheme.COL_BG
+	bg.position = Vector2.ZERO
+	bg.size = vp
+	add_child(bg)
+
+	var center := CenterContainer.new()
+	center.position = Vector2.ZERO
+	center.size = vp
+	add_child(center)
+
+	var col := UITheme.vbox(14)
+	col.custom_minimum_size = Vector2(620, 0)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	center.add_child(col)
+
+	if ResourceLoader.exists("res://assets/art/ui/logo.png"):
+		var logo := TextureRect.new()
+		logo.texture = load("res://assets/art/ui/logo.png")
+		logo.custom_minimum_size = Vector2(0, 130)
+		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		col.add_child(logo)
+
+	bar = ProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 14)
+	bar.max_value = 100.0
+	bar.value = 0.0
+	bar.show_percentage = false
+	col.add_child(bar)
+
+	step_label = UITheme.label("بنجهّز الكافيه", 20, UITheme.COL_CREAM)
+	step_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(step_label)
+
+	hint_label = UITheme.label("", 16, UITheme.COL_MUTED)
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(hint_label)
+
+## كل صور الفن في المشروع — دي اللي بنحمّلها قبل اللعب.
+func _collect_art() -> void:
+	var stack: Array = [ART_ROOT]
+	while not stack.is_empty():
+		var dir_path: String = stack.pop_back()
+		var d := DirAccess.open(dir_path)
+		if d == null:
+			continue
+		d.list_dir_begin()
+		var name := d.get_next()
+		while name != "":
+			var full := dir_path.path_join(name)
+			if d.current_is_dir():
+				if not name.begins_with("."):
+					stack.append(full)
+			elif name.ends_with(".png") or name.ends_with(".ctex"):
+				_paths.append(full)
+			name = d.get_next()
+		d.list_dir_end()
+
+func _run() -> void:
+	_started = true
+	_collect_art()
+	ResourceLoader.load_threaded_request(CAFE_SCENE, "PackedScene")
+	var total: int = maxi(_paths.size(), 1)
+	while true:
+		await get_tree().process_frame
+		_elapsed += get_process_delta_time()
+		# دفعة صور كل فريم — تحميل حقيقي مش مؤقّت
+		var end: int = mini(_index + BATCH, _paths.size())
+		while _index < end:
+			var p: String = String(_paths[_index])
+			if ResourceLoader.exists(p):
+				ResourceLoader.load(p)
+			_index += 1
+		# المشهد نفسه
+		if not _scene_ready:
+			var st := ResourceLoader.load_threaded_get_status(CAFE_SCENE)
+			if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_FAILED:
+				_scene_ready = true
+		var ratio: float = float(_index) / float(total)
+		if _scene_ready:
+			ratio = maxf(ratio, 1.0)
+		bar.value = clampf(ratio, 0.0, 1.0) * 100.0
+		if _index >= _paths.size():
+			step_label.text = "آخر لمسة"
+		if ratio >= 1.0 and _elapsed >= MIN_SHOW_SEC:
+			break
+	step_label.text = "يلا ندخل"
+	await get_tree().create_timer(0.12).timeout
+	Router.goto_cafe()

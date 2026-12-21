@@ -372,6 +372,22 @@
     "customer_few": "{n} customers",
     "customer_many": "{n} customers",
     "review_order_failed": "I phoned an order and it never came. Not ordering again",
-    "notify_off_hint": "Turn on notifications in the app settings so updates can reach you"
+    "notify_off_hint": "Turn on notifications in the app settings so updates can reach you",
+    "update_big_title": "Large update",
+    "update_big_body": "This update is {value} MB. On mobile data, wait until you are on Wi-Fi — the download uses your plan.",
+    "update_download_now": "Download now",
+    "update_wait_wifi": "Wait for Wi-Fi",
+    "profile_title": "Who is playing?",
+    "profile_name_hint": "Your name",
+    "profile_save": "Save",
+    "profile_saved": "All set, {name}",
+    "profile_need": "Write your name and pick a character first",
+    "profile_change": "Change look",
+    "profile_greeting": "Hello, {name}",
+    "char_student": "Student",
+    "char_teacher": "Teacher",
+    "char_worker": "Worker",
+    "char_businessman": "Business person",
+    "char_sitta": "Grandma"
   }
 }

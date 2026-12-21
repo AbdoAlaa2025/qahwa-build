@@ -372,6 +372,22 @@
     "customer_few": "{n} زباين",
     "customer_many": "{n} زبون",
     "review_order_failed": "طلبت تليفون والطلب مجاش خالص. مش هطلب تاني",
-    "notify_off_hint": "فعّل الإشعارات من إعدادات التطبيق عشان يوصلك تحديث جديد"
+    "notify_off_hint": "فعّل الإشعارات من إعدادات التطبيق عشان يوصلك تحديث جديد",
+    "update_big_title": "تحديث كبير",
+    "update_big_body": "التحديث ده {value} ميجا. لو إنت على بيانات الموبايل، الأفضل تستنى لما تدخل على واي فاي — التنزيل بياكل من الباقة.",
+    "update_download_now": "نزّل دلوقتي",
+    "update_wait_wifi": "استنى الواي فاي",
+    "profile_title": "مين هيلعب؟",
+    "profile_name_hint": "اكتب اسمك",
+    "profile_save": "احفظ",
+    "profile_saved": "تمام يا {name} — شكلك اتحفظ",
+    "profile_need": "اكتب اسمك واختار شكلك الأول",
+    "profile_change": "تغيير الشكل",
+    "profile_greeting": "أهلًا يا {name}",
+    "char_student": "طالب",
+    "char_teacher": "مدرّس",
+    "char_worker": "صنايعي",
+    "char_businessman": "رجل أعمال",
+    "char_sitta": "ست الكل"
   }
 }

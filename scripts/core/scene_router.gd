@@ -4,12 +4,18 @@ extends Node
 
 const MENU_SCENE := "res://scenes/main/main_menu.tscn"
 const CAFE_SCENE := "res://scenes/cafe/cafe.tscn"
+const LOADING_SCENE := "res://scenes/boot/graphics_loader.tscn"
 
 var pending_notice: String = ""
 
 func goto_main_menu() -> void:
 	_change(MENU_SCENE)
 
+## الدخول للعب: شاشة تحميل الجرافيك الأول، وبعدها الكافيه.
+func goto_cafe_loading() -> void:
+	_change(LOADING_SCENE)
+
+## تغيير مباشر للكافيه — بتستعمله شاشة التحميل نفسها والاختبارات.
 func goto_cafe() -> void:
 	_change(CAFE_SCENE)
 

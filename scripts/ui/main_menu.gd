@@ -5,6 +5,11 @@ extends Control
 var status_label: Label = null
 var settings_panel: SettingsPanel = null
 var update_panel: UpdatePanel = null
+var profile_name_edit: LineEdit = null
+var profile_status: Label = null
+var profile_buttons: Array = []
+var _footer_offline: String = ""
+var _footer_version: String = ""
 
 func _ready() -> void:
 	# مرة واحدة عند فتح اللعبة: نظبّط فحص التحديث في الخلفية (أندرويد بس)
@@ -24,56 +29,52 @@ func _ready() -> void:
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 40)
 	margin.add_theme_constant_override("margin_right", 40)
-	margin.add_theme_constant_override("margin_top", 70)
-	margin.add_theme_constant_override("margin_bottom", 60)
+	margin.add_theme_constant_override("margin_top", 40)
+	margin.add_theme_constant_override("margin_bottom", 24)
 	add_child(margin)
 
-	var col := UITheme.vbox(18)
+	var col := UITheme.vbox(8)
 	margin.add_child(col)
 
 	var logo := TextureRect.new()
 	logo.texture = load("res://assets/art/ui/logo.png")
-	logo.custom_minimum_size = Vector2(0, 260)
+	logo.custom_minimum_size = Vector2(0, 96)
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	col.add_child(logo)
 
-	var title := UITheme.label(L.t("app_title"), 52, UITheme.COL_GOLD)
+	var title := UITheme.label(L.t("app_title"), 38, UITheme.COL_GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 
-	var slogan := UITheme.label(L.t("slogan"), 24, UITheme.COL_CREAM)
+	var slogan := UITheme.label(L.t("slogan"), 20, UITheme.COL_CREAM)
 	slogan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(slogan)
 
-	status_label = UITheme.label("", 20, UITheme.COL_MUTED)
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(status_label)
+	_build_profile(col)
 
-	col.add_child(UITheme.spacer(20))
+	col.add_child(UITheme.spacer(4))
 
 	if SaveManager.has_save():
-		var cont := UITheme.button(L.t("continue_game"), 74, 26)
+		var cont := UITheme.button(L.t("continue_game"), 60, 23)
 		cont.pressed.connect(_on_continue)
 		col.add_child(cont)
 
-	var new_btn := UITheme.button(L.t("new_game"), 74, 26)
+	var new_btn := UITheme.button(L.t("new_game"), 60, 23)
 	new_btn.pressed.connect(_on_new_game)
 	col.add_child(new_btn)
 
-	var settings_btn := UITheme.button(L.t("settings"), 66, 22)
+	var settings_btn := UITheme.button(L.t("settings"), 52, 20)
 	settings_btn.pressed.connect(_on_settings)
 	col.add_child(settings_btn)
 
-	col.add_child(UITheme.spacer(10))
-	var offline := UITheme.label(L.t("offline_note"), 18, UITheme.COL_GREEN)
-	offline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(offline)
-
-	var version := str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
-	var ver := UITheme.label(L.t("version_label", {"value": L.num(version)}), 16, UITheme.COL_MUTED)
-	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(ver)
+	col.add_child(UITheme.spacer(2))
+	# سطر واحد تحت: حالة الحفظ + «أوفلاين» + رقم الإصدار — بدل تلات سطور
+	status_label = UITheme.label("", 16, UITheme.COL_MUTED)
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(status_label)
+	_footer_offline = L.t("offline_note")
+	_footer_version = str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
 
 	_refresh_status()
 
@@ -83,22 +84,107 @@ func _ready() -> void:
 
 func _refresh_status() -> void:
 	if SaveManager.has_save():
-		status_label.text = "%s، %s" % [L.level_label(GameState.level), L.money(GameState.gold)]
+		status_label.text = "%s، %s · %s · %s" % [L.level_label(GameState.level), L.money(GameState.gold),
+			_footer_offline, L.t("version_label", {"value": L.num(_footer_version)})]
 	else:
-		status_label.text = ""
+		status_label.text = "%s · %s" % [_footer_offline, L.t("version_label", {"value": L.num(_footer_version)})]
+
+## كارت البروفايل: اسم + شكل كراكتر في سطر واحد. أوفلاين بالكامل — مفيش حساب ولا سيرفر.
+func _build_profile(col: VBoxContainer) -> void:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UITheme.box(UITheme.COL_PANEL, 16, 2, UITheme.COL_GOLD))
+	col.add_child(card)
+	var inner := UITheme.vbox(6)
+	card.add_child(inner)
+
+	var ttl := UITheme.label(L.t("profile_title"), 18, UITheme.COL_GOLD)
+	ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	inner.add_child(ttl)
+
+	var row := UITheme.hbox(10)
+	inner.add_child(row)
+
+	profile_name_edit = LineEdit.new()
+	profile_name_edit.placeholder_text = L.t("profile_name_hint")
+	profile_name_edit.text = Profile.player_name
+	profile_name_edit.custom_minimum_size = Vector2(260, 74)
+	profile_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	profile_name_edit.add_theme_font_size_override("font_size", 20)
+	profile_name_edit.add_theme_color_override("font_color", UITheme.COL_CREAM)
+	profile_name_edit.add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
+	profile_name_edit.add_theme_stylebox_override("focus", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD))
+	row.add_child(profile_name_edit)
+
+	profile_buttons.clear()
+	for c in Profile.CHARACTERS:
+		var b := UITheme.button("", 56, 18)
+		b.custom_minimum_size = Vector2(88, 74)
+		if ResourceLoader.exists(String(c["sprite"])):
+			b.icon = load(String(c["sprite"]))
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 56)
+		b.tooltip_text = L.t(String(c["name_key"]))
+		b.pressed.connect(_on_pick_character.bind(String(c["id"])))
+		row.add_child(b)
+		profile_buttons.append(b)
+
+	var save := UITheme.primary(UITheme.button(L.t("profile_save"), 74, 19))
+	save.custom_minimum_size = Vector2(110, 74)
+	save.pressed.connect(_on_save_profile)
+	row.add_child(save)
+
+	profile_status = UITheme.label("", 16, UITheme.COL_MUTED)
+	profile_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	inner.add_child(profile_status)
+	_paint_profile_selection()
+
+func _on_pick_character(id: String) -> void:
+	Audio.play_sfx("click")
+	Profile.character_id = id
+	_paint_profile_selection()
+
+## المختار بياخد ستايل الزرار الأساسي، والباقي بيفضل عادي.
+func _paint_profile_selection() -> void:
+	for i in profile_buttons.size():
+		var b: Button = profile_buttons[i]
+		var cid := String(Profile.CHARACTERS[i]["id"])
+		if cid == Profile.character_id:
+			UITheme.primary(b)
+		else:
+			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
+			b.add_theme_stylebox_override("hover", UITheme.box(Color(0.93, 0.90, 0.86, 1.0), 12, 2, UITheme.COL_GOLD))
+			b.add_theme_stylebox_override("pressed", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD))
+
+func _on_save_profile() -> void:
+	Audio.play_sfx("click")
+	if Profile.save_profile(profile_name_edit.text, Profile.character_id):
+		if profile_status != null:
+			profile_status.add_theme_color_override("font_color", UITheme.COL_GREEN)
+			profile_status.text = L.t("profile_saved", {"name": Profile.display_name()})
+	else:
+		if profile_status != null:
+			profile_status.add_theme_color_override("font_color", UITheme.COL_RED)
+			profile_status.text = L.t("profile_need")
 
 func _on_continue() -> void:
 	Audio.play_sfx("click")
 	if SaveManager.load_game():
 		if SaveManager.last_load_note == "backup":
 			EventBus.notify.emit(L.t("corrupt_save_recovered"), "error")
-		Router.goto_cafe()
+		Router.goto_cafe_loading()
 	else:
 		SaveManager.new_game()
-		Router.goto_cafe()
+		Router.goto_cafe_loading()
 
 func _on_new_game() -> void:
 	Audio.play_sfx("click")
+	if not Profile.has_profile():
+		if profile_status != null:
+			profile_status.add_theme_color_override("font_color", UITheme.COL_RED)
+			profile_status.text = L.t("profile_need")
+		if profile_name_edit != null:
+			profile_name_edit.grab_focus()
+		return
 	if SaveManager.has_save():
 		var dialog := ConfirmationDialog.new()
 		dialog.dialog_text = L.t("delete_save_confirm", {
@@ -110,12 +196,12 @@ func _on_new_game() -> void:
 		dialog.confirmed.connect(func() -> void:
 			SaveManager.delete_save()
 			SaveManager.new_game()
-			Router.goto_cafe())
+			Router.goto_cafe_loading())
 		add_child(dialog)
 		dialog.popup_centered()
 		return
 	SaveManager.new_game()
-	Router.goto_cafe()
+	Router.goto_cafe_loading()
 
 func _on_update_found(info: Dictionary) -> void:
 	if update_panel == null:
