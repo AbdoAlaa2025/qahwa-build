@@ -1,5 +1,5 @@
 {
- "note": "تخطيط البداية: تربيزتين بس. الباقي «table_slots» — اللاعب بيفتحها بفلوس ومستوى.",
+ "note": "تخطيط البداية: ٦ تربيزات و١٢ كرسي. الباقي «table_slots» — اللاعب بيفتحها بفلوس ومستوى.",
  "door": {
   "tile": [
    0,
@@ -201,41 +201,105 @@
    ],
    "wall_scale": 1.0,
    "hang": 54.0
-  }
- ],
- "table_slots": [
+  },
   {
+   "item_id": "table_baladi",
    "tile": [
     1,
     4
    ],
-   "price": 150,
-   "level": 1
+   "rot": 0
   },
   {
+   "item_id": "chair_straw",
+   "tile": [
+    2,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "chair_straw",
+   "tile": [
+    1,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "table_baladi",
    "tile": [
     7,
     4
    ],
-   "price": 250,
-   "level": 2
+   "rot": 0
   },
   {
+   "item_id": "chair_straw",
+   "tile": [
+    6,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "chair_straw",
+   "tile": [
+    7,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "table_baladi",
    "tile": [
     10,
     4
    ],
-   "price": 400,
-   "level": 2
+   "rot": 0
   },
   {
+   "item_id": "chair_straw",
+   "tile": [
+    10,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "chair_straw",
+   "tile": [
+    10,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "table_baladi",
    "tile": [
     1,
     6
    ],
-   "price": 600,
-   "level": 3
+   "rot": 0
   },
+  {
+   "item_id": "chair_straw",
+   "tile": [
+    2,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "item_id": "chair_straw",
+   "tile": [
+    1,
+    7
+   ],
+   "rot": 0
+  }
+ ],
+ "table_slots": [
   {
    "tile": [
     4,

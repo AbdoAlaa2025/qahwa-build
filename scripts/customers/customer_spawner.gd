@@ -18,7 +18,8 @@ func _process(delta: float) -> void:
 	if not running or cafe == null:
 		return
 	var cfg: Dictionary = Data.config
-	if cafe.customer_count() >= int(cfg.get("max_customers", 4)) + Decor.max_customers_bonus():
+	# سقف الزباين مربوط بعدد الكراسي اللي على تربيزة — مش رقم ثابت في الإعدادات.
+	if cafe.customer_count() >= cafe.seat_capacity() + Decor.max_customers_bonus():
 		return
 	if cafe.find_free_seat() == null:
 		return
@@ -30,6 +31,9 @@ func _process(delta: float) -> void:
 
 func spawn_now(type_id: String = "") -> Customer:
 	if cafe == null:
+		return null
+	# مفيش مكان يقعد فيه؟ مايتولّدش أصلًا — الزبون اللي بيقف في النص بيخنق الصالة.
+	if cafe.find_free_seat() == null:
 		return null
 	var type_data: Dictionary = Data.customer_type(type_id) if not type_id.is_empty() else _pick_archetype()
 	if type_data.is_empty():

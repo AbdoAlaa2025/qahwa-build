@@ -64,6 +64,12 @@ func reset_new_game() -> void:
 	level = int(cfg.get("starting_level", 1))
 	cafe_name = String(cfg.get("cafe_name_ar", "قهوة المصريين"))
 	inventory = {}
+	# مخزون بداية: كل مكوّن له كمية بسيطة عشان المطبخ يشتغل من أول يوم
+	# من غير ما اللاعب يضطر يشتري قبل ما يشوف زبون واحد.
+	var stock_each := int(cfg.get("starting_stock_each", 30))
+	if stock_each > 0:
+		for ing_id in Data.ingredient_ids:
+			inventory[String(ing_id)] = stock_each
 	ready_meals = {}
 	ready_meals_day = {}
 	station_levels = {}

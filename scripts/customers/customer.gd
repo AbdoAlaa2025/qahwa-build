@@ -46,7 +46,9 @@ var seated: bool = false
 ## قد إيه الزبون بيتقدم قدام ظهر الكرسي عشان يبان قاعد جواه مش واقف وراه
 const SEAT_FRONT := 10.0
 ## الزبون القاعد بيتصغّر بنفس مقاس الواقف بالظبط: طول رجليه في الصورة = ارتفاع القعدة.
-const SEATED_SCALE := 1.0
+## القاعد طوله ٨٠٪ من طول الواقف — من غير كده صورة القعاد بتطلع أطول من الواقف
+## والزبون يبان أكبر من الكرسي.
+const SEATED_HEIGHT := 0.80
 ## القاعد بيترسم بعد الكرسي شوية عشان يبان قاعد جواه مش وراه.
 const SEAT_DRAW_BIAS := 2.0
 
@@ -125,6 +127,10 @@ func _process(delta: float) -> void:
 					_set_state(State.ENTERING)
 		State.ENTERING:
 			if _move_towards(target, delta):
+				# وصل ومفيش كرسي محجوز له: يمشي على طول بدل ما يقف في النص.
+				if seat == null:
+					_leave(false)
+					return
 				if through_door:
 					through_door = false
 					z_index = 0
@@ -189,7 +195,8 @@ func _set_state(new_state: int) -> void:
 		State.WAITING:
 			bubble_text = L.t("customer_waiting")
 		State.EATING:
-			bubble_text = L.t("customer_eating")
+			# بلا فقاعة وقت الأكل: الطبق على الترابيزة هو اللي بيقول إنه بياكل.
+			bubble_text = "" 
 		State.PAYING:
 			bubble_text = ""
 		State.LEAVING:
@@ -217,7 +224,8 @@ func _apply_pose(sitting: bool) -> void:
 		sprite.visible = false
 		if legs != null:
 			legs.visible = false
-		var sk := person_k * SEATED_SCALE
+		var sit_h := float(sit_sprite.texture.get_height()) if sit_sprite.texture != null else 180.0
+		var sk := (FurnitureItem.PERSON_H * SEATED_HEIGHT) / maxf(sit_h, 1.0)
 		sit_sprite.scale = Vector2(sk, sk)
 		# الحوض (base_y) بيتحط على وسط وش القعدة نفسه، مش على أصل البلاطة
 		var hip := Vector2(position.x, position.y)
@@ -300,6 +308,13 @@ func _choose_recipe() -> String:
 		candidates.append(rid)
 	if candidates.is_empty():
 		return ""
+	# الأكل الجاهز على الكاونتر بيتباع الأول — زي ما الزبون بيختار من المعروض.
+	var in_stock: Array[String] = []
+	for rid in candidates:
+		if GameState.ready_count(rid) > 0:
+			in_stock.append(rid)
+	if not in_stock.is_empty() and rng.randf() < 0.85:
+		return in_stock[rng.randi_range(0, in_stock.size() - 1)]
 	var preferred: Array[String] = []
 	for rid in candidates:
 		if prefer.has(String(Data.recipe(rid).get("category", ""))):
@@ -368,7 +383,7 @@ func _pay() -> void:
 	GameState.add_stat("recipe_sold:" + String(order.get("recipe_id", "")), 1)
 	Progression.add_xp(int(Data.recipe(String(order.get("recipe_id", ""))).get("xp", 1)), "order")
 	EventBus.order_paid.emit(order)
-	EventBus.notify.emit(L.t("order_paid", {"value": L.money(price + tip)}), "success")
+	# الفلوس بتطلع فوق الزبون نفسه (في cafe_view) مش كسطر تحت الشاشة.
 	Audio.play_sfx("coin")
 
 func _leave(happy: bool) -> void:

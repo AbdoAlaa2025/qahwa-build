@@ -53,7 +53,7 @@
       "bonus_per_level": 0.3,
       "max_level": 5,
       "unlock_level": 2,
-      "walk_speed": 110.0
+      "walk_speed": 242.0
     },
     {
       "id": "cleaner",
@@ -71,7 +71,7 @@
       "bonus_per_level": 4.0,
       "max_level": 5,
       "unlock_level": 2,
-      "walk_speed": 85.0
+      "walk_speed": 187.0
     },
     {
       "id": "chef",
@@ -89,7 +89,7 @@
       "bonus_per_level": 0.15,
       "max_level": 5,
       "unlock_level": 3,
-      "walk_speed": 90.0
+      "walk_speed": 198.0
     },
     {
       "id": "cashier",
@@ -107,7 +107,7 @@
       "bonus_per_level": 0.1,
       "max_level": 5,
       "unlock_level": 4,
-      "walk_speed": 95.0
+      "walk_speed": 209.0
     },
     {
       "id": "helper",
@@ -125,7 +125,7 @@
       "bonus_per_level": 1.0,
       "max_level": 5,
       "unlock_level": 5,
-      "walk_speed": 100.0
+      "walk_speed": 220.0
     }
   ]
 }

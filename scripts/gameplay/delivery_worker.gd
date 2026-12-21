@@ -8,7 +8,7 @@ signal gone
 var sprite: Sprite2D = null
 var bag_sprite: Sprite2D = null
 var shadow: Polygon2D = null
-var speed: float = 115.0
+var speed: float = 240.0
 var waypoints: Array = []
 var index: int = 0
 var body_h: float = 96.0

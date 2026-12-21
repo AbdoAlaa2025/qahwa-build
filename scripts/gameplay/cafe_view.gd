@@ -16,6 +16,15 @@ var spawner: CustomerSpawner = null
 var placement: PlacementController = null
 var hud: HUD = null
 var camera: Camera2D = null
+## كاميرا اللاعب: سحب وتزويم — المرجع بيسيب الكادر بإيد اللاعب، مش تلقائي
+## تجاوز الزوم من بروب/اختبار — 0 = الزوم المحسوب
+static var zoom_override := 0.0
+const CAM_COVER := 1.05
+const CAM_ZOOM_MIN := 0.55
+const CAM_ZOOM_MAX := 1.9
+var _cam_home := Vector2.ZERO
+var _cam_zoom_home := 1.0
+var _cam_dragging := false
 var door_leaf: Sprite2D = null
 var door_base_scale: Vector2 = Vector2.ONE
 var door_shadow: Polygon2D = null
@@ -76,6 +85,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(self)
 
+	EventBus.order_paid.connect(_on_order_paid_float)
 	bubble_layer = CanvasLayer.new()
 	bubble_layer.name = "Bubbles"
 	bubble_layer.layer = 5
@@ -570,10 +580,19 @@ func _frame_camera() -> void:
 	var usable_w := view.x - 200.0
 	# هامش زيادة تحت عشان الشارع اللي قدام الكافيه والناس الماشية فيه يبانوا كاملين
 	var usable_h := view.y - 230.0
-	var z := minf(usable_w / (bounds.size.x + 80.0), usable_h / (bounds.size.y + 170.0))
-	z = clampf(z, 0.35, 1.6)
+	# «قرّب الكادر»: قبل كده كنا بنحشر المساحة كلها في الشاشة (contain) فالكادر بيبان واسع
+	# وفاضي. دلوقتي بنملأ الشاشة بالصالة (cover) — نفس المساحة بتكبر على الشاشة، واللاعب
+	# بيسحب ويزوّم لو عايز يشوف الأطراف.
+	var fit_w := usable_w / (bounds.size.x + 80.0)
+	var fit_h := usable_h / (bounds.size.y + 170.0)
+	var z := maxf(fit_w, fit_h) * CAM_COVER
+	if zoom_override > 0.0:
+		z = zoom_override
+	z = clampf(z, 0.55, 1.7)
 	camera.zoom = Vector2(z, z)
 	camera.position_smoothing_enabled = false
+	_cam_home = camera.position
+	_cam_zoom_home = z
 
 ## يعيد بناء عناصر الأثاث من حالة اللعبة (بعد شراء أو تحريك أو تحميل).
 func refresh_items() -> void:
@@ -958,6 +977,14 @@ func _chair_has_table(chair: FurnitureItem) -> bool:
 			return true
 	return false
 
+## عدد الكراسي اللي ليها ترابيزة = سعة الصالة. سقف الزباين بيتبني عليها.
+func seat_capacity() -> int:
+	var n := 0
+	for item in items:
+		if item.seats() > 0 and _chair_has_table(item):
+			n += 1
+	return n
+
 func free_seat_count() -> int:
 	var n := 0
 	for item in items:
@@ -1019,12 +1046,45 @@ func _on_customer_left(uid: int, _happy: bool) -> void:
 			customers.remove_at(i)
 
 func _unhandled_input(event: InputEvent) -> void:
+	# — كاميرا اللاعب: عجلة الماوس/القرصة للزوم، والسحب (زر أوسط أو قرصة بإصبعين) للتحريك
+	if camera != null:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+				_zoom_camera(1.1); return
+			if event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+				_zoom_camera(1.0 / 1.1); return
+			if event.button_index == MOUSE_BUTTON_MIDDLE:
+				_cam_dragging = event.pressed; return
+		elif event is InputEventMouseMotion and _cam_dragging:
+			_pan_camera(event.relative); return
+		elif event is InputEventMagnifyGesture:
+			_zoom_camera(event.factor); return
+		elif event is InputEventPanGesture:
+			_pan_camera(-event.delta * 24.0); return
 	if event is InputEventScreenTouch and event.pressed:
 		_handle_tap(event.position)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_handle_tap(event.position)
 	elif event is InputEventMouseMotion and placement != null and placement.is_active():
 		placement.set_preview(IsoGrid.world_to_tile(_screen_to_world(event.position)))
+
+## زوّم حوالين نفس النقطة، وبحدود
+func _zoom_camera(factor: float) -> void:
+	var z := clampf(camera.zoom.x * factor, CAM_ZOOM_MIN, CAM_ZOOM_MAX)
+	camera.zoom = Vector2(z, z)
+	_clamp_camera()
+
+## حرّك الكادر بمقدار بكسل شاشة (بيتحوّل لوحدات العالم بالزوم)
+func _pan_camera(screen_delta: Vector2) -> void:
+	camera.position -= screen_delta / camera.zoom.x
+	_clamp_camera()
+
+## خلّي الكادر جوّه حدود الصالة — عشان اللاعب ما يضيّعش الكافيه
+func _clamp_camera() -> void:
+	var b := IsoGrid.grid_bounds(GameState.grid_w, GameState.grid_h)
+	var pad := 220.0
+	camera.position.x = clampf(camera.position.x, b.position.x - pad, b.position.x + b.size.x + pad)
+	camera.position.y = clampf(camera.position.y, b.position.y - pad, b.position.y + b.size.y + pad)
 
 func _screen_to_world(screen_pos: Vector2) -> Vector2:
 	return get_viewport().get_canvas_transform().affine_inverse() * screen_pos
@@ -1054,10 +1114,95 @@ func _handle_tap(screen_pos: Vector2) -> void:
 ## فقاعات الزباين بتترسم في مساحة الشاشة (مش العالم) عشان النص يفضل واضح
 ## مهما كان زوم الكاميرا، ومفيش تشكيل عربي بيتلخبط.
 func _process(delta: float) -> void:
+	_auto_cook(delta)
 	_update_orders(delta)
 	if bubble_layer == null:
 		return
 	_update_bubbles()
+
+## المطبخ شغال لوحده: أول ما زبون يقعد ويطلب، المحطة الفاضية بتبدأ طبخ طلبه،
+## والأكل الجاهز بيتحول لمخزون الوجبات عشان الجرسون يخدمه. (زي كوفي لاند)
+const PRECOOK_TARGET := 4
+var _auto_cook_left: float = 0.0
+
+func _auto_cook(delta: float) -> void:
+	_auto_cook_left -= delta
+	if _auto_cook_left > 0.0:
+		return
+	_auto_cook_left = 0.8
+	var wanted: Array[String] = []
+	for c in customers:
+		if not is_instance_valid(c) or c.state != Customer.State.WAITING:
+			continue
+		var rid := String(c.order.get("recipe_id", ""))
+		if not rid.is_empty():
+			wanted.append(rid)
+	for item in items:
+		if not item.is_station() or item.station == null:
+			continue
+		var st: Station = item.station
+		# الأكل الجاهز على المحطة يتحول للمخزون. لو الكاونتر مش قابله بيتحول برضه
+		# عشان الزبون مايقعدش يستنى على الفاضي.
+		if not st.ready_meals.is_empty():
+			st.collect_all()
+			while not st.ready_meals.is_empty():
+				var done_id := String(st.ready_meals.pop_back())
+				GameState.add_ready_meal(done_id, 1)
+				GameState.note_recipe_cooked(done_id)
+		var started := false
+		for rid in wanted:
+			if st.can_start(rid):
+				st.start(rid)
+				started = true
+				break
+		if started:
+			continue
+		# مفيش طلب مستني للنوع ده: بنطبخ كمية صغيرة تتخزن على الكاونتر عشان
+		# الزبون الجاي يتخدم على طول — زي كاونترات العرض في كوفي لاند.
+		if not st.active_recipe.is_empty() or not st.queue.is_empty():
+			continue
+		var quick: Array[String] = []
+		for rid2 in Data.recipes_unlocked(GameState.level):
+			var rec := Data.recipe(rid2)
+			if String(rec.get("station", "")) != st.station_type:
+				continue
+			if GameState.ready_count(rid2) >= PRECOOK_TARGET:
+				continue
+			quick.append(rid2)
+		# الأسرع تحضيرًا الأول عشان المخزون يبان بسرعة.
+		quick.sort_custom(func(a: String, b: String) -> bool:
+			return float(Data.recipe(a).get("prep_time", 99.0)) < float(Data.recipe(b).get("prep_time", 99.0)))
+		for rid3 in quick:
+			if st.can_start(rid3):
+				st.start(rid3)
+				break
+
+## الفلوس اللي دفعها الزبون بتطلع فوق راسه وتطير لفوق، مش سطر مقطوع تحت الشاشة.
+func _on_order_paid_float(order: Dictionary) -> void:
+	if bubble_layer == null:
+		return
+	var uid := int(order.get("customer_uid", -1))
+	var head_pos := Vector2.ZERO
+	var found := false
+	for c in customers:
+		if is_instance_valid(c) and c.uid == uid:
+			head_pos = c.position + Vector2(0, -128)
+			found = true
+			break
+	if not found:
+		return
+	var canvas := get_viewport().get_canvas_transform()
+	var at: Vector2 = canvas * head_pos
+	var amount := int(order.get("price", 0)) + int(order.get("tip", 0))
+	var lb: Label = UITheme.label("+" + L.money(amount), 22, UITheme.COL_GREEN, true)
+	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb.size = Vector2(160, 32)
+	lb.position = at - Vector2(80, 18)
+	bubble_layer.add_child(lb)
+	var tw := create_tween()
+	tw.tween_property(lb, "position:y", lb.position.y - 46.0, 1.0)
+	tw.parallel().tween_property(lb, "modulate:a", 0.0, 1.0)
+	tw.tween_callback(lb.queue_free)
 
 ## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب بعد التسليم.
 func _on_order_delivered(order: Dictionary) -> void:
@@ -1197,6 +1342,34 @@ func _update_bubbles() -> void:
 		var view: Vector2 = get_viewport().get_visible_rect().size
 		best.position.x = clampf(best.position.x, 8.0, view.x - w - 8.0)
 		best.position.y = maxf(best.position.y, 82.0)
+		# ممنوع فقاعتين على نفس البكسل: ندفع لأعلى لحد ما تبقى فاضية
+		var guard := 0
+		while guard < 16:
+			guard += 1
+			var moved := false
+			for pr in placed:
+				var other: Rect2 = pr
+				if best.intersects(other):
+					best.position.y = other.position.y - best.size.y - 4.0
+					moved = true
+			if not moved:
+				break
+		if best.position.y < 82.0:
+			# مفيش مكان فوق: نزيح لجنب آخر فاضي
+			best.position.y = 82.0
+			var side := w + 8.0
+			var tries := 0
+			while tries < 6:
+				tries += 1
+				var clash := false
+				for pr in placed:
+					var other: Rect2 = pr
+					if best.intersects(other):
+						clash = true
+				if not clash:
+					break
+				best.position.x = clampf(best.position.x + side, 8.0, view.x - w - 8.0)
+				side = -side
 		placed.append(best)
 		var bg: Control = b["bg"]
 		bg.position = best.position
@@ -1233,7 +1406,7 @@ func _spawn_street_walkers() -> void:
 	var slope := (bottom.y - left.y) / maxf(1.0, bottom.x - left.x)
 	var edge_y := func(x: float) -> float: return left.y + slope * (x - left.x)
 	var names := ["a", "b", "c", "a", "c"]
-	var speeds := [24.0, 19.0, 28.0, 17.0, 22.0]
+	var speeds := [90.0, 74.0, 108.0, 66.0, 84.0]
 	for i in names.size():
 		var tex_path := "res://assets/art/people/walker_%s.png" % names[i]
 		if not ResourceLoader.exists(tex_path):

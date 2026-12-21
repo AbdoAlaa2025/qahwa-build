@@ -31,5 +31,6 @@
    "end": "20:00",
    "spawn_factor": 0.7
   }
- ]
+ ],
+ "starting_stock_each": 30
 }

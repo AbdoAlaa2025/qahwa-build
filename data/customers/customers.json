@@ -12,7 +12,7 @@
     "food_egyptian"
    ],
    "tip_chance": 0.35,
-   "walk_speed": 80.0,
+   "walk_speed": 208.0,
    "weight": 0.16,
    "line_ar": "عايز حاجة تسند القلب",
    "line_en": "I want something that sticks"
@@ -29,7 +29,7 @@
     "juices"
    ],
    "tip_chance": 0.15,
-   "walk_speed": 105.0,
+   "walk_speed": 273.0,
    "weight": 0.15,
    "line_ar": "شاي سريع وأنا ماشي",
    "line_en": "A quick tea on the way"
@@ -46,7 +46,7 @@
     "food_egyptian"
    ],
    "tip_chance": 0.25,
-   "walk_speed": 90.0,
+   "walk_speed": 234.0,
    "weight": 0.13,
    "line_ar": "على رأي المثل.. القهوة الأول",
    "line_en": "Coffee first, always"
@@ -63,7 +63,7 @@
     "fried"
    ],
    "tip_chance": 0.2,
-   "walk_speed": 95.0,
+   "walk_speed": 247.0,
    "weight": 0.12,
    "line_ar": "حاجة سريعة أنا مستعجل",
    "line_en": "Something quick, I'm in a hurry"
@@ -79,7 +79,7 @@
     "drinks_egyptian"
    ],
    "tip_chance": 0.4,
-   "walk_speed": 70.0,
+   "walk_speed": 182.0,
    "weight": 0.1,
    "line_ar": "قعدة هادية وشاي",
    "line_en": "A quiet seat and a tea"
@@ -96,7 +96,7 @@
     "sweets"
    ],
    "tip_chance": 0.35,
-   "walk_speed": 68.0,
+   "walk_speed": 176.8,
    "weight": 0.09,
    "line_ar": "حاجة حلوة مع الشاي",
    "line_en": "Something sweet with tea"
@@ -114,7 +114,7 @@
     "juices"
    ],
    "tip_chance": 0.45,
-   "walk_speed": 100.0,
+   "walk_speed": 260.0,
    "weight": 0.07,
    "line_ar": "عايز أجرب الأكل المصري",
    "line_en": "I want to try Egyptian food"
@@ -131,7 +131,7 @@
     "grilled"
    ],
    "tip_chance": 0.3,
-   "walk_speed": 110.0,
+   "walk_speed": 286.0,
    "weight": 0.07,
    "line_ar": "قهوة واجتماع سريع",
    "line_en": "Coffee and a quick meeting"
@@ -149,7 +149,7 @@
     "sweets"
    ],
    "tip_chance": 0.25,
-   "walk_speed": 92.0,
+   "walk_speed": 239.2,
    "weight": 0.06,
    "line_ar": "فطير وحاجة سخنة",
    "line_en": "Feteer and something hot"
@@ -166,7 +166,7 @@
     "drinks_egyptian"
    ],
    "tip_chance": 0.2,
-   "walk_speed": 78.0,
+   "walk_speed": 202.8,
    "weight": 0.05,
    "line_ar": "فول وطعمية على الصبح",
    "line_en": "Foul and taameya for breakfast"
