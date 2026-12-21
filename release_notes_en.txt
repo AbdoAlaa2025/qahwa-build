@@ -1,3 +1,2 @@
-0.9.3
-- Graphics loading screen: the step line names the real step ("preparing images" then "preparing the cafe"), and the bar holds at 100% before entering.
-- HUD_STARS log line: average, review count and filled stars.
+0.9.4
+- The graphics loading bar now measures real work: 291 images instead of 1.

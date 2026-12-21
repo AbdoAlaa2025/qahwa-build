@@ -78,6 +78,7 @@ jobs:
         run: |
           set -eux
           mkdir -p build
+          python3 tools/gen_art_manifest.py
           ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import || true
           ./Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" build/qahwa-unsigned.apk
           ls -l build/qahwa-unsigned.apk

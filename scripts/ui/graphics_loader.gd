@@ -4,6 +4,9 @@ extends Control
 
 const CAFE_SCENE := "res://scenes/cafe/cafe.tscn"
 const ART_ROOT := "res://assets/art"
+## ليستة الصور وقت البناء (tools/gen_art_manifest.py). على الجهاز DirAccess مش بيلاقي
+## الصور المضغوطة جوه الحزمة، فالليستة دي هي اللي بتخلّي الشريط يقيس شغل حقيقي.
+const ART_MANIFEST := "res://assets/art/load_list.json"
 const BATCH := 8            # كام صورة في الفريم — كفاية تخلّي الشريط يتحرك بسلاسة
 const MIN_SHOW_SEC := 0.55  # أقل مدة عشان الشاشة ما ترمش وتختفي في نفس الفريم
 
@@ -78,8 +81,13 @@ func _build_ui() -> void:
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(hint_label)
 
-## كل صور الفن في المشروع — دي اللي بنحمّلها قبل اللعب.
+## كل صور الفن في المشروع — من الليستة المولّدة وقت البناء.
+## لو الليستة مش موجودة (محرر)، بنرجع للمسح المباشر على المجلدات.
 func _collect_art() -> void:
+	var from_manifest := _art_from_manifest()
+	if not from_manifest.is_empty():
+		_paths = from_manifest
+		return
 	var stack: Array = [ART_ROOT]
 	while not stack.is_empty():
 		var dir_path: String = stack.pop_back()
@@ -97,6 +105,24 @@ func _collect_art() -> void:
 				_paths.append(full)
 			name = d.get_next()
 		d.list_dir_end()
+
+## بيقرا assets/art/manifest.json ويرجّع المسارات اللي موجودة فعلًا في الحزمة.
+func _art_from_manifest() -> Array:
+	if not FileAccess.file_exists(ART_MANIFEST):
+		return []
+	var f := FileAccess.open(ART_MANIFEST, FileAccess.READ)
+	if f == null:
+		return []
+	var parsed = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return []
+	var out: Array = []
+	for p in (parsed.get("paths", []) as Array):
+		var path := String(p)
+		if ResourceLoader.exists(path):
+			out.append(path)
+	return out
 
 func _run() -> void:
 	_started = true
