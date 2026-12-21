@@ -73,6 +73,22 @@ jobs:
           ./Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" build/qahwa-unsigned.apk
           ls -l build/qahwa-unsigned.apk
           unzip -l build/qahwa-unsigned.apk | grep -E "qahwa_file_paths|classes" | head -5
+      - name: حارس النسخة — النشر بيقف لو الرقم مش متطابق
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/version_audit.py https://raw.githubusercontent.com/AbdoAlaa2025/update-notify-proof/main/tools/version_audit.py
+          APK=$(ls build/qahwa-unsigned.apk | head -1)
+          echo "checking $APK"
+          python3 /tmp/version_audit.py "$APK" --source-file project.godot --source-pattern "config/version_code=([0-9]+)"
+      - name: ختم project.godot من export_presets (المصدر الوحيد للحقيقة)
+        run: |
+          set -euo pipefail
+          CODE=$(sed -n 's|^version/code=\([0-9]*\)|\1|p' export_presets.cfg | head -1)
+          NAME=$(sed -n 's|^version/name="\(.*\)"|\1|p' export_presets.cfg | head -1)
+          test -n "$CODE" && test -n "$NAME" || { echo "export_presets.cfg: version missing"; exit 1; }
+          sed -i "s|^config/version=.*|config/version=\"$NAME\"|" project.godot
+          sed -i "s|^config/version_code=.*|config/version_code=$CODE|" project.godot
+          grep -nE '^config/version' project.godot
       - uses: actions/upload-artifact@v4
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
