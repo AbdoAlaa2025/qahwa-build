@@ -132,16 +132,8 @@
   {
    "item_id": "rug_baladi",
    "tile": [
-    5,
+    2,
     5
-   ],
-   "rot": 0
-  },
-  {
-   "item_id": "rug_nubi",
-   "tile": [
-    8,
-    7
    ],
    "rot": 0
   },

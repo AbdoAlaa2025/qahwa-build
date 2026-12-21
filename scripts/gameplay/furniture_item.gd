@@ -21,7 +21,7 @@ const CHAIR_RATIO := 0.26
 const RATIOS := {
 	"table": 0.54, "chair": 0.60, "counter": 0.72, "cashier": 0.72,
 	"stove": 0.60, "oven": 0.60, "shelf": 1.20, "fridge": 1.26,
-	"plant": 1.08, "rug": 1.00, "poster": 1.00,
+	"plant": 1.08, "rug": 0.55, "poster": 1.00,
 }
 var art_k: float = 1.0
 

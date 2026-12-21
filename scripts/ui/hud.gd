@@ -336,8 +336,14 @@ func _build_table_chip() -> void:
 		table_chip.anchor_right = 0.0
 		table_chip.offset_left = 18.0
 		table_chip.offset_right = 18.0 + 292.0
-	table_chip.offset_top = 88.0
-	table_chip.offset_bottom = 250.0
+	table_chip.offset_top = 100.0
+	table_chip.offset_bottom = 262.0
+	# ظل خفيف تحت الكارت عشان مايبانش ملزوق على الحيطة
+	var chip_sb := UITheme.box(UITheme.COL_PANEL, 20, 1, UITheme.COL_GOLD_DARK)
+	chip_sb.shadow_color = Color(0.16, 0.11, 0.07, 0.34)
+	chip_sb.shadow_size = 12
+	chip_sb.shadow_offset = Vector2(0, 5)
+	table_chip.add_theme_stylebox_override("panel", chip_sb)
 	root.add_child(table_chip)
 	var col := UITheme.vbox(6)
 	table_chip_col = col
