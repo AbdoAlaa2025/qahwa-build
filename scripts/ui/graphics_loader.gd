@@ -9,6 +9,7 @@ const MIN_SHOW_SEC := 0.55  # أقل مدة عشان الشاشة ما ترمش 
 
 var bar: ProgressBar = null
 var step_label: Label = null
+var pct_label: Label = null
 var hint_label: Label = null
 
 var _paths: Array = []
@@ -44,6 +45,8 @@ func _build_ui() -> void:
 	col.custom_minimum_size = Vector2(620, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.add_child(col)
+	# الكتلة تنزل تحت النص شوية — مش ملزوقة في النص العلوي
+	col.add_child(UITheme.spacer(90))
 
 	if ResourceLoader.exists("res://assets/art/ui/logo.png"):
 		var logo := TextureRect.new()
@@ -58,7 +61,14 @@ func _build_ui() -> void:
 	bar.max_value = 100.0
 	bar.value = 0.0
 	bar.show_percentage = false
+	# المسار أبيض بحدود نعناعي والحشو نعناعي — الشريط يبان على الخلفية الفاتحة
+	bar.add_theme_stylebox_override("background", UITheme.box(UITheme.COL_PANEL, 9, 2, UITheme.COL_GOLD))
+	bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.COL_GOLD, 9, 0, UITheme.COL_GOLD))
 	col.add_child(bar)
+
+	pct_label = UITheme.label("٠٪", 18, UITheme.COL_MUTED)
+	pct_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(pct_label)
 
 	step_label = UITheme.label("بنجهّز الكافيه", 20, UITheme.COL_CREAM)
 	step_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -112,6 +122,8 @@ func _run() -> void:
 		if _scene_ready:
 			ratio = maxf(ratio, 1.0)
 		bar.value = clampf(ratio, 0.0, 1.0) * 100.0
+		if pct_label != null:
+			pct_label.text = "%s٪" % L.num(int(bar.value))
 		if _index >= _paths.size():
 			step_label.text = "آخر لمسة"
 		if ratio >= 1.0 and _elapsed >= MIN_SHOW_SEC:

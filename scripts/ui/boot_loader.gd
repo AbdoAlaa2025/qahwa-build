@@ -69,6 +69,9 @@ func _build_ui() -> void:
 	bar.max_value = 100.0
 	bar.value = 0.0
 	bar.show_percentage = false
+	# المسار أبيض بحدود نعناعي والحشو نعناعي — الشريط يبان على الخلفية الفاتحة
+	bar.add_theme_stylebox_override("background", UITheme.box(UITheme.COL_PANEL, 9, 2, UITheme.COL_GOLD))
+	bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.COL_GOLD, 9, 0, UITheme.COL_GOLD))
 	col.add_child(bar)
 
 	step_label = UITheme.label("", 20, UITheme.COL_CREAM)

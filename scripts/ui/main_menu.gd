@@ -102,15 +102,16 @@ func _build_profile(col: VBoxContainer) -> void:
 	inner.add_child(ttl)
 
 	var row := UITheme.hbox(10)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	inner.add_child(row)
 
 	profile_name_edit = LineEdit.new()
 	profile_name_edit.placeholder_text = L.t("profile_name_hint")
 	profile_name_edit.text = Profile.player_name
-	profile_name_edit.custom_minimum_size = Vector2(260, 74)
-	profile_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	profile_name_edit.custom_minimum_size = Vector2(330, 74)
 	profile_name_edit.add_theme_font_size_override("font_size", 20)
 	profile_name_edit.add_theme_color_override("font_color", UITheme.COL_CREAM)
+	profile_name_edit.add_theme_color_override("font_placeholder_color", Color(0.47, 0.44, 0.40, 1.0))
 	profile_name_edit.add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
 	profile_name_edit.add_theme_stylebox_override("focus", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD))
 	row.add_child(profile_name_edit)
@@ -129,7 +130,7 @@ func _build_profile(col: VBoxContainer) -> void:
 		profile_buttons.append(b)
 
 	var save := UITheme.primary(UITheme.button(L.t("profile_save"), 74, 19))
-	save.custom_minimum_size = Vector2(110, 74)
+	save.custom_minimum_size = Vector2(120, 74)
 	save.pressed.connect(_on_save_profile)
 	row.add_child(save)
 
