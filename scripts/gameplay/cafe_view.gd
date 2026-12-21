@@ -1387,6 +1387,13 @@ func _spawn_street_walkers() -> void:
 	var bottom: Vector2 = cc[2]
 	var slope := (bottom.y - left.y) / maxf(1.0, bottom.x - left.x)
 	var edge_y := func(x: float) -> float: return left.y + slope * (x - left.x)
+	# حد الشاشة السفلي بالفضاء المحلي: مفيش ماشي يتقطع تحت الكادر على أي مقاس
+	var vh: float = get_viewport().get_visible_rect().size.y
+	var xf: Transform2D = get_global_transform_with_canvas()
+	var ys: float = xf.get_scale().y
+	var y_limit: float = vh - 26.0
+	if absf(ys) > 0.001:
+		y_limit = (vh - 26.0 - xf.origin.y) / ys
 	var names := ["a", "b", "c", "a", "c"]
 	var speeds := [90.0, 74.0, 108.0, 66.0, 84.0]
 	for i in names.size():
@@ -1395,8 +1402,10 @@ func _spawn_street_walkers() -> void:
 			continue
 		# على الرصيف بره الخط المتقطّع، وكل واحد بيبدأ من مكان مختلف على الحرف
 		var x0: float = left.x + 100.0
-		var x1: float = bottom.x - 60.0
-		var y0: float = float(edge_y.call(x0)) + 128.0 + float(i % 3) * 16.0
+		var off: float = 128.0 + float(i % 3) * 16.0
+		# آخر نقطة في المسار: رجلين الماشي تفضل جوه الكادر (مش مقطوعة تحت الشاشة)
+		var x1: float = minf(bottom.x - 60.0, left.x + (y_limit - off - left.y) / slope)
+		var y0: float = float(edge_y.call(x0)) + off
 		var w := preload("res://scripts/gameplay/street_walker.gd").new()
 		w.name = "Walker%d" % i
 		add_child(w)

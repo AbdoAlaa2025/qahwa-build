@@ -55,9 +55,26 @@ func _process(delta: float) -> void:
 		dir = 1.0
 	sprite.flip_h = dir < 0.0
 	# الرصيف بيمشي بميل ٠٫٥ زي حرف البلاطة، فالماشي بيمشي على خط موازي للحرف
-	position.y = y_anchor + slope * (position.x - x_anchor)
+	var lim := _screen_limit_y()
+	var y_now: float = y_anchor + slope * (position.x - x_anchor)
+	# مفيش ماشي يتقطع تحت الكادر: لو المسار هيطلّعه بره الشاشة، بيرجع من نفس النقطة
+	if y_now > lim:
+		position.x = x_anchor + (lim - y_anchor) / slope
+		dir = -1.0
+		y_now = lim
+	position.y = y_now
 	# تمايل بسيط: الجسم بيطلع وينزل ١٫٥ بكسل مع كل خطوة
 	var bob := absf(sin(phase * 6.0)) * 1.5
 	sprite.position.y = -body_h * 0.5 - bob
 	if shadow != null:
 		shadow.scale = Vector2(1.0 - bob * 0.08, 1.0)
+
+
+## آخر ارتفاع مسموح على الشاشة (بالفضاء المحلي) — بيتحسب كل فريم عشان أي مقاس نافذة
+func _screen_limit_y() -> float:
+	var vh: float = get_viewport().get_visible_rect().size.y
+	var xf := get_global_transform_with_canvas()
+	var ys := xf.get_scale().y
+	if absf(ys) < 0.001:
+		return 1e9
+	return (vh - 26.0 - xf.origin.y) / ys

@@ -323,8 +323,9 @@ func _build_table_chip() -> void:
 	# ولو حطينا الكارت على نفس الناحية بيدخل تحته ويستخبى. مرساة يدوية مش preset عشان مايتقلبش.
 	table_chip.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	var rail_left := not L.is_rtl()
-	table_chip.anchor_top = 1.0
-	table_chip.anchor_bottom = 1.0
+	# الكارت فوق تحت الشريط: الناحية دي فاضية ومفيش زباين ولا ترابيزات تحته.
+	table_chip.anchor_top = 0.0
+	table_chip.anchor_bottom = 0.0
 	if rail_left:
 		table_chip.anchor_left = 1.0
 		table_chip.anchor_right = 1.0
@@ -335,8 +336,8 @@ func _build_table_chip() -> void:
 		table_chip.anchor_right = 0.0
 		table_chip.offset_left = 18.0
 		table_chip.offset_right = 18.0 + 292.0
-	table_chip.offset_top = -328.0
-	table_chip.offset_bottom = -166.0
+	table_chip.offset_top = 88.0
+	table_chip.offset_bottom = 250.0
 	root.add_child(table_chip)
 	var col := UITheme.vbox(6)
 	table_chip_col = col
@@ -605,7 +606,7 @@ func _fit_table_chip() -> void:
 	if table_chip == null or table_chip_title == null:
 		return
 	var need := table_chip_title.size.y + table_chip_req.size.y + table_chip_buy.size.y + 12.0 + 20.0
-	table_chip.offset_top = table_chip.offset_bottom - clampf(need, 120.0, 260.0)
+	table_chip.offset_bottom = table_chip.offset_top + clampf(need, 120.0, 260.0)
 
 func _on_minute_changed(_minute: int) -> void:
 	if clock_label != null:

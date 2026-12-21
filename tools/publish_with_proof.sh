@@ -9,6 +9,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${OUT_DIR:-/tmp/publish-$TAG}"
 mkdir -p "$OUT"
 
+# حارس النسخة: الشجرة الغلط مستحيل تنشر. بيقارن project.godot بالمانيفست المنشور،
+# وبعدين رقم الـAPK نفسه — لو أي واحد أقل من المنشور بيقف هنا.
+echo "— حارس النسخة"
+python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --apk "$APK" || {
+  echo "مرفوض: رقم النسخة مش متوافق (شوف VERSION_GUARD_FAIL فوق)"; exit 3; }
+
 echo "— التستات (Godot headless)"
 set +e
 "${GODOT:-/tmp/toolchain/godot/Godot_v4.8-stable_linux.x86_64}" --headless --path "$ROOT" tests/test_runner.tscn > "$OUT/tests.log" 2>&1
