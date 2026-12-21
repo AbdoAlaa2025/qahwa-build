@@ -5,7 +5,8 @@ set -uo pipefail
 
 URL="${APK_URL:?APK_URL مطلوب}"
 PKG="com.aladdinadv.qahwetmasryeen"
-ACT="$PKG/com.godot.game.GodotApp"
+# لازم الـalias المصدَّر (GodotApp مش exported → Permission Denial)
+ACT="$PKG/com.godot.game.GodotAppLauncher"
 OUT="${OUT_DIR:-/tmp/smoke-shots}"
 mkdir -p "$OUT"
 
@@ -68,7 +69,7 @@ adb shell settings put secure user_setup_complete 1 >/dev/null 2>&1
 adb shell settings put global window_animation_scale 0 >/dev/null 2>&1
 adb shell input keyevent 82 >/dev/null 2>&1
 adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
-for i in $(seq 1 120); do
+for i in $(seq 1 24); do
 	f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
 	case "$f" in
 		*launcher*|*Launcher*|*NexusLauncher*) echo "launcher ready: $f"; break ;;
@@ -82,7 +83,7 @@ adb shell settings put system user_rotation 1 >/dev/null 2>&1
 sleep 3
 
 echo "— التشغيل"
-adb shell am start -W -n "$ACT" >/dev/null 2>&1
+adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$ACT" >/dev/null 2>&1
 launched=0
 for i in $(seq 1 24); do
 	f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
