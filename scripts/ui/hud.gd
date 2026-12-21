@@ -176,6 +176,12 @@ func _build_top_bar() -> void:
 	mission_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	mission_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(mission_label)
+	_log_money.call_deferred()
+
+## تشخيص: النص الظاهر للفلوس بالحرف — بيتطبع مرة عند بناء الشريط (بيظهر في logcat على الجهاز)
+func _log_money() -> void:
+	if gold_label != null:
+		print("HUD_MONEY ", gold_label.text, " raw=", GameState.gold)
 
 func _build_bottom_bar() -> void:
 	# شريط أيقونات تحت يمين: مفيش أزرار نص ولا رايل بياخد مساحة من الكافيه

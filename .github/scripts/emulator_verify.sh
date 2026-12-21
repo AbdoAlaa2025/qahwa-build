@@ -16,7 +16,7 @@ cat "$SHOTS/smoke.log"
 echo "— اللي متثبت على الجهاز فعلاً"
 adb shell dumpsys package "$PKG" 2>/dev/null | grep -E "versionName|versionCode" | head -4 > "$SHOTS/installed-version.txt"
 adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus > "$SHOTS/focus.txt"
-adb logcat -d 2>/dev/null | grep -E "SERVE gold" | tail -40 > "$SHOTS/serve-log.txt"
+adb logcat -d 2>/dev/null | grep -E "HUD_MONEY|SERVE gold" | tail -40 > "$SHOTS/serve-log.txt"
 cat "$SHOTS/installed-version.txt" "$SHOTS/focus.txt"
 grep -q "versionCode=" "$SHOTS/installed-version.txt" || { echo "FAIL: مفيش versionCode من الجهاز"; exit 1; }
 grep -q "com.aladdinadv.qahwetmasryeen" "$SHOTS/focus.txt" || { echo "FAIL: الـfocus مش على اللعبة"; exit 1; }
