@@ -53,7 +53,9 @@ cat "$tmp/proof.json"
 
 echo "— الحارس والتستات عدّوا، الرفع مسموح"
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  gh release create "$TAG" --repo "$REPO" --title "$TAG" --notes "release $TAG"
+  # draft الأول: الحارس بيرجّع أي إصدار منشور من غير test-proof.json لـdraft في صمت،
+  # فلازم الإثبات يتـرفع قبل ما الإصدار يتنشر
+  gh release create "$TAG" --repo "$REPO" --draft --title "$TAG" --notes "release $TAG"
 fi
 gh release upload "$TAG" "$APK" "$tmp/proof.json" --repo "$REPO" --clobber
 gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "  \(.name)  \(.size) bytes"'

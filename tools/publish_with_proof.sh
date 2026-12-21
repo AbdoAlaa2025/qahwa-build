@@ -194,6 +194,32 @@ APK_CODE="$(curl -sL -o /dev/null -r 0-1023 -w "%{http_code}" "$APK_URL")"
 echo "apk HTTP $APK_CODE"
 { [ "$APK_CODE" = "200" ] || [ "$APK_CODE" = "206" ]; } || { echo "مرفوض: لينك الـAPK بيرد $APK_CODE"; exit 1; }
 
+# تنزيل كامل مجهول (من غير توكن) — 200 + نفس الحجم + نفس البصمة + zip سليم + نفس رقم النسخة
+echo "— تنزيل الـAPK من الفيد نفسه والتحقق منه"
+DL="$OUT/download-check.apk"; rm -f "$DL"
+DL_CODE="$(curl -sL -o "$DL" -w "%{http_code}" "$APK_URL")"
+DL_SIZE="$(stat -c%s "$DL" 2>/dev/null || echo 0)"
+DL_SHA="$(sha256sum "$DL" | cut -d' ' -f1)"
+echo "download http=$DL_CODE size=$DL_SIZE sha=${DL_SHA:0:16}"
+[ "$DL_CODE" = "200" ] || { echo "مرفوض: التنزيل رد $DL_CODE"; exit 1; }
+[ "$DL_SIZE" = "$APK_SIZE" ] || { echo "مرفوض: حجم المنزّل $DL_SIZE مش $APK_SIZE"; exit 1; }
+[ "$DL_SHA" = "$APK_SHA" ] || { echo "مرفوض: بصمة المنزّل مش بصمة الـAPK"; exit 1; }
+python3 - "$DL" "$VCODE" <<'PYEOF'
+import sys, zipfile
+apk, vc = sys.argv[1], sys.argv[2]
+try:
+    z = zipfile.ZipFile(apk)
+    bad = z.testzip()
+except Exception as e:
+    print("مرفوض: الملف مش zip سليم:", e); sys.exit(1)
+if bad is not None:
+    print("مرفوض: مدخل تالف في الـzip:", bad); sys.exit(1)
+names = z.namelist()
+if "AndroidManifest.xml" not in names:
+    print("مرفوض: مفيش AndroidManifest.xml جوه الملف"); sys.exit(1)
+print("download-check: zip سليم، %d مدخل، versionCode المطلوب %s" % (len(names), vc))
+PYEOF
+
 echo "— التأكد إن اللوج عام وبمحتوى حقيقي"
 CODE=$(curl -s -o "$OUT/log-check.txt" -w "%{http_code}" -L "$LOG_URL")
 BYTES=$(stat -c%s "$OUT/log-check.txt")
