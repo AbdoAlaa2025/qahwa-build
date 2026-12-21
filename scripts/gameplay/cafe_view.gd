@@ -172,7 +172,7 @@ func _build_street() -> void:
 	for pt in [t_pt, r_pt, b_pt, s_pt]:
 		hole.append(ctr + (pt - ctr) * 0.965)
 	ring.polygons = [hole]
-	ring.color = Color(0.62, 0.47, 0.29, 1.0)
+	ring.color = Color(0.93, 0.85, 0.72, 1.0)
 	ring.z_index = 6
 	add_child(ring)
 	# سُمك الجزيرة: ٤٠px عشان الأرضية تبان مرتفعة عن الرصيف مش لايقة عليه
@@ -187,7 +187,7 @@ func _build_street() -> void:
 	for pt in hole:
 		hole2.append(pt + Vector2(0, lip_h))
 	lip.polygons = [hole2]
-	lip.color = Color(0.44, 0.31, 0.19, 1.0)
+	lip.color = Color(0.86, 0.75, 0.60, 1.0)
 	lip.z_index = 5
 	add_child(lip)
 	# ظل ناعم تحت السُمك على الأرض
@@ -200,7 +200,7 @@ func _build_street() -> void:
 		lh2.append(pt + Vector2(0, lip_h + 14.0))
 	lipsh.polygon = lp2
 	lipsh.polygons = [lh2]
-	lipsh.color = Color(0.0, 0.0, 0.0, 0.22)
+	lipsh.color = Color(0.0, 0.0, 0.0, 0.10)
 	lipsh.z_index = 4
 	add_child(lipsh)
 	# أصص نبات على الحرفين القُدّاميين

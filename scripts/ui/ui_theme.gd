@@ -12,13 +12,14 @@ const FALLBACK_PATH := "res://assets/fonts/Cairo-Variable.ttf"
 const FONT_WEIGHT := 500
 const WGHT_TAG := 0x77676874  # "wght"
 
-const COL_BG := Color(0.098, 0.075, 0.059, 1.0)
-const COL_PANEL := Color(0.153, 0.118, 0.090, 0.97)
-const COL_PANEL_LIGHT := Color(0.231, 0.180, 0.137, 1.0)
-const COL_GOLD := Color(0.839, 0.663, 0.329, 1.0)
-const COL_GOLD_DARK := Color(0.596, 0.459, 0.220, 1.0)
-const COL_CREAM := Color(0.965, 0.933, 0.859, 1.0)
-const COL_MUTED := Color(0.722, 0.659, 0.580, 1.0)
+# لوحة كافيه مشرقة: كروت بيضاء، نص غامق، ولمسة نعناعي.
+const COL_BG := Color(0.980, 0.960, 0.930, 1.0)
+const COL_PANEL := Color(1.0, 1.0, 1.0, 0.97)
+const COL_PANEL_LIGHT := Color(0.949, 0.925, 0.882, 1.0)
+const COL_GOLD := Color(0.361, 0.702, 0.620, 1.0)
+const COL_GOLD_DARK := Color(0.243, 0.545, 0.482, 1.0)
+const COL_CREAM := Color(0.216, 0.184, 0.157, 1.0)
+const COL_MUTED := Color(0.451, 0.412, 0.373, 1.0)
 const COL_GREEN := Color(0.451, 0.722, 0.420, 1.0)
 const COL_RED := Color(0.859, 0.420, 0.361, 1.0)
 const COL_TEAL := Color(0.231, 0.471, 0.451, 1.0)
@@ -146,11 +147,12 @@ static func button(text: String, min_height: int = 58, size: int = 22) -> Button
 
 ## الزرار الأساسي: إطار ودهبي وده اللي اللاعب يدوس عليه في الشاشة.
 static func primary(btn: Button) -> Button:
-	btn.add_theme_stylebox_override("normal", box(Color(0.20, 0.16, 0.10, 1.0), 12, 2, COL_GOLD))
-	btn.add_theme_stylebox_override("hover", box(Color(0.26, 0.21, 0.13, 1.0), 12, 2, COL_GOLD))
-	btn.add_theme_stylebox_override("pressed", box(Color(0.16, 0.13, 0.08, 1.0), 12, 2, COL_GOLD))
-	btn.add_theme_color_override("font_color", COL_GOLD)
-	btn.add_theme_color_override("font_hover_color", COL_GOLD)
+	# زرار أساسي نعناعي بنص أبيض — زي كروت الكافيه الفاتحة
+	btn.add_theme_stylebox_override("normal", box(COL_GOLD, 12, 2, COL_GOLD_DARK))
+	btn.add_theme_stylebox_override("hover", box(Color(0.30, 0.62, 0.55, 1.0), 12, 2, COL_GOLD_DARK))
+	btn.add_theme_stylebox_override("pressed", box(COL_GOLD_DARK, 12, 2, COL_GOLD_DARK))
+	btn.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0, 1.0))
 	return btn
 
 static func icon_button(icon_path: String, text: String, min_height: int = 62) -> Button:
