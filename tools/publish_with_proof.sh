@@ -68,7 +68,7 @@ BUILD_CMD="${BUILD_CMD:-}"
 LOCAL_BUILD_REASON="${LOCAL_BUILD_REASON:-البناء محلي على صندوق التطوير؛ البناء الافتراضي بقى على GitHub Actions}"
 
 python3 - "$OUT/test-proof.json" "$TAG" "$REPO" "$APK_SHA" "$APK_SIZE" "$VNAME" "$VCODE" "$LOG_URL" "$TESTS_CMD" "$BUILD_ENV" "$BUILD_RUN" "$TESTS_COUNT" "$DIRTY_JSON" "$BUILD_CMD" "$LOCAL_BUILD_REASON" <<'PYEOF'
-import json, sys, datetime
+import json, sys, datetime, os
 (out, tag, repo, sha, size, vname, vcode, log_url, cmd,
  build_env, build_run, tests_count, dirty_json, build_cmd, local_build_reason) = sys.argv[1:16]
 proof = {
@@ -88,11 +88,16 @@ proof = {
  "dirty_files": json.loads(dirty_json),
  "ran_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }
+proof["build_cmd"] = build_cmd or "godot --headless --export-release Android (GitHub Actions android-apk)"
 if build_env == "local":
     proof["local_build"] = True
     proof["local_build_reason"] = local_build_reason
-if build_cmd:
-    proof["build_cmd"] = build_cmd
+else:
+    # إثبات مربوط بـrun حقيقي: الحارس في qahwa-releases بيتأكد من الـrun بنفسه
+    proof["run_id"] = int(build_run) if str(build_run).isdigit() else build_run
+    proof["commit_sha"] = os.environ.get("BUILD_SHA", "")
+    proof["repo"] = os.environ.get("BUILD_REPO", "AbdoAlaa2025/qahwa-build")
+    proof["workflow_name"] = os.environ.get("BUILD_WORKFLOW", "android-apk")
 if build_run:
     proof["build_run"] = str(build_run)
 json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
