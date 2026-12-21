@@ -40,8 +40,18 @@ tap_ratio() {
 	echo "tap $1,$2 -> $x,$y"
 }
 
+echo "— استنى المحاكي يخلص إقلاع"
+adb wait-for-device
+for i in $(seq 1 60); do
+	booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")
+	[ "$booted" = "1" ] && { echo "booted after $((i*5))s"; break; }
+	sleep 5
+done
+
 echo "— تنزيل الـAPK المنشور"
-curl -fsSL -o /tmp/app.apk "$URL" || { echo "FAIL: التنزيل فشل"; exit 1; }
+code=$(curl -sIL -o /dev/null -w "%{http_code}" "$URL")
+echo "HEAD $code"
+curl -fsSL --retry 5 --retry-delay 3 -o /tmp/app.apk "$URL" || { echo "FAIL: التنزيل فشل (HEAD $code)"; curl -sI "$URL" | head -5; exit 1; }
 ls -l /tmp/app.apk
 sha256sum /tmp/app.apk
 
