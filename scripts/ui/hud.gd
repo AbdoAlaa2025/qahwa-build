@@ -107,7 +107,7 @@ func _build_top_bar() -> void:
 	pct_label.text_direction = Control.TEXT_DIRECTION_LTR
 	row.add_child(pct_label)
 
-	gold_label = UITheme.label("", 30, UITheme.COL_CREAM)
+	gold_label = UITheme.label("", 34, UITheme.COL_CREAM)
 	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	gold_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -150,9 +150,10 @@ func _build_top_bar() -> void:
 	# النجوم آخر عنصر في الصف: في RTL بتبقى على أقصى شمال الشريط
 	stars = StarRatingScene.new()
 	row.add_child(stars)
-	rating_label = UITheme.label(Reviews.average_text(), 28, UITheme.COL_MUTED)
+	rating_label = UITheme.label(_rating_text(), 28, UITheme.COL_MUTED)
 	rating_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	rating_label.custom_minimum_size = Vector2(56, 0)
+	rating_label.custom_minimum_size = Vector2(190, 0)
+	rating_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	row.add_child(rating_label)
 
 
@@ -238,8 +239,15 @@ func _process(_delta: float) -> void:
 	if get_viewport().get_visible_rect().size != _nav_view:
 		_layout_nav()
 	if rating_label != null:
-		rating_label.text = Reviews.average_text()
+		rating_label.text = _rating_text()
 
+
+## «٤.٣ · ١٢ تقييم» — المتوسط لوحده بيوهم إن فيه تقييمات كتير، فبنكتب العدد جنبه
+func _rating_text() -> String:
+	var n := Reviews.count()
+	if n <= 0:
+		return Reviews.average_text()
+	return "%s · %s" % [Reviews.average_text(), L.t("reviews_count", {"value": L.num(n)})]
 
 func _layout_nav() -> void:
 	if nav_root == null or nav_buttons.is_empty():

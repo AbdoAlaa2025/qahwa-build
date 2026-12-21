@@ -20,6 +20,14 @@ var step_label: Label = null
 var bar: ProgressBar = null
 var hint_label: Label = null
 var logo: TextureRect = null
+var title_label: Label = null
+## سطر التلميح بيتحرك: نقط بتزيد وتقل، عشان اللاعب يعرف إن التطبيق شغال مش واقف
+var _hint_base := ""
+var _dots := 0
+var _dots_timer: Timer = null
+## أقل مدة تفضل فيها شاشة التحميل ظاهرة — شاشة بتلمع وتختفي مش بتقرا كتحميل
+const MIN_VISIBLE_SEC := 1.6
+var _t0 := 0
 
 var _done_weight := 0.0
 var _total_weight := 0.0
@@ -27,6 +35,7 @@ var _update_panel: UpdatePanel = null
 var _update_arrived := false
 
 func _ready() -> void:
+	_t0 = Time.get_ticks_msec()
 	for s in STEPS:
 		_total_weight += float(s["weight"])
 	_build_ui()
@@ -64,6 +73,10 @@ func _build_ui() -> void:
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	col.add_child(logo)
 
+	title_label = UITheme.label(L.t("app_title"), 34, UITheme.COL_GOLD)
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title_label)
+
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(0, 14)
 	bar.max_value = 100.0
@@ -82,6 +95,19 @@ func _build_ui() -> void:
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(hint_label)
 
+	_dots_timer = Timer.new()
+	_dots_timer.wait_time = 0.35
+	_dots_timer.autostart = true
+	_dots_timer.timeout.connect(_tick_dots)
+	add_child(_dots_timer)
+
+## نقط متحركة على سطر التلميح — حركة حقيقية، مش نسبة مكتوبة
+func _tick_dots() -> void:
+	if hint_label == null:
+		return
+	_dots = (_dots + 1) % 4
+	hint_label.text = _hint_base + ".".repeat(_dots)
+
 ## نسبة حقيقية: مجموع أوزان الخطوات اللي خلصت ÷ مجموع الأوزان
 func _ratio() -> float:
 	return clampf(_done_weight / maxf(_total_weight, 1.0), 0.0, 1.0)
@@ -90,6 +116,7 @@ func _start_step(id: String) -> void:
 	for s in STEPS:
 		if String(s["id"]) == id:
 			step_label.text = String(s["text"])
+			_hint_base = "بنتأكد من التحديث" if id == "update" else ""
 			return
 
 func _finish_step(id: String) -> void:
@@ -137,6 +164,12 @@ func _run() -> void:
 	# ٦) القائمة
 	_start_step("menu")
 	await get_tree().process_frame
+	# شاشة التحميل تفضل ظاهرة مدة معقولة — مش لمعة وتختفي
+	var shown := float(Time.get_ticks_msec() - _t0) / 1000.0
+	if shown < MIN_VISIBLE_SEC:
+		await get_tree().create_timer(MIN_VISIBLE_SEC - shown).timeout
+	if _dots_timer != null:
+		_dots_timer.stop()
 	Router.goto_main_menu()
 
 ## ملف تشخيصي (user://force_update.json) بيعرض نافذة التحديث ببيانات جاهزة —
@@ -177,7 +210,7 @@ func _check_update() -> void:
 func _on_update_found(info: Dictionary) -> void:
 	_update_arrived = true
 	step_label.text = "فيه تحديث جديد — التفاصيل تحت"
-	hint_label.text = ""
+	_hint_base = "جاري تحميل التحديث"
 	_update_panel = UpdatePanel.new()
 	_update_panel.setup_update(info)
 	add_child(_update_panel)

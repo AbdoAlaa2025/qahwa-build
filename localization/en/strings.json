@@ -286,7 +286,7 @@
     "slot_buy": "Open",
     "reviews_title": "Customer reviews",
     "reviews_average": "Cafe rating: ★ {value}",
-    "reviews_count": "Last {value} reviews",
+    "reviews_count": "{value} reviews",
     "reviews_empty": "No reviews yet - serve your first customer and they will talk.",
     "review_5_1": "Perfect, best tea in the neighbourhood.",
     "review_5_2": "Great service, I will definitely come back.",

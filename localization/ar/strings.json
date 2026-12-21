@@ -286,7 +286,7 @@
     "slot_buy": "افتحها",
     "reviews_title": "تقييم الزباين",
     "reviews_average": "تقييم القهوة: ★ {value}",
-    "reviews_count": "آخر {value} تقييم",
+    "reviews_count": "{value} تقييم",
     "reviews_empty": "لسه مفيش تقييمات. خدم أول زبون وهيبدأ يتكلم.",
     "review_5_1": "تسلم إيدك، أحلى شاي في الحتة.",
     "review_5_2": "الخدمة زي الفل، هرجع تاني أكيد.",
