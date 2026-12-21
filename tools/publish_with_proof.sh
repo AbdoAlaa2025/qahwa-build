@@ -92,6 +92,14 @@ print(open(out).read())
 PYEOF
 gh release upload "$TAG" "$OUT/test-proof.json" --repo "$REPO" --clobber
 
+echo "— مطابقة الفيد للـAPK (رقم الإصدار + البصمة)"
+MANIFEST_URL="${MANIFEST_URL:-https://raw.githubusercontent.com/$REPO/main/update_manifest.json}"
+python3 "$ROOT/tools/check_manifest_match.py" --url "$MANIFEST_URL" \
+  --version-code "$VCODE" --sha256 "$APK_SHA" --version-name "$VNAME" \
+  | tee "$OUT/manifest-check.log"
+grep -q "MANIFEST_MATCH_OK" "$OUT/manifest-check.log" || {
+  echo "مرفوض: مانيفست التحديث مش مطابق للـAPK — حدّث الفيد في نفس خطوة النشر"; exit 1; }
+
 echo "— التأكد إن اللوج عام وبمحتوى حقيقي"
 CODE=$(curl -s -o "$OUT/log-check.txt" -w "%{http_code}" -L "$LOG_URL")
 BYTES=$(stat -c%s "$OUT/log-check.txt")
