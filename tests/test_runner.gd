@@ -5,6 +5,7 @@ extends Node
 const TEST_SCRIPTS: Array[String] = [
 	"res://tests/unit/test_data.gd",
 	"res://tests/unit/test_reviews.gd",
+	"res://tests/unit/test_stars.gd",
 	"res://tests/unit/test_save_io.gd",
 	"res://tests/unit/test_day_clock.gd",
 	"res://tests/unit/test_orders_kinds.gd",

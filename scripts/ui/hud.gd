@@ -3,6 +3,8 @@ extends CanvasLayer
 ## الواجهة العلوية والسفلية داخل القهوة + إدارة كل النوافذ.
 ## In-game HUD: money, level, XP, mission ticker, action bar, toasts, panels.
 
+const StarRatingScene := preload("res://scripts/ui/star_rating.gd")
+
 var cafe: Node = null
 var root: Control = null
 var gold_label: Label = null
@@ -18,6 +20,9 @@ var table_chip_title: Label = null
 var table_chip_req: Label = null
 var clock_label: Label = null
 var clock_suffix_label: Label = null
+## نجوم التقييم في الشريط العلوي: ٥ نجوم + المتوسط — من Reviews
+var stars: Control = null
+var rating_label: Label = null
 var table_chip_buy: Button = null
 var table_chip_col: VBoxContainer = null
 var toast_label: Label = null
@@ -142,6 +147,13 @@ func _build_top_bar() -> void:
 	clock_suffix_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	clock_suffix_label.custom_minimum_size = Vector2(18, 0)
 	clock_box.add_child(clock_suffix_label)
+	# النجوم آخر عنصر في الصف: في RTL بتبقى على أقصى شمال الشريط
+	stars = StarRatingScene.new()
+	row.add_child(stars)
+	rating_label = UITheme.label(Reviews.average_text(), 28, UITheme.COL_MUTED)
+	rating_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rating_label.custom_minimum_size = Vector2(56, 0)
+	row.add_child(rating_label)
 
 
 
@@ -225,6 +237,8 @@ func _process(_delta: float) -> void:
 		return
 	if get_viewport().get_visible_rect().size != _nav_view:
 		_layout_nav()
+	if rating_label != null:
+		rating_label.text = Reviews.average_text()
 
 
 func _layout_nav() -> void:
@@ -708,8 +722,9 @@ func _fit_toast_card() -> void:
 	var cx: float = (left + right) * 0.5
 	toast_card.offset_left = cx - card_w * 0.5
 	toast_card.offset_right = cx + card_w * 0.5
-	toast_card.offset_top = view.y - 182.0
-	toast_card.offset_bottom = view.y - 110.0
+	# الكارت فوق الصينية: الصينية بتبدأ عند view.y - 218
+	toast_card.offset_top = view.y - 438.0
+	toast_card.offset_bottom = view.y - 366.0
 
 func show_toast(message: String, kind: String = "info") -> void:
 	if toast_label == null:

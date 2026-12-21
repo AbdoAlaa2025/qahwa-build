@@ -23,6 +23,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	DirAccess.make_dir_recursive_absolute("user://shots")
 	SaveManager.new_game()
+	# نجوم التقييم: تقييمات جاهزة عشان الشريط العلوي يبان فيه نجوم ملوّنة في اللقطة
+	for i in 6:
+		Reviews.add(4 if i % 3 else 5, "تمام")
 	L.set_locale("ar")
 	GameState.gold = 1350
 	GameState.level = 9
