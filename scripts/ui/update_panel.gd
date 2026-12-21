@@ -11,6 +11,10 @@ var later_button: Button = null
 var hint_label: Label = null
 var downloaded_path: String = ""
 
+func _init() -> void:
+	center_sheet = true
+	overlay_alpha = 0.88
+
 func setup_update(data: Dictionary) -> void:
 	info = data
 	title_key = "update_available"
@@ -45,14 +49,14 @@ func build_content() -> void:
 
 	action_button = UITheme.button(L.t("update_now"), 66, 23)
 	action_button.pressed.connect(_on_action)
-	content.add_child(action_button)
+	footer.add_child(action_button)
 
 	later_button = UITheme.button(L.t("update_later"), 60, 21)
 	later_button.pressed.connect(close)
-	content.add_child(later_button)
+	footer.add_child(later_button)
 
 	hint_label = UITheme.label(L.t("update_install_hint"), 17, UITheme.COL_MUTED, true)
-	content.add_child(hint_label)
+	footer.add_child(hint_label)
 
 ## أي تحديث أكبر من كده بنسأل قبله: واي فاي ولا بيانات؟ (الحجم بالبايت)
 const BIG_DOWNLOAD_BYTES := 20 * 1024 * 1024

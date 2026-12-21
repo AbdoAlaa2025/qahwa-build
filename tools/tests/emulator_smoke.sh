@@ -82,29 +82,22 @@ adb shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
 adb shell settings put system user_rotation 1 >/dev/null 2>&1
 sleep 3
 
-# نسخة قديمة (اختياري): بنركّبها ونفتحها عشان نثبت إن شاشة التحميل بتعرض التحديث من جواها
-if [ -n "${OLD_APK_URL:-}" ]; then
-	echo "— نسخة قديمة للتحديث: $OLD_APK_URL"
-	if curl -fsSL -o /tmp/old.apk "$OLD_APK_URL"; then
-		adb install -r -d /tmp/old.apk >/dev/null 2>&1 && echo "installed old apk"
-		adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$ACT" >/dev/null 2>&1
-		sleep 22
-		shot 0a_update_loading.png
-		focus
-		sleep 6
-		shot 0b_update_panel.png
-		adb shell am force-stop "$PKG" >/dev/null 2>&1
-		adb uninstall "$PKG" >/dev/null 2>&1
-		# بعد الإزالة المحاكي بيرجع للانشر — نستنى لحد ما يظهر قبل تركيب النسخة الجديدة
-		for i in $(seq 1 12); do
-			f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
-			case "$f" in *launcher*|*Launcher*|*NexusLauncher*) echo "launcher back: $f"; break ;; esac
-			adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
-			sleep 3
-		done
-	else
-		echo "تعذّر تنزيل النسخة القديمة — بنكمّل من غير اختبار التحديث"
-	fi
+# خطّاف تشخيصي: نافذة التحديث تظهر من نفس البناء ده (ملف في user://) — من غير أي downgrade
+if [ "${FORCE_UPDATE_DEMO:-}" = "1" ]; then
+	echo "— عرض نافذة التحديث بخطّاف تشخيصي"
+	adb root >/dev/null 2>&1
+	sleep 3
+	adb shell "mkdir -p /data/data/$PKG/files" >/dev/null 2>&1
+	adb shell "cat > /data/data/$PKG/files/force_update.json" <<'JSON'
+{"version_name":"0.9.9","version_code":999,"size":46398492,"apk_url":"https://example.invalid/qahwa-0.9.9.apk","sha256":"","notes_ar":"ده نص طويل قوي للتجربة: بنشوف هل النافذة بتفضل جوه الشاشة وزر «بعدين» بيفضل باين مهما طال الكلام. الشاشة الأولى بقت بتعرض التحديث من جواها، وبعدها الواجهة الرئيسية بالاسم والشكل، وبعدها تحميل الجرافيك، وبعدها اللعب. وده سطر زيادة عشان نطوّل النص أكتر ونختبر إن المحتوى بيتسكرول والأزرار ثابتة تحت. وسطر تالت كمان عشان نضمن إن النافذة مش هتكبر لحد ما الأزرار تخرج بره الكادر، وده اللي كان بيحصل قبل كده.","notes_en":"Long test notes for the update panel layout check."}
+JSON
+	adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$ACT" >/dev/null 2>&1
+	sleep 22
+	shot 0a_update_panel.png
+	focus
+	adb shell rm -f /data/data/$PKG/files/force_update.json >/dev/null 2>&1
+	adb shell am force-stop "$PKG" >/dev/null 2>&1
+	sleep 3
 fi
 
 echo "— التشغيل"

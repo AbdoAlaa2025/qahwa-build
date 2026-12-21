@@ -139,8 +139,31 @@ func _run() -> void:
 	await get_tree().process_frame
 	Router.goto_main_menu()
 
+## ملف تشخيصي (user://force_update.json) بيعرض نافذة التحديث ببيانات جاهزة —
+## للاختبار على المحاكي بس: مفيش لاعب عادي يقدر يكتب الملف ده.
+func _forced_update() -> Dictionary:
+	var path := "user://force_update.json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var txt := f.get_as_text()
+	f.close()
+	var parsed: Variant = JSON.parse_string(txt)
+	if typeof(parsed) == TYPE_DICTIONARY:
+		print("FORCED_UPDATE %s" % str(parsed))
+		return parsed
+	return {}
+
 ## فحص التحديث: بنستنى الإشارة الحقيقية، وبعد مدة انتظار شبكة معقولة نكمّل.
 func _check_update() -> void:
+	var forced := _forced_update()
+	if not forced.is_empty():
+		_on_update_found(forced)
+		while _update_panel != null and is_instance_valid(_update_panel) and _update_panel.visible:
+			await get_tree().process_frame
+		return
 	Updater.update_found.connect(_on_update_found, CONNECT_ONE_SHOT)
 	Updater.check_for_update()
 	var waited := 0.0

@@ -7,12 +7,18 @@ var title_key: String = ""
 var title_label: Label = null
 var content: VBoxContainer = null
 var scroll: ScrollContainer = null
+## تحت السكرول: أزرار اللوحة. بتفضل باينة دايمًا مهما طال المحتوى
+var footer: VBoxContainer = null
 var panel: PanelContainer = null
 var scroll_bar: VScrollBar = null
 ## تلاشي آخر منطقة السكرول: بيقول «في كلام تحت» بدل ما كارت يتقص نصّه عند الحد.
 var fade: TextureRect = null
 ## لوحة بارتفاع محتواها وبتتوسّط الشاشة (زي شاشة آخر اليوم) بدل ما تاخد الشاشة كلها
 var fit_content: bool = false
+## لوحة في نص الشاشة بعرض ثابت (مش على جنب) — للمحتوى الطويل اللي محتاج يتقرا
+var center_sheet: bool = false
+## تعتيم الخلفية: النوافذ المودالية بتحجب اللي وراها بدل ما يبان نصّه
+var overlay_alpha: float = 0.64
 var _scroll_hide: Timer = null
 
 func setup_panel(new_title_key: String) -> void:
@@ -25,7 +31,7 @@ func _ready() -> void:
 	theme = UITheme.build()
 
 	var overlay := ColorRect.new()
-	overlay.color = Color(0, 0, 0, 0.64)
+	overlay.color = Color(0, 0, 0, overlay_alpha)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
@@ -63,6 +69,24 @@ func _ready() -> void:
 		visible = false
 		return
 
+	# لوحة في النص: عرض ثابت وهوامش متساوية يمين وشمال، وارتفاع ما بين الشريط وآخر الشاشة
+	if center_sheet:
+		var view_w0: float = get_viewport_rect().size.x
+		var sheet_w0: float = clampf(view_w0 * 0.72, 760.0, 1000.0)
+		panel = PanelContainer.new()
+		panel.anchor_left = 0.5
+		panel.anchor_right = 0.5
+		panel.anchor_top = 0.0
+		panel.anchor_bottom = 1.0
+		panel.offset_left = -sheet_w0 * 0.5
+		panel.offset_right = sheet_w0 * 0.5
+		panel.offset_top = 84.0
+		panel.offset_bottom = -18.0
+		add_child(panel)
+		_build_body()
+		visible = false
+		return
+
 	# في وضع العرض النوافذ بتبقى لوحة جانبية على اليمين (جهة البداية في RTL)
 	var margin := MarginContainer.new()
 	margin.name = "Sheet"
@@ -79,7 +103,10 @@ func _ready() -> void:
 
 	panel = PanelContainer.new()
 	margin.add_child(panel)
+	_build_body()
+	visible = false
 
+func _build_body() -> void:
 	var body := UITheme.vbox(12)
 	panel.add_child(body)
 
@@ -107,6 +134,11 @@ func _ready() -> void:
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
 
+	# الأزرار بره السكرول: مهما طال النص، «حدّث الآن» و«بعدين» بيفضلوا في الكادر
+	footer = UITheme.vbox(8)
+	footer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(footer)
+
 	# الشريط مش ثابت: بيبان وقت التمرير بس، وبعد ثانية سكون بيرجع مخفي.
 	# بنخفيه بـmodulate مش بـvisible عشان مساحة الليّاوت ما تتغيّرش والكتابة العربية تفضل في مكانها.
 	scroll_bar = scroll.get_v_scroll_bar()
@@ -122,8 +154,6 @@ func _ready() -> void:
 	_scroll_hide.wait_time = 1.0
 	_scroll_hide.timeout.connect(hide_scroll_bar)
 	add_child(_scroll_hide)
-
-	visible = false
 
 ## تلاشي بلون اللوحة نفسه: شفاف من فوق ومعتم تحت، بارتفاع ٤٠ بكسل آخر السكرول.
 func _make_fade() -> void:

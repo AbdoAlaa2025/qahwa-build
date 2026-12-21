@@ -1,1 +1,1 @@
-0.8.4: the loading screen now shows the update inside it (new version, download size in MB, and a wifi question before a big download), then the main menu (name and character), then the graphics loading, then play. Also: one warm rug on open floor, and street walkers are no longer cut at the bottom edge.
+0.8.5: the update dialog is centered with equal margins, its buttons stay visible however long the notes are, the background is properly dimmed, and the download size shows in MB.

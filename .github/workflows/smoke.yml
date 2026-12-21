@@ -7,10 +7,10 @@ on:
         description: 'رابط الـAPK المنشور'
         required: true
         default: 'https://github.com/AbdoAlaa2025/qahwa-releases/releases/download/v0.8.2-vc43/qahwa-0.8.2.apk'
-      old_apk_url:
-        description: 'رابط نسخة أقدم (اختياري) — بتتركّب الأول عشان نثبت إن شاشة التحميل بتعرض التحديث'
+      force_update:
+        description: 'اعرض نافذة التحديث بخطّاف تشخيصي (true/false)'
         required: false
-        default: ''
+        default: 'true'
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
-          script: APK_URL="${{ inputs.apk_url }}" OLD_APK_URL="${{ inputs.old_apk_url }}" bash tools/tests/emulator_smoke.sh
+          script: APK_URL="${{ inputs.apk_url }}" FORCE_UPDATE_DEMO="${{ inputs.force_update }}" bash tools/tests/emulator_smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
