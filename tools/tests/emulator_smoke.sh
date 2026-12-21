@@ -62,8 +62,36 @@ adb shell am force-stop "$PKG" >/dev/null 2>&1
 adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
 adb shell pm disable-user --user 0 com.android.launcher3 >/dev/null 2>&1
 
+echo "— استنى اللانشر يبقى جاهز فعلًا (مش بس boot_completed)"
+adb shell input keyevent 82 >/dev/null 2>&1
+for i in $(seq 1 40); do
+	f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
+	case "$f" in
+		*launcher*|*Launcher*|*NexusLauncher*) echo "launcher ready: $f"; break ;;
+	esac
+	sleep 5
+done
+adb shell wm size 1280x720 >/dev/null 2>&1
+adb shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
+adb shell settings put system user_rotation 1 >/dev/null 2>&1
+sleep 3
+
 echo "— التشغيل"
 adb shell am start -W -n "$ACT" >/dev/null 2>&1
+launched=0
+for i in $(seq 1 24); do
+	f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
+	case "$f" in
+		*$PKG*) launched=1; echo "app focused: $f"; break ;;
+	esac
+	sleep 5
+done
+if [ "$launched" != "1" ]; then
+	echo "FAIL: التطبيق مش في المقدمة — $f"
+	adb logcat -d | grep -iE "godot|qahwetmasryeen" | tail -20
+	shot 0_fail.png
+	exit 1
+fi
 sleep 1.0
 shot 1_loading.png
 focus
