@@ -39,6 +39,7 @@ var more_open := false
 ## شريط كروت الأطباق الجاهزة تحت نص الشاشة: كارت يتلمس = الزبون المستني يتخدم
 var dish_strip: HBoxContainer = null
 var dish_scroll: ScrollContainer = null
+var dish_bar_bg: Panel = null
 ## آخر مقاس اتظبط عليه الشريط — لو الشاشة اتغيّرت بعده بنعيد الليّاوت
 var _nav_view := Vector2.ZERO
 
@@ -260,6 +261,15 @@ func _layout_nav() -> void:
 ## كروت الأطباق الجاهزة: كل كارت فيه صورة الطبق وعدد اللي متاح منه.
 func _build_dish_strip() -> void:
 	# شريط ملزوق تحت الشاشة (مش كارت عايم في النص): سكرول أفقي لو الكروت كتير
+	# خلفية مدوّرة تحت الكروت عشان الشريط يتقري كصينية أطباق مش كارت عايم
+	dish_bar_bg = Panel.new()
+	dish_bar_bg.name = "DishBarBg"
+	dish_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bsb2 := UITheme.box(Color(0.972, 0.949, 0.906, 0.94), 20, 2, UITheme.COL_GOLD_DARK)
+	bsb2.shadow_color = Color(0.16, 0.11, 0.07, 0.18)
+	bsb2.shadow_size = 8
+	dish_bar_bg.add_theme_stylebox_override("panel", bsb2)
+	root.add_child(dish_bar_bg)
 	dish_scroll = ScrollContainer.new()
 	dish_scroll.name = "DishScroll"
 	dish_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -312,10 +322,15 @@ func _refresh_dish_strip() -> void:
 	var left_x: float = 16.0
 	var right_x: float = view.x - (icon * 4.0 + margin * 3.0) - margin * 2.0
 	if dish_scroll != null:
-		dish_scroll.position = Vector2(left_x, view.y - bottom - bar_h)
-		dish_scroll.size = Vector2(maxf(200.0, right_x - left_x), bar_h)
+		var bar_w: float = maxf(200.0, right_x - left_x)
+		dish_scroll.position = Vector2(left_x + 10.0, view.y - bottom - bar_h + 8.0)
+		dish_scroll.size = Vector2(bar_w - 20.0, bar_h - 16.0)
 		dish_scroll.visible = shown > 0
-	dish_strip.custom_minimum_size = Vector2(0, bar_h)
+		if dish_bar_bg != null:
+			dish_bar_bg.position = Vector2(left_x, view.y - bottom - bar_h)
+			dish_bar_bg.size = Vector2(bar_w, bar_h)
+			dish_bar_bg.visible = shown > 0
+	dish_strip.custom_minimum_size = Vector2(0, bar_h - 16.0)
 	dish_strip.visible = shown > 0
 	if shown > 0:
 		# الكروت فوق أي طبقة تانية (التلميح/الفقاعات) عشان تتلمس دايمًا
@@ -474,8 +489,8 @@ func _build_toast() -> void:
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	toast_label.offset_left = 34.0
 	toast_label.offset_right = -20.0
-	toast_label.offset_top = -196
-	toast_label.offset_bottom = -104
+	toast_label.offset_top = -340
+	toast_label.offset_bottom = -248
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	toast_label.modulate = Color(1, 1, 1, 0)
