@@ -172,7 +172,7 @@ func _build_street() -> void:
 	for pt in [t_pt, r_pt, b_pt, s_pt]:
 		hole.append(ctr + (pt - ctr) * 0.965)
 	ring.polygons = [hole]
-	ring.color = Color(0.93, 0.85, 0.72, 1.0)
+	ring.color = Color(0.96, 0.92, 0.84, 1.0)
 	ring.z_index = 6
 	add_child(ring)
 	# سُمك الجزيرة: ٤٠px عشان الأرضية تبان مرتفعة عن الرصيف مش لايقة عليه
@@ -187,7 +187,7 @@ func _build_street() -> void:
 	for pt in hole:
 		hole2.append(pt + Vector2(0, lip_h))
 	lip.polygons = [hole2]
-	lip.color = Color(0.86, 0.75, 0.60, 1.0)
+	lip.color = Color(0.93, 0.87, 0.78, 1.0)
 	lip.z_index = 5
 	add_child(lip)
 	# ظل ناعم تحت السُمك على الأرض
@@ -389,7 +389,7 @@ func _add_wall_decor() -> void:
 	wire.name = "LampWire"
 	wire.points = PackedVector2Array([Vector2(lx, -134.0), Vector2(lx, -110.0)])
 	wire.width = 1.4
-	wire.default_color = Color(0.2, 0.15, 0.1, 0.9)
+	wire.default_color = Color(0.62, 0.55, 0.45, 0.9)
 	grp.add_child(wire)
 	var halo := Polygon2D.new()
 	halo.name = "LampHalo"
@@ -398,14 +398,14 @@ func _add_wall_decor() -> void:
 		var a2 := TAU * float(i) / 14.0
 		hp.append(Vector2(lx + cos(a2) * 15.0, -82.0 + sin(a2) * 15.0))
 	halo.polygon = hp
-	halo.color = Color(1.0, 0.80, 0.42, 0.22)
+	halo.color = Color(1.0, 0.86, 0.52, 0.30)
 	grp.add_child(halo)
 	var shade := Polygon2D.new()
 	shade.name = "LampShade"
 	shade.polygon = PackedVector2Array([
 		Vector2(lx - 15.0, -110.0), Vector2(lx + 15.0, -110.0),
 		Vector2(lx + 7.0, -90.0), Vector2(lx - 7.0, -90.0)])
-	shade.color = Color(0.33, 0.24, 0.14, 1.0)
+	shade.color = Color(0.87, 0.80, 0.68, 1.0)
 	grp.add_child(shade)
 	var lip := Line2D.new()
 	lip.name = "LampLip"
@@ -1243,8 +1243,8 @@ const BUBBLE_GAP := 26.0
 func _make_bubble() -> Dictionary:
 	var bg := Panel.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.10, 0.075, 0.055, 0.94)
-	sb.border_color = Color(0.965, 0.933, 0.859, 0.95)
+	sb.bg_color = Color(0.998, 0.996, 0.988, 0.98)
+	sb.border_color = Color(0.36, 0.72, 0.62, 1.0)
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(9)
 	bg.add_theme_stylebox_override("panel", sb)
@@ -1253,17 +1253,17 @@ func _make_bubble() -> Dictionary:
 	var lb := Label.new()
 	lb.add_theme_font_override("font", UITheme.font())
 	lb.add_theme_font_size_override("font_size", 18)
-	lb.add_theme_color_override("font_color", Color(1.0, 0.96, 0.88))
+	lb.add_theme_color_override("font_color", Color(0.13, 0.16, 0.15))
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lb.layout_direction = L.layout_direction()
 	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bubble_layer.add_child(lb)
 	var t1 := Polygon2D.new()
-	t1.color = Color(0.965, 0.933, 0.859, 0.95)
+	t1.color = Color(0.36, 0.72, 0.62, 1.0)
 	bubble_layer.add_child(t1)
 	var t2 := Polygon2D.new()
-	t2.color = Color(0.10, 0.075, 0.055, 0.94)
+	t2.color = Color(0.998, 0.996, 0.988, 0.98)
 	bubble_layer.add_child(t2)
 	return {"bg": bg, "lb": lb, "t1": t1, "t2": t2}
 

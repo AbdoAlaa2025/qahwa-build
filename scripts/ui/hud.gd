@@ -22,7 +22,7 @@ var table_chip_buy: Button = null
 var table_chip_col: VBoxContainer = null
 var toast_label: Label = null
 var toast_tween: Tween = null
-var toast_strip: ColorRect = null
+var toast_card: Panel = null
 var placement_bar: HBoxContainer = null
 var rotate_button: Button = null
 var remove_button: Button = null
@@ -237,23 +237,24 @@ func _sync_toast_margin() -> void:
 	toast_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	toast_label.offset_right = -20.0
 	# الشريط بياخد نفس صندوق النص بالظبط (نفس الاتجاه RTL) فمستحيل يتعدّى الرايل
-	if toast_strip != null:
-		toast_strip.offset_left = toast_label.offset_left - 22.0
-		toast_strip.offset_right = toast_label.offset_right + 12.0
+	_fit_toast_card.call_deferred()
 
 func _build_toast() -> void:
-	# شريط غامق رفيع ورا نص التنبيه عشان يتقري على أي خلفية
-	var strip := ColorRect.new()
-	toast_strip = strip
-	strip.name = "ToastStrip"
-	strip.color = Color(0.05, 0.035, 0.025, 0.62)
-	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	strip.offset_left = 0.0
-	strip.offset_right = -(RAIL_W + 24.0)
-	strip.offset_top = -188.0
-	strip.offset_bottom = -96.0
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(strip)
+	# كارت أبيض صغير على قد النص — مفيش شريط غامق بيقطع الكادر
+	var card := Panel.new()
+	toast_card = card
+	card.name = "ToastCard"
+	var csb := StyleBoxFlat.new()
+	csb.bg_color = Color(0.999, 0.997, 0.992, 0.97)
+	csb.border_color = Color(0.36, 0.72, 0.62, 1.0)
+	csb.set_border_width_all(2)
+	csb.set_corner_radius_all(14)
+	csb.shadow_color = Color(0.0, 0.0, 0.0, 0.10)
+	csb.shadow_size = 6
+	card.add_theme_stylebox_override("panel", csb)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.modulate = Color(1, 1, 1, 0)
+	root.add_child(card)
 	toast_label = UITheme.label("", 22, UITheme.COL_CREAM, true)
 	toast_label.name = "Toast"
 	# بيتوقف قبل الرايل الجانبي عشان ميتقاطعش معاه (الهامش بيتظبط في _sync_toast_margin)
@@ -445,24 +446,48 @@ func refresh_missions() -> void:
 			break
 	mission_label.text = best
 
+## الكارت بياخد عرض النص بالظبط وبيتوسّط في المساحة اللي قبل الرايل،
+## عشان النص يبقى على خلفية بيضا واضحة بدل الشريط الغامق.
+func _fit_toast_card() -> void:
+	if toast_card == null or toast_label == null:
+		return
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var left: float = toast_label.offset_left
+	var right: float = view.x + toast_label.offset_right
+	if right <= left:
+		return
+	var fs := 22
+	var tw: float = UITheme.font().get_string_size(String(toast_label.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var card_w: float = clampf(tw + 52.0, 120.0, maxf(140.0, right - left))
+	var cx: float = (left + right) * 0.5
+	toast_card.offset_left = cx - card_w * 0.5
+	toast_card.offset_right = cx + card_w * 0.5
+	toast_card.offset_top = view.y - 182.0
+	toast_card.offset_bottom = view.y - 110.0
+
 func show_toast(message: String, kind: String = "info") -> void:
 	if toast_label == null:
 		return
 	toast_label.text = message
-	var color := UITheme.COL_CREAM
-	if kind == "success":
-		color = UITheme.COL_GREEN
-	elif kind == "error":
-		color = UITheme.COL_RED
+	# النص غامق على كارت أبيض في كل الحالات — اللون في إطار الكارت مش في النص
+	var accent := Color(0.36, 0.72, 0.62, 1.0)
+	if kind == "error":
+		accent = Color(0.85, 0.36, 0.32, 1.0)
 	elif kind == "level":
-		color = UITheme.COL_GOLD
-	toast_label.add_theme_color_override("font_color", color)
+		accent = Color(0.90, 0.72, 0.30, 1.0)
+	var sb := toast_card.get_theme_stylebox("panel") as StyleBoxFlat
+	if sb != null:
+		sb.border_color = accent
+	toast_label.add_theme_color_override("font_color", Color(0.13, 0.16, 0.15))
 	toast_label.modulate = Color(1, 1, 1, 1)
+	toast_card.modulate = Color(1, 1, 1, 1)
+	_fit_toast_card()
 	if toast_tween != null and toast_tween.is_valid():
 		toast_tween.kill()
 	toast_tween = create_tween()
 	toast_tween.tween_interval(3.4)
 	toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.6)
+	toast_tween.parallel().tween_property(toast_card, "modulate:a", 0.0, 0.6)
 
 func _on_bar_button(key: String) -> void:
 	Audio.play_sfx("click")
