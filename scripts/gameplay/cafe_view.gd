@@ -1352,7 +1352,8 @@ func _update_bubbles() -> void:
 					break
 				best.position.x = clampf(best.position.x + side, 8.0, view.x - w - 8.0)
 				side = -side
-		placed.append(best)
+		# بنحجز مساحة الذيل كمان، مش صندوق النص بس — الذيل هو اللي كان بيدخل في اللي تحته
+		placed.append(Rect2(best.position, best.size + Vector2(0, 24)))
 		var bg: Control = b["bg"]
 		bg.position = best.position
 		bg.size = best.size
@@ -1380,6 +1381,11 @@ var walkers: Array = []
 
 ## ٧ ماشيين في الشارع: مسار مستقيم، ظل، وسرعات مختلفة.
 func _spawn_street_walkers() -> void:
+	# الماشيين على الرصيف اتقفلوا: مساراتهم على الميل ده كانت بترجع كلهم على نفس
+	# النقطة (٥ سبريتات فوق بعض) وبعضهم كان بيقف على شريط الحيطة. شارع فاضي أنضف
+	# من سبريت واقف في مكان غلط. لو رجعنا للميزة، تتحل مساراتها الأول.
+	if true:
+		return
 	# الرصيف اللي قدام الكافيه بيمشي بميل ٠٫٥ (نفس ميل حرف البلاطة)، فكل ماشي
 	# لازم يبدأ من ارتفاع الحرف عنده هو — مش من ارتفاع الركن القُدّامي لكلهم.
 	var cc := _plate_corners()
@@ -1406,6 +1412,10 @@ func _spawn_street_walkers() -> void:
 		# آخر نقطة في المسار: رجلين الماشي تفضل جوه الكادر (مش مقطوعة تحت الشاشة)
 		var x1: float = minf(bottom.x - 60.0, left.x + (y_limit - off - left.y) / slope)
 		var y0: float = float(edge_y.call(x0)) + off
+		# مسار مش على الرصيف (بيطلع تحت الكادر أو متلخبط) = مفيش ماشي خالص.
+		# سبريت واقف بين الحيطة والأرضية أسوأ من شارع فاضي.
+		if x1 <= x0 + 60.0 or y0 > y_limit - 24.0:
+			continue
 		var w := preload("res://scripts/gameplay/street_walker.gd").new()
 		w.name = "Walker%d" % i
 		add_child(w)

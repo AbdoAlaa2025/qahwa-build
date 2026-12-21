@@ -35,12 +35,12 @@ func _ready() -> void:
 		if n.has_method("spawn_now"):
 			spawner = n
 	if spawner != null:
-		for i in range(3):
+		for i in range(5):
 			spawner.spawn_now()
 		print("SPAWNED 3")
 	else:
 		print("NO SPAWNER")
-	await get_tree().create_timer(6.0).timeout
+	await get_tree().create_timer(14.0).timeout
 	Orders.pending = []
 	Orders.active = []
 	var o: Dictionary = Orders.offer()
@@ -61,7 +61,8 @@ func _ready() -> void:
 	var w2 := ""
 	for n in cafe.get_children():
 		if String(n.name).begins_with("Walker"):
-			w1 += "%s x=%.1f min=%.1f max=%.1f y=%.1f lim=%.1f dir=%.0f | " % [String(n.name), n.position.x, n.min_x, n.max_x, n.position.y, n._screen_limit_y(), n.dir]
+			var gp: Vector2 = n.get_global_transform_with_canvas().origin
+			w1 += "%s screen=(%.0f,%.0f) | " % [String(n.name), gp.x, gp.y]
 	await get_tree().create_timer(2.0).timeout
 	for n in cafe.get_children():
 		if String(n.name).begins_with("Walker"):
