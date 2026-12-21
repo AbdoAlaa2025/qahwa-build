@@ -30,18 +30,18 @@ var store_button: Button = null
 var cancel_button: Button = null
 var panels: Dictionary = {}
 var active_panel: PanelBase = null
-var rail_panel: PanelContainer = null
-var rail_buttons: Array[Button] = []
+var nav_root: Control = null
+var nav_buttons: Array[TextureButton] = []
+var nav_keys: Array[String] = []
+var orders_badge: Label = null
+var more_popup: PanelContainer = null
+var more_open := false
 
-const RAIL_W := 156.0
-const RAIL_TOP := 116.0
-const RAIL_BOTTOM_MARGIN := 42.0
-## أقل هامش بين آخر زرار وحافة الشاشة الآمنة (شريط الإيماءات/الزوايا المستديرة).
-const RAIL_SAFE_PAD := 28.0
-const RAIL_GAP := 8
-const RAIL_PAD := 32.0
-const RAIL_BTN_MIN := 44.0
-const RAIL_BTN_MAX := 92.0
+## شريط التنقل: ٤ أيقونات مرسومة تحت يمين، من غير أي كلام.
+## الأرقام دي على أساس ١٢٨٠×٧٢٠ وبتكبر مع ارتفاع الشاشة.
+const NAV_ICON := 90.0
+const NAV_GAP := 14.0
+const NAV_MARGIN := 22.0
 
 func setup(cafe_ref: Node) -> void:
 	cafe = cafe_ref
@@ -149,8 +149,8 @@ func _build_top_bar() -> void:
 
 	mission_label = UITheme.label("", 18, UITheme.COL_MUTED, true)
 	mission_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	mission_label.offset_left = RAIL_W + 60.0
-	mission_label.offset_right = -(RAIL_W + 40.0)
+	mission_label.offset_left = 60.0
+	mission_label.offset_right = -40.0
 	mission_label.offset_top = 90
 	mission_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	mission_label.clip_text = true
@@ -159,20 +159,129 @@ func _build_top_bar() -> void:
 	root.add_child(mission_label)
 
 func _build_bottom_bar() -> void:
-	# شريط تنقل جانبي على اليمين: مش بياكل مساحة طولية في وضع العرض
-	rail_panel = PanelContainer.new()
-	rail_panel.name = "SideRail"
-	rail_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	root.add_child(rail_panel)
-
-	var col := UITheme.vbox(RAIL_GAP)
-	rail_panel.add_child(col)
+	# شريط أيقونات تحت يمين: مفيش أزرار نص ولا رايل بياخد مساحة من الكافيه
+	nav_root = Control.new()
+	nav_root.name = "NavBar"
+	nav_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(nav_root)
 
 	var entries := [
-		{"key": "recipes", "icon": "res://assets/art/ui/icon_recipes.png", "label": "btn_recipes"},
+		{"key": "orders", "icon": "res://assets/art/ui/nav_orders.png"},
+		{"key": "recipes", "icon": "res://assets/art/ui/nav_recipes.png"},
+		{"key": "shop", "icon": "res://assets/art/ui/nav_shop.png"},
+		{"key": "more", "icon": "res://assets/art/ui/nav_more.png"},
+	]
+	for e in entries:
+		var entry: Dictionary = e
+		var b := TextureButton.new()
+		b.name = "Nav_" + String(entry["key"])
+		var path := String(entry["icon"])
+		if ResourceLoader.exists(path):
+			b.texture_normal = load(path)
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.pressed.connect(_on_nav_button.bind(String(entry["key"])))
+		nav_root.add_child(b)
+		nav_buttons.append(b)
+		nav_keys.append(String(entry["key"]))
+
+	# شارة العدد على الطلبات — فوق يمين الأيقونة (اتجاه عربي)
+	orders_badge = Label.new()
+	orders_badge.name = "OrdersBadge"
+	orders_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	orders_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	orders_badge.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	var bsb := StyleBoxFlat.new()
+	bsb.bg_color = Color(0.749, 0.29, 0.235, 1.0)
+	bsb.border_color = Color(0.988, 0.965, 0.910, 1.0)
+	bsb.set_border_width_all(3)
+	bsb.set_corner_radius_all(18)
+	bsb.content_margin_left = 0
+	bsb.content_margin_right = 0
+	bsb.content_margin_top = 0
+	bsb.content_margin_bottom = 0
+	orders_badge.add_theme_stylebox_override("normal", bsb)
+	orders_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	orders_badge.visible = false
+	nav_root.add_child(orders_badge)
+
+	_build_more_popup()
+	_layout_nav()
+	get_viewport().size_changed.connect(_layout_nav)
+
+
+## الشريط كله بيتقاس من ارتفاع الشاشة: ٩٠px على ٧٢٠، و١٢٠px على ١٠٨٠.
+## الأيقونات بتترتب من اليمين للشمال: الطلبات · الوصفات · السوق · المزيد.
+func _layout_nav() -> void:
+	if nav_root == null or nav_buttons.is_empty():
+		return
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var icon: float = clampf(roundf(view.y * (NAV_ICON / 720.0)), 64.0, 132.0)
+	var gap: float = roundf(icon * (NAV_GAP / NAV_ICON))
+	var margin: float = roundf(icon * (NAV_MARGIN / NAV_ICON))
+	var count: float = float(nav_buttons.size())
+	var total_w: float = icon * count + gap * (count - 1.0)
+	var bottom: float = _safe_bottom_inset() + margin
+	nav_root.position = Vector2(view.x - total_w - margin, view.y - icon - bottom)
+	nav_root.size = Vector2(total_w, icon)
+	for i in range(nav_buttons.size()):
+		var b: TextureButton = nav_buttons[i]
+		b.position = Vector2(total_w - icon - float(i) * (icon + gap), 0.0)
+		b.size = Vector2(icon, icon)
+		b.custom_minimum_size = Vector2(icon, icon)
+	if orders_badge != null:
+		var badge_r: float = roundf(icon * 0.19)
+		orders_badge.size = Vector2(badge_r * 2.0, badge_r * 2.0)
+		orders_badge.position = Vector2(total_w - icon * 0.14 - badge_r, -badge_r * 0.55)
+		orders_badge.add_theme_font_size_override("font_size", int(roundf(icon * 0.22)))
+		orders_badge.add_theme_stylebox_override("normal", _badge_style(badge_r))
+	# شريط وضع الأثاث مايدخلش تحت شريط الأيقونات
+	if placement_bar != null:
+		placement_bar.offset_right = -(total_w + margin * 2.0)
+	if more_popup != null and more_open:
+		_place_more_popup()
+
+
+func _badge_style(radius: float) -> StyleBoxFlat:
+	var bsb := StyleBoxFlat.new()
+	bsb.bg_color = Color(0.749, 0.29, 0.235, 1.0)
+	bsb.border_color = Color(0.988, 0.965, 0.910, 1.0)
+	bsb.set_border_width_all(3)
+	bsb.set_corner_radius_all(int(radius))
+	bsb.content_margin_left = 0
+	bsb.content_margin_right = 0
+	bsb.content_margin_top = 0
+	bsb.content_margin_bottom = 0
+	return bsb
+
+
+func _on_nav_button(key: String) -> void:
+	Audio.play_sfx("click")
+	if key == "more":
+		_toggle_more()
+		return
+	_close_more()
+	open_panel(key)
+
+
+## بانل «المزيد»: المهام والمخزون والعمال والتوسعة والإعدادات
+func _build_more_popup() -> void:
+	more_popup = PanelContainer.new()
+	more_popup.name = "MorePopup"
+	var sb := UITheme.box(UITheme.COL_PANEL, 20, 1, UITheme.COL_GOLD_DARK)
+	sb.shadow_color = Color(0.16, 0.11, 0.07, 0.34)
+	sb.shadow_size = 12
+	sb.shadow_offset = Vector2(0, 5)
+	more_popup.add_theme_stylebox_override("panel", sb)
+	more_popup.visible = false
+	more_popup.layout_direction = L.layout_direction()
+	nav_root.add_child(more_popup)
+
+	var col := UITheme.vbox(8)
+	more_popup.add_child(col)
+
+	var entries := [
 		{"key": "missions", "icon": "res://assets/art/ui/icon_missions.png", "label": "btn_missions"},
-		{"key": "orders", "icon": "res://assets/art/ui/icon_orders.png", "label": "btn_orders"},
-		{"key": "shop", "icon": "res://assets/art/ui/icon_shop.png", "label": "btn_shop"},
 		{"key": "inventory", "icon": "res://assets/art/ui/icon_inventory.png", "label": "btn_inventory"},
 		{"key": "staff", "icon": "res://assets/art/ui/icon_workers.png", "label": "btn_staff"},
 		{"key": "expansion", "icon": "res://assets/art/ui/icon_decor.png", "label": "btn_expansion"},
@@ -180,37 +289,58 @@ func _build_bottom_bar() -> void:
 	]
 	for e in entries:
 		var entry: Dictionary = e
-		var b := UITheme.icon_button(String(entry["icon"]), L.t(String(entry["label"])), 92)
-		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 15)
-		b.add_theme_constant_override("icon_max_width", 22)
+		var b := UITheme.icon_button(String(entry["icon"]), L.t(String(entry["label"])), 54)
+		b.add_theme_font_size_override("font_size", 19)
+		b.add_theme_constant_override("icon_max_width", 28)
 		b.pressed.connect(_on_bar_button.bind(String(entry["key"])))
 		col.add_child(b)
-		rail_buttons.append(b)
-
-	_layout_rail()
-	get_viewport().size_changed.connect(_layout_rail)
 
 
-## ارتفاع الرايل وزرايره بيتحسب من ارتفاع الشاشة، فكل الأزرار بتبان على ١٢٨٠×٧٢٠
-## وعلى ١٠٢٤×٦٠٠ من غير ما حاجة تتقطع.
-func _layout_rail() -> void:
-	if rail_panel == null or rail_buttons.is_empty():
+func _place_more_popup() -> void:
+	if more_popup == null or nav_buttons.is_empty():
 		return
+	more_popup.reset_size()
+	var w: float = maxf(250.0, more_popup.size.x)
+	var h: float = more_popup.size.y + 30.0
+	var more_btn: TextureButton = nav_buttons[nav_buttons.size() - 1]
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	var count: float = float(rail_buttons.size())
-	var bottom_margin: float = maxf(RAIL_BOTTOM_MARGIN, _safe_bottom_inset() + RAIL_SAFE_PAD)
-	var avail: float = maxf(0.0, view.y - RAIL_TOP - bottom_margin)
-	var per: float = floorf((avail - float(RAIL_GAP) * (count - 1.0) - RAIL_PAD) / count)
-	per = clampf(per, 40.0, RAIL_BTN_MAX)
-	var total: float = per * count + float(RAIL_GAP) * (count - 1.0) + RAIL_PAD
-	for b in rail_buttons:
-		b.custom_minimum_size = Vector2(0, per)
-	rail_panel.offset_left = 14.0
-	rail_panel.offset_right = 14.0 + RAIL_W
-	rail_panel.offset_top = RAIL_TOP
-	rail_panel.offset_bottom = RAIL_TOP + total
-	_sync_toast_margin.call_deferred()
+	var gx: float = nav_root.position.x + more_btn.position.x + more_btn.size.x - w
+	gx = clampf(gx, 12.0, maxf(12.0, view.x - w - 12.0))
+	var gy: float = nav_root.position.y + more_btn.position.y - h - 12.0
+	more_popup.size = Vector2(w, h)
+	more_popup.position = Vector2(gx - nav_root.position.x, gy - nav_root.position.y)
+
+
+func _toggle_more() -> void:
+	if more_popup == null:
+		return
+	more_open = not more_popup.visible
+	more_popup.visible = more_open
+	if more_open:
+		Audio.play_sfx("menu_open")
+		if toast_card != null:
+			toast_card.visible = false
+			toast_label.modulate.a = 0.0
+		# الارتفاع الصح بيبان بعد أول فريم للّيَاوت
+		await get_tree().process_frame
+		_place_more_popup()
+
+
+func _close_more() -> void:
+	more_open = false
+	if more_popup != null:
+		more_popup.visible = false
+
+
+## شارة عدد الطلبات المستنية
+func _refresh_orders_badge() -> void:
+	if orders_badge == null:
+		return
+	var n: int = 0
+	if Orders != null:
+		n = Orders.pending.size()
+	orders_badge.visible = n > 0
+	orders_badge.text = L.num(n) if n < 10 else "9+"
 
 
 ## الهامش السفلي الآمن: شريط الإيماءات أو الزوايا المستديرة بيتحوّل من بكسلات
@@ -227,12 +357,9 @@ func _safe_bottom_inset() -> float:
 ## عرض الرايل الحقيقي مش ثابت (بيكبر مع نص الأزرار)، فهامش سطر التلميح
 ## بيتحسب من العرض الفعلي بعد ما التخطيط يستقر.
 func _sync_toast_margin() -> void:
-	if toast_label == null or rail_panel == null:
+	if toast_label == null:
 		return
-	var w: float = rail_panel.size.x
-	if w <= 0.0:
-		w = RAIL_W
-	toast_label.offset_left = w + 48.0
+	toast_label.offset_left = 24.0
 	toast_label.clip_text = false
 	toast_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	toast_label.offset_right = -20.0
@@ -257,9 +384,9 @@ func _build_toast() -> void:
 	root.add_child(card)
 	toast_label = UITheme.label("", 22, UITheme.COL_CREAM, true)
 	toast_label.name = "Toast"
-	# بيتوقف قبل الرايل الجانبي عشان ميتقاطعش معاه (الهامش بيتظبط في _sync_toast_margin)
+	# مفيش رايل خلاص، فالتلميح بياخد العرض كله (الهامش بيتظبط في _sync_toast_margin)
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	toast_label.offset_left = RAIL_W + 34.0
+	toast_label.offset_left = 34.0
 	toast_label.offset_right = -20.0
 	toast_label.offset_top = -196
 	toast_label.offset_bottom = -104
@@ -317,49 +444,55 @@ func _connect_signals() -> void:
 
 ## كارت التربيزة الجاية: اسم الخانة، السعر، وشرط الفتح، وزرار «افتحها».
 func _build_table_chip() -> void:
+	# شريط رفيع تحت الشريط العلوي بدل الكارت الكبير: «تريزة جديدة بـ…» + الشرط + زرار الشراء
 	table_chip = PanelContainer.new()
 	table_chip.name = "TableChip"
-	# الكارت بيتحط في الناحية التانية من الرايل: الرايل يمين في العربي وشمال في الإنجليزي،
-	# ولو حطينا الكارت على نفس الناحية بيدخل تحته ويستخبى. مرساة يدوية مش preset عشان مايتقلبش.
 	table_chip.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	var rail_left := not L.is_rtl()
-	# الكارت فوق تحت الشريط: الناحية دي فاضية ومفيش زباين ولا ترابيزات تحته.
 	table_chip.anchor_top = 0.0
 	table_chip.anchor_bottom = 0.0
+	table_chip.offset_top = 96.0
+	table_chip.offset_bottom = 150.0
 	if rail_left:
 		table_chip.anchor_left = 1.0
 		table_chip.anchor_right = 1.0
-		table_chip.offset_left = -18.0 - 292.0
+		table_chip.offset_left = -18.0 - 470.0
 		table_chip.offset_right = -18.0
 	else:
 		table_chip.anchor_left = 0.0
 		table_chip.anchor_right = 0.0
 		table_chip.offset_left = 18.0
-		table_chip.offset_right = 18.0 + 292.0
-	table_chip.offset_top = 100.0
-	table_chip.offset_bottom = 262.0
-	# ظل خفيف تحت الكارت عشان مايبانش ملزوق على الحيطة
+		table_chip.offset_right = 18.0 + 470.0
 	var chip_sb := UITheme.box(UITheme.COL_PANEL, 20, 1, UITheme.COL_GOLD_DARK)
 	chip_sb.shadow_color = Color(0.16, 0.11, 0.07, 0.34)
 	chip_sb.shadow_size = 12
 	chip_sb.shadow_offset = Vector2(0, 5)
+	chip_sb.content_margin_left = 14
+	chip_sb.content_margin_right = 14
+	chip_sb.content_margin_top = 6
+	chip_sb.content_margin_bottom = 6
 	table_chip.add_theme_stylebox_override("panel", chip_sb)
 	root.add_child(table_chip)
-	var col := UITheme.vbox(6)
-	table_chip_col = col
-	table_chip.add_child(col)
-	table_chip_title = UITheme.label("", 17, UITheme.COL_CREAM, true)
+
+	var row := UITheme.hbox(10)
+	table_chip.add_child(row)
+	table_chip_title = UITheme.label("", 17, UITheme.COL_CREAM, false)
 	table_chip_title.layout_direction = L.layout_direction()
-	col.add_child(table_chip_title)
-	table_chip_req = UITheme.label("", 15, UITheme.COL_MUTED, true)
+	table_chip_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	table_chip_title.clip_text = true
+	table_chip_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	table_chip_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(table_chip_title)
+	table_chip_req = UITheme.label("", 15, UITheme.COL_MUTED, false)
 	table_chip_req.layout_direction = L.layout_direction()
-	col.add_child(table_chip_req)
-	table_chip_buy = UITheme.button(L.t("slot_buy"), 44, 18)
+	table_chip_req.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(table_chip_req)
+	table_chip_buy = UITheme.button(L.t("slot_buy"), 40, 16)
 	table_chip_buy.layout_direction = L.layout_direction()
-	# الزرار الفعّال لازم يبان فعّال: إطار دهبي زي باقي الأزرار، والمقفول بس هو اللي باهت
+	table_chip_buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UITheme.primary(table_chip_buy)
 	table_chip_buy.pressed.connect(_on_table_chip_buy)
-	col.add_child(table_chip_buy)
+	row.add_child(table_chip_buy)
 
 func _on_table_chip_buy() -> void:
 	Audio.play_sfx("click")
@@ -428,6 +561,7 @@ func refresh() -> void:
 	xp_bar.value = Progression.ratio() * 100.0
 	refresh_missions()
 	_refresh_table_chip()
+	_refresh_orders_badge()
 
 func refresh_missions() -> void:
 	if mission_label == null:
@@ -500,6 +634,7 @@ func _on_bar_button(key: String) -> void:
 	open_panel(key)
 
 func open_panel(key: String) -> PanelBase:
+	_close_more()
 	if active_panel != null and active_panel.visible:
 		active_panel.close()
 	var panel: PanelBase = panels.get(key, null)
@@ -611,8 +746,7 @@ func _fit_table_chip() -> void:
 	await get_tree().process_frame
 	if table_chip == null or table_chip_title == null:
 		return
-	var need := table_chip_title.size.y + table_chip_req.size.y + table_chip_buy.size.y + 12.0 + 20.0
-	table_chip.offset_bottom = table_chip.offset_top + clampf(need, 120.0, 260.0)
+	table_chip.offset_bottom = table_chip.offset_top + 54.0
 
 func _on_minute_changed(_minute: int) -> void:
 	if clock_label != null:

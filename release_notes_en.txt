@@ -1,1 +1,6 @@
-0.8.5: the update dialog is centered with equal margins, its buttons stay visible however long the notes are, the background is properly dimmed, and the download size shows in MB.
+0.8.6
+- New bottom-right icon bar: Orders, Recipes, Shop, More (drawn icons) replacing the 8 text buttons on the right rail; the cafe now uses the full screen.
+- Red badge with the number of pending orders on the Orders icon.
+- "More" panel: missions, inventory, staff, expansion, settings.
+- The "new table" card is now a thin strip under the top bar.
+- Update dialog: centered, visible "Later" button, size in MB, long notes scroll without pushing the buttons out.

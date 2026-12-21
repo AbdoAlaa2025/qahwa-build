@@ -71,18 +71,18 @@ func _ready() -> void:
 
 	# لوحة في النص: عرض ثابت وهوامش متساوية يمين وشمال، وارتفاع ما بين الشريط وآخر الشاشة
 	if center_sheet:
+		# توسيط مضمون: CenterContainer بيحط اللوحة في نص الشاشة بالظبط
 		var view_w0: float = get_viewport_rect().size.x
 		var sheet_w0: float = clampf(view_w0 * 0.72, 760.0, 1000.0)
+		var center := CenterContainer.new()
+		center.name = "Sheet"
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		center.offset_top = 84.0
+		center.offset_bottom = -18.0
+		add_child(center)
 		panel = PanelContainer.new()
-		panel.anchor_left = 0.5
-		panel.anchor_right = 0.5
-		panel.anchor_top = 0.0
-		panel.anchor_bottom = 1.0
-		panel.offset_left = -sheet_w0 * 0.5
-		panel.offset_right = sheet_w0 * 0.5
-		panel.offset_top = 84.0
-		panel.offset_bottom = -18.0
-		add_child(panel)
+		panel.custom_minimum_size = Vector2(sheet_w0, 0)
+		center.add_child(panel)
 		_build_body()
 		visible = false
 		return
@@ -128,6 +128,9 @@ func _build_body() -> void:
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	if center_sheet:
+		# ارتفاع ثابت للمحتوى: النص الطويل بيتسكرول جوه، واللوحة ما بتكبرش لحد ما الأزرار تخرج
+		scroll.custom_minimum_size = Vector2(0, 300)
 	body.add_child(scroll)
 
 	content = UITheme.vbox(10)
