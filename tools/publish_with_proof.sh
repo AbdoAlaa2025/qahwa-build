@@ -14,6 +14,8 @@ set +e
 "${GODOT:-/tmp/toolchain/godot/Godot_v4.8-stable_linux.x86_64}" --headless --path "$ROOT" tests/test_runner.tscn > "$OUT/tests.log" 2>&1
 RC=$?
 set -e
+# سطر النتيجة الحقيقي: بيتكتب من كود الخروج الفعلي، مش مكتوب بالإيد
+echo "rc=$RC" >> "$OUT/tests.log"
 tail -3 "$OUT/tests.log"
 [ "$RC" -eq 0 ] || { echo "مرفوض: التستات فشلت rc=$RC"; exit 1; }
 grep -q "RESULT: PASS" "$OUT/tests.log" || { echo "مرفوض: مفيش RESULT: PASS"; exit 1; }
