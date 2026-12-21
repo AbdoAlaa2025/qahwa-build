@@ -63,11 +63,16 @@ adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/n
 adb shell pm disable-user --user 0 com.android.launcher3 >/dev/null 2>&1
 
 echo "— استنى اللانشر يبقى جاهز فعلًا (مش بس boot_completed)"
+adb shell settings put global device_provisioned 1 >/dev/null 2>&1
+adb shell settings put secure user_setup_complete 1 >/dev/null 2>&1
+adb shell settings put global window_animation_scale 0 >/dev/null 2>&1
 adb shell input keyevent 82 >/dev/null 2>&1
-for i in $(seq 1 40); do
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
+for i in $(seq 1 120); do
 	f=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
 	case "$f" in
 		*launcher*|*Launcher*|*NexusLauncher*) echo "launcher ready: $f"; break ;;
+		*FallbackHome*) [ $((i % 12)) -eq 0 ] && adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1 ;;
 	esac
 	sleep 5
 done
