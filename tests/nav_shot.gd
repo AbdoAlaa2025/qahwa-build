@@ -30,6 +30,17 @@ func _ready() -> void:
 	add_child(cafe)
 	await get_tree().create_timer(1.8).timeout
 	DayClock.running = true
+	var spawner: Node = null
+	for n in cafe.get_children():
+		if n.has_method("spawn_now"):
+			spawner = n
+	if spawner != null:
+		for i in range(3):
+			spawner.spawn_now()
+		print("SPAWNED 3")
+	else:
+		print("NO SPAWNER")
+	await get_tree().create_timer(6.0).timeout
 	Orders.pending = []
 	Orders.active = []
 	var o: Dictionary = Orders.offer()

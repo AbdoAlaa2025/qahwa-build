@@ -318,9 +318,7 @@ func _toggle_more() -> void:
 	more_popup.visible = more_open
 	if more_open:
 		Audio.play_sfx("menu_open")
-		if toast_card != null:
-			toast_card.visible = false
-			toast_label.modulate.a = 0.0
+		_hide_toast()
 		# الارتفاع الصح بيبان بعد أول فريم للّيَاوت
 		await get_tree().process_frame
 		_place_more_popup()
@@ -629,12 +627,23 @@ func show_toast(message: String, kind: String = "info") -> void:
 	toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.6)
 	toast_tween.parallel().tween_property(toast_card, "modulate:a", 0.0, 0.6)
 
+## أي بانل بيفتح لازم يخبّي التلميح فعليًا، مش يسيبه باين وراه
+func _hide_toast() -> void:
+	if toast_card != null:
+		toast_card.visible = false
+	if toast_label != null:
+		toast_label.modulate.a = 0.0
+	if toast_tween != null and toast_tween.is_valid():
+		toast_tween.kill()
+
+
 func _on_bar_button(key: String) -> void:
 	Audio.play_sfx("click")
 	open_panel(key)
 
 func open_panel(key: String) -> PanelBase:
 	_close_more()
+	_hide_toast()
 	if active_panel != null and active_panel.visible:
 		active_panel.close()
 	var panel: PanelBase = panels.get(key, null)

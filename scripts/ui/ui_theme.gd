@@ -167,6 +167,13 @@ static func icon_button(icon_path: String, text: String, min_height: int = 62) -
 		b.expand_icon = false
 		b.add_theme_constant_override("icon_max_width", 34)
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# الأيقونات الأصلية مرسومة كريمي فاتح على خلفية كريمي = مش بتتقري.
+		# بنلوّنها تركوازي غامق زي باقي أيقونات اللعبة.
+		b.add_theme_color_override("icon_normal_color", COL_TEAL)
+		b.add_theme_color_override("icon_hover_color", COL_TEAL)
+		b.add_theme_color_override("icon_pressed_color", COL_TEAL)
+		b.add_theme_color_override("icon_focus_color", COL_TEAL)
+		b.add_theme_color_override("icon_disabled_color", COL_MUTED)
 	return b
 
 static func spacer(height: float) -> Control:
