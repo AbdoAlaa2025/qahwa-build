@@ -108,6 +108,16 @@ python3 "$ROOT/tools/check_manifest_match.py" --url "$MANIFEST_URL" \
 grep -q "MANIFEST_MATCH_OK" "$OUT/manifest-check.log" || {
   echo "مرفوض: مانيفست التحديث مش مطابق للـAPK — حدّث الفيد في نفس خطوة النشر"; exit 1; }
 
+echo "— التأكد إن الإصدار منشور (مش draft) والـAPK بيتنزّل من نفس اللينك اللي في الفيد"
+DRAFT="$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null || echo unknown)"
+echo "release isDraft=$DRAFT"
+[ "$DRAFT" = "false" ] || { echo "مرفوض: الإصدار لسه draft — لينك الـAPK بيرد 404 والفيد بيشاور على حاجة مش موجودة"; exit 1; }
+APK_URL="$(curl -fsSL "$MANIFEST_URL" | python3 -c "import json,sys;print(json.load(sys.stdin).get('apk_url',''))")"
+echo "apk_url=$APK_URL"
+APK_CODE="$(curl -sL -o /dev/null -r 0-1023 -w "%{http_code}" "$APK_URL")"
+echo "apk HTTP $APK_CODE"
+{ [ "$APK_CODE" = "200" ] || [ "$APK_CODE" = "206" ]; } || { echo "مرفوض: لينك الـAPK بيرد $APK_CODE"; exit 1; }
+
 echo "— التأكد إن اللوج عام وبمحتوى حقيقي"
 CODE=$(curl -s -o "$OUT/log-check.txt" -w "%{http_code}" -L "$LOG_URL")
 BYTES=$(stat -c%s "$OUT/log-check.txt")
