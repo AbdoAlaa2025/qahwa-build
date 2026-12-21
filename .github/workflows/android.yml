@@ -8,10 +8,6 @@ on:
       version_code:
         description: 'versionCode (e.g. 19)'
         required: true
-      publish:
-        description: 'انشر على qahwa-releases وحدّث الفيد (true/false)'
-        required: false
-        default: 'false'
       notify_test:
         description: 'شغل اختبار اشعار التحديث على محاكي (true/false)'
         required: false
@@ -93,60 +89,10 @@ jobs:
           APK=$(ls build/qahwa-unsigned.apk | head -1)
           echo "checking $APK"
           python3 /tmp/version_audit.py "$APK" --source-file project.godot --source-pattern "config/version_code=([0-9]+)"
-      - name: توقيع بمفتاح الإصدار (نفس المفتاح دايمًا — بصمة ثابتة)
-        env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          KS_PASSWORD: ${{ secrets.KS_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [ -z "${KEYSTORE_B64:-}" ] || [ -z "${KS_PASSWORD:-}" ]; then
-            echo "::error::مفيش KEYSTORE_B64/KS_PASSWORD في secrets الريبو — الـAPK مش هيتوقّع ومش ينفع ينشر"
-            exit 1
-          fi
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
-          echo "$KEYSTORE_B64" | base64 -d > /tmp/release.jks
-          printf '%s' "$KS_PASSWORD" > /tmp/ks.pw
-          "$BT/zipalign" -p -f 4 build/qahwa-unsigned.apk build/qahwa-aligned.apk
-          OUT="build/qahwa-${{ inputs.version_name }}.apk"
-          "$BT/apksigner" sign --ks /tmp/release.jks --ks-key-alias qahwa \
-            --ks-pass file:/tmp/ks.pw --out "$OUT" build/qahwa-aligned.apk
-          rm -f /tmp/release.jks /tmp/ks.pw
-          "$BT/apksigner" verify --print-certs "$OUT" | sed -n '1,3p'
-          CERT=$("$BT/apksigner" verify --print-certs "$OUT" | sed -n 's/.*SHA-256 digest: //p' | head -1)
-          echo "cert_sha256=$CERT"
-          if [ "$CERT" != "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a" ]; then
-            echo "::error::بصمة الشهادة اتغيرت ($CERT) — وقف، المفتاح مش هو المفتاح"
-            exit 1
-          fi
-          "$BT/aapt2" dump badging "$OUT" 2>/dev/null | grep -E "^package" | head -1
-          echo "SIGNED_APK=$OUT" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
           path: build/qahwa-unsigned.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: qahwa-signed-${{ inputs.version_name }}
-          path: build/qahwa-${{ inputs.version_name }}.apk
-      - name: نشر بإثبات + تحديث الفيد (نفس الـrun)
-        if: ${{ inputs.publish == 'true' }}
-        env:
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-          BUILD_ENV: github-actions
-          BUILD_RUN: ${{ github.run_id }}
-          BUILD_SHA: ${{ github.sha }}
-          BUILD_REPO: ${{ github.repository }}
-          BUILD_WORKFLOW: android-apk
-          GODOT: ./Godot_v4.8-stable_linux.x86_64
-        run: |
-          set -euo pipefail
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::مفيش RELEASES_TOKEN — مش هينفع أنشر"; exit 1
-          fi
-          bash tools/publish_with_proof.sh \
-            "build/qahwa-${{ inputs.version_name }}.apk" \
-            "v${{ inputs.version_name }}-vc${{ inputs.version_code }}" \
-            "${{ inputs.version_name }}" "${{ inputs.version_code }}"
 
   notify-test:
     needs: build
