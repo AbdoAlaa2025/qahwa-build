@@ -1,6 +1,4 @@
-0.8.6
-- New bottom-right icon bar: Orders, Recipes, Shop, More (drawn icons) replacing the 8 text buttons on the right rail; the cafe now uses the full screen.
-- Red badge with the number of pending orders on the Orders icon.
-- "More" panel: missions, inventory, staff, expansion, settings.
-- The "new table" card is now a thin strip under the top bar.
-- Update dialog: centered, visible "Later" button, size in MB, long notes scroll without pushing the buttons out.
+0.9.2
+- Rating average shows "5" instead of "5.0", so the number and the gold stars agree.
+- Table card wording: "ترابيزة جديدة".
+- Loading screen hint no longer repeats the step name.
