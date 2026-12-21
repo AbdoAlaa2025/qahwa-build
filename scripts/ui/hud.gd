@@ -322,7 +322,11 @@ func _refresh_dish_strip() -> void:
 	var left_x: float = 16.0
 	var right_x: float = view.x - (icon * 4.0 + margin * 3.0) - margin * 2.0
 	if dish_scroll != null:
-		var bar_w: float = maxf(200.0, right_x - left_x)
+		# عرض على قد المحتوى: حد أدنى ٣ خانات، وحد أقصى لحد شريط الأيقونات
+		var cards: int = maxi(shown, 3)
+		var want_w: float = float(cards) * 96.0 + float(cards - 1) * 10.0 + 40.0
+		var bar_w: float = clampf(want_w, 3.0 * 96.0 + 2.0 * 10.0 + 40.0, maxf(200.0, right_x - left_x))
+		left_x = right_x - bar_w
 		dish_scroll.position = Vector2(left_x + 10.0, view.y - bottom - bar_h + 8.0)
 		dish_scroll.size = Vector2(bar_w - 20.0, bar_h - 16.0)
 		dish_scroll.visible = shown > 0
@@ -489,8 +493,8 @@ func _build_toast() -> void:
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	toast_label.offset_left = 34.0
 	toast_label.offset_right = -20.0
-	toast_label.offset_top = -340
-	toast_label.offset_bottom = -248
+	toast_label.offset_top = -420
+	toast_label.offset_bottom = -328
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	toast_label.modulate = Color(1, 1, 1, 0)
