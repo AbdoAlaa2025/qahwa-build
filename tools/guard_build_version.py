@@ -48,6 +48,17 @@ def read_published() -> tuple:
         return None
 
 
+def read_published_size() -> int:
+    """حجم آخر APK منشور بالبايت — None لو الشبكة وقعت أو الرقم مش موجود."""
+    try:
+        with urllib.request.urlopen(MANIFEST_URL, timeout=20) as r:
+            m = json.loads(r.read().decode("utf-8"))
+        return int(m.get("size", 0)) or None
+    except Exception as exc:
+        print("تنبيه: مقدرتش اقرا حجم المنشور (%s) — مش هفحص الزيادة" % exc)
+        return None
+
+
 def read_apk_code(apk: str) -> int:
     """versionCode من الـAPK نفسه بـaapt2."""
     aapt = os.environ.get("AAPT2") or "/tmp/toolchain/android/build-tools/36.1.0/aapt2"
@@ -70,6 +81,8 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=None, help="versionCode اللي هينشر")
     ap.add_argument("--version", default=None, help="اسم النسخة اللي هتنشر")
     ap.add_argument("--apk", default=None, help="ملف APK مبني للفحص بعد البناء")
+    ap.add_argument("--allow-growth", default=None,
+                    help="سبب مقبول لزيادة حجم الـAPK اكتر من 5% (بدونه الفحص يفشل)")
     args = ap.parse_args()
 
     tree_name, tree_code = read_project()
@@ -94,6 +107,16 @@ def main() -> int:
         print("الـAPK  : (%d)" % code)
         if code != want_code:
             fail("رقم الـAPK (%d) مش رقم النسخة اللي هتنشر (%d)" % (code, want_code))
+        size = os.path.getsize(args.apk)
+        print("الحجم  : %d بايت" % size)
+        if not args.allow_growth:
+            pub_size = read_published_size()
+            if pub_size:
+                growth = 100.0 * (float(size) / float(pub_size) - 1.0)
+                print("المنشور: %d بايت (فرق %+.1f%%)" % (pub_size, growth))
+                if size > pub_size * 1.05:
+                    fail("الـAPK كبر %.1f%% عن المنشور (%d ← %d بايت). "
+                         "لو الزيادة مقصودة اكتب السبب في --allow-growth." % (growth, pub_size, size))
 
     print("VERSION_GUARD_OK: %s (%d)" % (want_name, want_code))
     return 0

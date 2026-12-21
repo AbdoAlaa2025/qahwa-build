@@ -22,3 +22,8 @@ android/plugin/libs/
 android/plugin/.gradle/
 *.apk
 build/
+
+# لقطات التشخيص ما تدخلش الريبو ولا الحزمة
+screenshots/
+shots/
+*.shot.png
