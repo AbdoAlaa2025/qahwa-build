@@ -98,46 +98,47 @@ if [ "$launched" != "1" ]; then
 	shot 0_fail.png
 	exit 1
 fi
-sleep 1.0
+sleep 3
 shot 1_loading.png
 focus
 
-sleep 5
+# شاشة التحميل الأولى بتاخد وقت على المحاكي (خطوات حقيقية + انتظار فيد التحديث)
+sleep 18
 shot 2_menu.png
 focus
 
 read -r SW SH < <(png_size "$OUT/2_menu.png")
 echo "screen $SW x $SH"
 
-# البروفايل: اسم + كراكتر + احفظ  (النسب من كادر ١٩٢٠×١٠٨٠ المعتمد)
-tap_ratio 0.638 0.375
-sleep 0.6
+# البروفايل: خانة الاسم + كراكتر + احفظ (النسب من كادر ١٢٨٠×٧٢٠ الفعلي)
+tap_ratio 0.742 0.496
+sleep 1.0
 adb shell input text "Test"
-sleep 0.4
-tap_ratio 0.140 0.360
-sleep 0.4
-tap_ratio 0.0625 0.370
 sleep 0.8
+tap_ratio 0.260 0.497
+sleep 0.8
+tap_ratio 0.174 0.497
+sleep 1.2
 shot 3_profile.png
 
-# «لعبة جديدة» — مكانه بيتغيّر لو فيه حفظ قديم، فبنجرّب الاتنين
+# لعبة جديدة
 before=$(md5sum "$OUT/3_profile.png" | cut -d' ' -f1)
-tap_ratio 0.500 0.710
-sleep 0.35
+tap_ratio 0.500 0.686
+sleep 0.4
 shot 4_gfx_loading.png
-sleep 1.2
+sleep 2.0
 shot 4b_after_tap.png
 after=$(md5sum "$OUT/4b_after_tap.png" | cut -d' ' -f1)
 if [ "$before" = "$after" ]; then
-	echo "لمسة أولى مجابتش نتيجة — بنجرّب المكان التاني"
+	echo "tap on new game had no effect - trying the other spot"
 	tap_ratio 0.500 0.780
-	sleep 0.35
+	sleep 0.4
 	shot 4_gfx_loading.png
-	sleep 1.2
+	sleep 2.0
 	shot 4b_after_tap.png
 fi
 
-sleep 9
+sleep 12
 shot 5_cafe.png
 focus
 
