@@ -1,0 +1,50 @@
+name: emulator-verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "لينك الـAPK المنشور نفسه (من الفيد)"
+        required: true
+      tag:
+        description: "اسم الإصدار (مثال v0.8.8-vc49)"
+        required: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: معلومات الإصدار المطلوب التحقق منه
+        run: |
+          echo "tag=${{ inputs.tag }}"
+          echo "apk_url=${{ inputs.apk_url }}"
+
+      - name: محاكي أندرويد + دوسة حقيقية + لقطات
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: aosp_atd
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            set -uo pipefail
+            mkdir -p "$PWD/shots"
+            APK_URL="${{ inputs.apk_url }}" OUT_DIR="$PWD/shots" bash tools/tests/emulator_smoke.sh 2>&1 | tee "$PWD/shots/smoke.log"
+            rc=${PIPESTATUS[0]}
+            echo "smoke_rc=$rc" | tee -a "$PWD/shots/smoke.log"
+            adb shell dumpsys package com.aladdinadv.qahwetmasryeen 2>/dev/null | grep -E "versionName|versionCode" | head -4 | tee "$PWD/shots/installed-version.txt"
+            adb logcat -d 2>/dev/null | grep -E "SERVE|gold" | tail -40 | tee "$PWD/shots/serve-log.txt"
+            exit $rc
+
+      - name: رفع اللقطات
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-shots-${{ inputs.tag }}
+          path: shots/
+          if-no-files-found: warn
