@@ -43,7 +43,7 @@ TESTS_CMD="godot --headless --path . tests/test_runner.tscn ; bash tools/tests/r
 
 echo "— الحارس + الرفع"
 TESTS_RC=0 TESTS_CMD="$TESTS_CMD" APK_PATH="$APK" \
-  bash /tmp/tools/publish_apk.sh "$APK" "$TAG" "$REPO"
+  bash "$ROOT/tools/publish_apk.sh" "$APK" "$TAG" "$REPO"
 
 echo "— رفع اللوج العام + إثبات كامل (test-proof.json، فيه اللوج والبصمة وعدد الفحوص)"
 cp "$OUT/tests-full.log" "$OUT/tests.log"
@@ -104,6 +104,13 @@ json.dump(proof, open(out, "w"), ensure_ascii=False, indent=1)
 print(open(out).read())
 PYEOF
 gh release upload "$TAG" "$OUT/test-proof.json" --repo "$REPO" --clobber
+
+echo "— تحديث الفيد في نفس الخطوة (رقم الإصدار + البصمة + الحجم + لينك الـAPK)"
+python3 "$ROOT/tools/update_manifest.py" --repo "$REPO" --tag "$TAG" \
+  --version-name "$VNAME" --version-code "$VCODE" --sha256 "$APK_SHA" --size "$APK_SIZE" \
+  | tee "$OUT/manifest-update.log"
+grep -q "MANIFEST_UPDATED_OK" "$OUT/manifest-update.log" || {
+  echo "مرفوض: الفيد ما اتحدّثش في نفس الخطوة"; exit 1; }
 
 echo "— مطابقة الفيد للـAPK (رقم الإصدار + البصمة)"
 MANIFEST_URL="${MANIFEST_URL:-https://raw.githubusercontent.com/$REPO/main/update_manifest.json}"

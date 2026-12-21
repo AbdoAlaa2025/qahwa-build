@@ -8,6 +8,10 @@ on:
       version_code:
         description: 'versionCode (e.g. 19)'
         required: true
+      publish:
+        description: 'انشر على qahwa-releases وحدّث الفيد (true/false)'
+        required: false
+        default: 'false'
       notify_test:
         description: 'شغل اختبار اشعار التحديث على محاكي (true/false)'
         required: false
@@ -124,6 +128,25 @@ jobs:
         with:
           name: qahwa-signed-${{ inputs.version_name }}
           path: build/qahwa-${{ inputs.version_name }}.apk
+      - name: نشر بإثبات + تحديث الفيد (نفس الـrun)
+        if: ${{ inputs.publish == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          BUILD_ENV: github-actions
+          BUILD_RUN: ${{ github.run_id }}
+          BUILD_SHA: ${{ github.sha }}
+          BUILD_REPO: ${{ github.repository }}
+          BUILD_WORKFLOW: android-apk
+          GODOT: ./Godot_v4.8-stable_linux.x86_64
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::مفيش RELEASES_TOKEN — مش هينفع أنشر"; exit 1
+          fi
+          bash tools/publish_with_proof.sh \
+            "build/qahwa-${{ inputs.version_name }}.apk" \
+            "v${{ inputs.version_name }}-vc${{ inputs.version_code }}" \
+            "${{ inputs.version_name }}" "${{ inputs.version_code }}"
 
   notify-test:
     needs: build
