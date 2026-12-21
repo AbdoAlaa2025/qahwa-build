@@ -70,6 +70,24 @@ func _ready() -> void:
 	print("WALKERS_T0 ", w1)
 	print("WALKERS_T2 ", w2)
 
+	var gold0: int = GameState.gold
+	var waiting: Node = null
+	for c in cafe.customers:
+		if is_instance_valid(c) and c.state == Customer.State.WAITING:
+			waiting = c
+			break
+	if waiting != null:
+		var rid2 := String(waiting.order.get("recipe_id", ""))
+		GameState.add_ready_meal(rid2, 1)
+		hud.refresh()
+		await get_tree().process_frame
+		print("STRIP visible=%s count=%d rid=%s" % [str(hud.dish_strip.visible), hud.dish_strip.get_child_count(), rid2])
+		hud._on_dish_card(rid2)
+		await get_tree().create_timer(0.6).timeout
+		print("SERVE gold_before=%d gold_after=%d state=%d" % [gold0, GameState.gold, waiting.state])
+	else:
+		print("SERVE no waiting customer")
+
 	var sizes := [Vector2i(1280, 720)]
 	for s in sizes:
 		await get_tree().create_timer(0.5).timeout

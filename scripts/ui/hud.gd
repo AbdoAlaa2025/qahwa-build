@@ -36,6 +36,10 @@ var nav_keys: Array[String] = []
 var orders_badge: Label = null
 var more_popup: PanelContainer = null
 var more_open := false
+## شريط كروت الأطباق الجاهزة تحت نص الشاشة: كارت يتلمس = الزبون المستني يتخدم
+var dish_strip: HBoxContainer = null
+## آخر مقاس اتظبط عليه الشريط — لو الشاشة اتغيّرت بعده بنعيد الليّاوت
+var _nav_view := Vector2.ZERO
 
 ## شريط التنقل: ٤ أيقونات مرسومة تحت يمين، من غير أي كلام.
 ## الأرقام دي على أساس ١٢٨٠×٧٢٠ وبتكبر مع ارتفاع الشاشة.
@@ -84,25 +88,25 @@ func _build_top_bar() -> void:
 	var row := UITheme.hbox(14)
 	box.add_child(row)
 
-	level_label = UITheme.label("", 24, UITheme.COL_GOLD)
+	level_label = UITheme.label("", 30, UITheme.COL_GOLD)
 	level_label.custom_minimum_size = Vector2(150, 0)
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(level_label)
 	# النسبة عنصرين منفصلين جنب المستوى: الترتيب من التخطيط مش من bidi — «٠٪» مش «٪٠»
-	pct_label = UITheme.label("", 24, UITheme.COL_MUTED)
+	pct_label = UITheme.label("", 28, UITheme.COL_MUTED)
 	pct_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	pct_label.custom_minimum_size = Vector2(64, 0)
 	# اتجاه LTR صريح: الرقم وبعده النسبة زي ما هما مكتوبين — مفيش قلب bidi
 	pct_label.text_direction = Control.TEXT_DIRECTION_LTR
 	row.add_child(pct_label)
 
-	gold_label = UITheme.label("", 24, UITheme.COL_CREAM)
+	gold_label = UITheme.label("", 30, UITheme.COL_CREAM)
 	gold_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	gold_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(gold_label)
 
-	gems_label = UITheme.label("", 24, UITheme.COL_TEAL)
+	gems_label = UITheme.label("", 28, UITheme.COL_TEAL)
 	gems_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	gems_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	gems_label.custom_minimum_size = Vector2(120, 0)
@@ -206,12 +210,21 @@ func _build_bottom_bar() -> void:
 	nav_root.add_child(orders_badge)
 
 	_build_more_popup()
+	_build_dish_strip()
 	_layout_nav()
 	get_viewport().size_changed.connect(_layout_nav)
 
 
 ## الشريط كله بيتقاس من ارتفاع الشاشة: ٩٠px على ٧٢٠، و١٢٠px على ١٠٨٠.
 ## الأيقونات بتترتب من اليمين للشمال: الطلبات · الوصفات · السوق · المزيد.
+func _process(_delta: float) -> void:
+	# مقاس الشاشة ممكن يستقر بعد أول ليّاوت (شريط النظام/دوران)، فبنراقبه كل فريم
+	if nav_root == null or nav_buttons.is_empty():
+		return
+	if get_viewport().get_visible_rect().size != _nav_view:
+		_layout_nav()
+
+
 func _layout_nav() -> void:
 	if nav_root == null or nav_buttons.is_empty():
 		return
@@ -224,6 +237,7 @@ func _layout_nav() -> void:
 	var bottom: float = _safe_bottom_inset() + margin
 	nav_root.position = Vector2(view.x - total_w - margin, view.y - icon - bottom)
 	nav_root.size = Vector2(total_w, icon)
+	_nav_view = view
 	for i in range(nav_buttons.size()):
 		var b: TextureButton = nav_buttons[i]
 		b.position = Vector2(total_w - icon - float(i) * (icon + gap), 0.0)
@@ -240,6 +254,66 @@ func _layout_nav() -> void:
 		placement_bar.offset_right = -(total_w + margin * 2.0)
 	if more_popup != null and more_open:
 		_place_more_popup()
+
+
+## كروت الأطباق الجاهزة: كل كارت فيه صورة الطبق وعدد اللي متاح منه.
+func _build_dish_strip() -> void:
+	dish_strip = UITheme.hbox(8)
+	dish_strip.name = "DishStrip"
+	dish_strip.alignment = BoxContainer.ALIGNMENT_CENTER
+	dish_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dish_strip)
+
+
+func _refresh_dish_strip() -> void:
+	if dish_strip == null:
+		return
+	for c in dish_strip.get_children():
+		c.queue_free()
+	var ids: Array = Data.recipes_unlocked(GameState.level)
+	var shown := 0
+	for rid in ids:
+		if shown >= 5:
+			break
+		var n: int = GameState.ready_count(String(rid))
+		if n <= 0:
+			continue
+		var path := "res://assets/art/dishes/%s.png" % String(rid)
+		if not ResourceLoader.exists(path):
+			continue
+		var card := Button.new()
+		# مساحة لمس ٩٦px (أكبر من ٤٨dp) — الكارت لازم يتلمس بإيد حقيقية
+		card.custom_minimum_size = Vector2(96, 96)
+		card.focus_mode = Control.FOCUS_NONE
+		card.icon = load(path)
+		card.expand_icon = true
+		card.add_theme_constant_override("icon_max_width", 44)
+		card.text = "×%d" % n
+		card.add_theme_font_size_override("font_size", 15)
+		var sb := UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD_DARK)
+		card.add_theme_stylebox_override("normal", sb)
+		card.pressed.connect(_on_dish_card.bind(String(rid)))
+		dish_strip.add_child(card)
+		shown += 1
+	# مكان الشريط: تحت نص الشاشة فوق شريط الأيقونات
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var w: float = maxf(0.0, dish_strip.get_combined_minimum_size().x)
+	var h: float = maxf(0.0, dish_strip.get_combined_minimum_size().y)
+	# فوق شريط التلميح عشان الاتنين مايتقاطعوش
+	dish_strip.position = Vector2((view.x - w) * 0.5, view.y - 210.0 - h)
+	dish_strip.size = Vector2(w, h)
+	dish_strip.visible = shown > 0
+	if shown > 0:
+		# الكروت فوق أي طبقة تانية (التلميح/الفقاعات) عشان تتلمس دايمًا
+		dish_strip.move_to_front()
+
+
+func _on_dish_card(recipe_id: String) -> void:
+	Audio.play_sfx("click")
+	var cv: Node = cafe
+	if cv != null and cv.has_method("serve_ready_dish"):
+		cv.serve_ready_dish(recipe_id)
+	refresh()
 
 
 func _badge_style(radius: float) -> StyleBoxFlat:
@@ -560,6 +634,7 @@ func refresh() -> void:
 	refresh_missions()
 	_refresh_table_chip()
 	_refresh_orders_badge()
+	_refresh_dish_strip()
 
 func refresh_missions() -> void:
 	if mission_label == null:

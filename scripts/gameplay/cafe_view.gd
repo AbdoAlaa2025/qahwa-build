@@ -19,7 +19,7 @@ var camera: Camera2D = null
 ## كاميرا اللاعب: سحب وتزويم — المرجع بيسيب الكادر بإيد اللاعب، مش تلقائي
 ## تجاوز الزوم من بروب/اختبار — 0 = الزوم المحسوب
 static var zoom_override := 0.0
-const CAM_COVER := 1.05
+const CAM_COVER := 1.32
 const CAM_ZOOM_MIN := 0.55
 const CAM_ZOOM_MAX := 1.9
 var _cam_home := Vector2.ZERO
@@ -1176,6 +1176,22 @@ func _auto_cook(delta: float) -> void:
 				st.start(rid3)
 				break
 
+## اللاعب بيدوس كارت الطبق: بنخدم أول زبون مستني طالب نفس الطبق.
+func serve_ready_dish(recipe_id: String) -> bool:
+	if recipe_id.is_empty():
+		return false
+	for c in customers:
+		if not is_instance_valid(c):
+			continue
+		if c.state != Customer.State.WAITING:
+			continue
+		if String(c.order.get("recipe_id", "")) != recipe_id:
+			continue
+		if c.serve_from_inventory():
+			return true
+	return false
+
+
 ## عامل التوصيل بيطلع من الكاشير للباب شايل الطلب بعد التسليم.
 func _on_order_delivered(order: Dictionary) -> void:
 	if String(order.get("kind", "")) == "takeaway":
@@ -1265,7 +1281,14 @@ func _make_bubble() -> Dictionary:
 	var t2 := Polygon2D.new()
 	t2.color = Color(0.998, 0.996, 0.988, 0.98)
 	bubble_layer.add_child(t2)
-	return {"bg": bg, "lb": lb, "t1": t1, "t2": t2}
+	# صورة الطبق جوه الفقاعة بدل النص
+	var ic := TextureRect.new()
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ic.visible = false
+	bubble_layer.add_child(ic)
+	return {"bg": bg, "lb": lb, "t1": t1, "t2": t2, "ic": ic}
 
 func _update_bubbles() -> void:
 	var canvas := get_viewport().get_canvas_transform()
@@ -1275,13 +1298,22 @@ func _update_bubbles() -> void:
 			continue
 		# الفقاعة مربوطة بكراكتر قاعد في الكادر — لو مش قاعد، متظهرش
 		var text := String(c.bubble_text) if bool(c.get("seated")) else ""
+		var dish_tex: Texture2D = null
+		var rid := String(c.order.get("recipe_id", ""))
+		if not rid.is_empty() and (c.state == Customer.State.WAITING or c.state == Customer.State.ORDERING):
+			var dp := "res://assets/art/dishes/%s.png" % rid
+			if ResourceLoader.exists(dp):
+				dish_tex = load(dp)
+				text = ""
 		var b: Dictionary = bubbles.get(c.uid, {})
-		if text.is_empty():
+		if text.is_empty() and dish_tex == null:
 			if not b.is_empty():
 				(b["bg"] as Control).visible = false
 				(b["lb"] as Control).visible = false
 				(b["t1"] as Node2D).visible = false
 				(b["t2"] as Node2D).visible = false
+				if b.has("ic"):
+					(b["ic"] as Control).visible = false
 			continue
 		if b.is_empty():
 			b = _make_bubble()
@@ -1292,6 +1324,9 @@ func _update_bubbles() -> void:
 		var tsz: Vector2 = lb.get_minimum_size()
 		var w: float = maxf(tsz.x + BUBBLE_PAD.x * 2.0, 64.0)
 		var h: float = tsz.y + BUBBLE_PAD.y * 2.0
+		if dish_tex != null:
+			w = 64.0
+			h = 64.0
 		var head: Vector2 = canvas * (c.position + Vector2(0, -118))
 		# فوق الراس الأول، ولو فيه تصادم نلفّ حواليه — مش نطوّل الذيل
 		var cands := [Vector2.ZERO, Vector2(0, -30), Vector2(0, -58), Vector2(52, -30),
@@ -1360,7 +1395,13 @@ func _update_bubbles() -> void:
 		bg.visible = true
 		lb.position = Vector2(best.position.x, best.position.y + BUBBLE_PAD.y)
 		lb.size = Vector2(w, h - BUBBLE_PAD.y * 2.0)
-		lb.visible = true
+		lb.visible = dish_tex == null
+		var ic: TextureRect = b["ic"]
+		ic.texture = dish_tex
+		ic.visible = dish_tex != null
+		if dish_tex != null:
+			ic.position = Vector2(best.position.x + 6.0, best.position.y + 6.0)
+			ic.size = Vector2(w - 12.0, h - 12.0)
 		# الذيل: قصير وعريض، من تحت الفقاعة على عمود الزبون
 		var cx: float = clampf(head.x, best.position.x + 13.0, best.position.x + w - 13.0)
 		var by: float = best.position.y + h - 2.0
