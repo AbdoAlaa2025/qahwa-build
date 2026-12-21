@@ -57,11 +57,12 @@ func _process(delta: float) -> void:
 	# الرصيف بيمشي بميل ٠٫٥ زي حرف البلاطة، فالماشي بيمشي على خط موازي للحرف
 	var lim := _screen_limit_y()
 	var y_now: float = y_anchor + slope * (position.x - x_anchor)
-	# مفيش ماشي يتقطع تحت الكادر: لو المسار هيطلّعه بره الشاشة، بيرجع من نفس النقطة
+	# مفيش ماشي يتقطع تحت الكادر: لو المسار هيطلّعه بره الشاشة، بنثبّت ارتفاعه
+	# على الحد ونقلبه يمشي في الاتجاه التاني — من غير ما نلزق مكانه (كان بيجمّده في الشارع)
 	if y_now > lim:
-		position.x = x_anchor + (lim - y_anchor) / slope
-		dir = -1.0
+		# المسار كله تحت الكادر: بنرفعه لفوق مرة واحدة بدل ما نلزق الماشي مكانه
 		y_now = lim
+		y_anchor = lim - slope * (position.x - x_anchor)
 	position.y = y_now
 	# تمايل بسيط: الجسم بيطلع وينزل ١٫٥ بكسل مع كل خطوة
 	var bob := absf(sin(phase * 6.0)) * 1.5

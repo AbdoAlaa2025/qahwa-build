@@ -56,6 +56,19 @@ func _ready() -> void:
 	hud.refresh()
 	await get_tree().create_timer(0.4).timeout
 
+	# هل الماشي على الرصيف بيتحرك فعلًا ولا واقف؟
+	var w1 := ""
+	var w2 := ""
+	for n in cafe.get_children():
+		if String(n.name).begins_with("Walker"):
+			w1 += "%s x=%.1f min=%.1f max=%.1f y=%.1f lim=%.1f dir=%.0f | " % [String(n.name), n.position.x, n.min_x, n.max_x, n.position.y, n._screen_limit_y(), n.dir]
+	await get_tree().create_timer(2.0).timeout
+	for n in cafe.get_children():
+		if String(n.name).begins_with("Walker"):
+			w2 += "%s x=%.1f " % [String(n.name), n.position.x]
+	print("WALKERS_T0 ", w1)
+	print("WALKERS_T2 ", w2)
+
 	var sizes := [Vector2i(1280, 720)]
 	for s in sizes:
 		await get_tree().create_timer(0.5).timeout
