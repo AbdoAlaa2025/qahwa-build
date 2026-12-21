@@ -92,7 +92,7 @@
     "station_queue_full": "الطابور مليان",
     "no_seats": "مفيش طاولة فاضية",
     "customer_angry": "زبون مشي زعلان",
-    "order_paid": "+{value} من زبون",
+    "order_paid": "كسبت {value} من زبون",
     "mission_complete": "خلصت مهمة: {name}",
     "level_up_title": "مستوى جديد",
     "level_up_body": "وصلت لمستوى {level}، {title}",

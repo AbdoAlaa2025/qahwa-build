@@ -723,8 +723,8 @@ func _fit_toast_card() -> void:
 	toast_card.offset_left = cx - card_w * 0.5
 	toast_card.offset_right = cx + card_w * 0.5
 	# الكارت فوق الصينية: الصينية بتبدأ عند view.y - 218
-	toast_card.offset_top = view.y - 438.0
-	toast_card.offset_bottom = view.y - 366.0
+	toast_card.offset_top = view.y - 432.0
+	toast_card.offset_bottom = view.y - 316.0
 
 func show_toast(message: String, kind: String = "info") -> void:
 	if toast_label == null:
@@ -746,7 +746,7 @@ func show_toast(message: String, kind: String = "info") -> void:
 	if toast_tween != null and toast_tween.is_valid():
 		toast_tween.kill()
 	toast_tween = create_tween()
-	toast_tween.tween_interval(3.4)
+	toast_tween.tween_interval(1.9)
 	toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.6)
 	toast_tween.parallel().tween_property(toast_card, "modulate:a", 0.0, 0.6)
 

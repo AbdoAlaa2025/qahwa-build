@@ -7,8 +7,11 @@ func _ready() -> void:
 	var cafe: Node = load("res://scenes/cafe/cafe.tscn").instantiate()
 	add_child(cafe)
 	await get_tree().create_timer(1.0).timeout
-	EventBus.notify.emit("+٦٥ ج.م من زبون", "success")
+	EventBus.notify.emit(L.t("order_paid", {"value": L.money(1020)}), "success")
 	await get_tree().create_timer(0.3).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://shots/toast.png")
+	print("SHOT toast")
 	var lbl: Control = get_tree().root.find_child("Toast", true, false)
 	print("VIEW ", get_viewport().get_visible_rect())
 	if lbl == null:
