@@ -19,12 +19,31 @@ python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --a
 # + إن شهادة التوقيع ما اتغيرتش عن آخر نشر لنفس الحزمة (ده اللي بيكسر التحديث).
 echo "— حارس النشر المشترك"
 GUARD=/tmp/publish-guard.sh
+# raw بيسيرف نسخة قديمة دقايق بعد أي كوميت — لو النسخة القديمة (مفيهاش GUARD ENV)
+# بنجيب الملف من الـAPI مباشرة
 curl -fsSL https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/tools/publish-guard.sh -o "$GUARD" \
   || { echo "مرفوض: مش قادر أنزّل حارس النشر المشترك"; exit 4; }
+if ! grep -q "GUARD ENV" "$GUARD"; then
+  curl -fsSL https://api.github.com/repos/AbdoAlaa2025/release-registry/contents/tools/publish-guard.sh \
+    | python3 -c "import json,sys,base64;sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)['content']))" > "$GUARD"
+fi
 chmod +x "$GUARD"
-"$GUARD" --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
-  --sha256 "$(sha256sum "$APK" | cut -d' ' -f1)" --size "$(stat -c%s "$APK")" \
-  || { echo "مرفوض: حارس النشر المشترك رفض الـAPK"; exit 4; }
+# مسار أدوات البناء عندنا معروف — بنمرّره بدل ما الحارس يدوّر
+[ -d /tmp/toolchain/android/build-tools/36.1.0 ] && export ANDROID_BUILD_TOOLS_DIR=/tmp/toolchain/android/build-tools/36.1.0
+guard_run() {
+  set +e
+  "$GUARD" "$@"
+  local rc=$?
+  set -e
+  # 0 عدّى · 1 رفض حقيقي · 2 استخدام غلط · 3 مشكلة بيئة (مش عيب في الـAPK)
+  case "$rc" in
+    0) return 0 ;;
+    3) echo "مرفوض: مشكلة بيئة في الحارس (GUARD ENV) — مش عيب في الـAPK، صلّح الـSDK/الأدوات"; exit 5 ;;
+    *) echo "مرفوض: حارس النشر المشترك رفض الـAPK (exit=$rc)"; exit 4 ;;
+  esac
+}
+guard_run --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
+  --sha256 "$(sha256sum "$APK" | cut -d' ' -f1)" --size "$(stat -c%s "$APK")"
 
 echo "— التستات (Godot headless)"
 set +e
@@ -157,9 +176,8 @@ grep -q "MANIFEST_MATCH_OK" "$OUT/manifest-check.log" || {
 # نفس الحارس المشترك، بس المرة دي مقابل الفيد المنشور — بيتأكد إن اللي على الموقع
 # هو اللي اتبنى بالحرف، وإن الشهادة لسه هي هي.
 echo "— حارس النشر المشترك مقابل الفيد"
-"$GUARD" --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
-  --version-json "$MANIFEST_URL" \
-  || { echo "مرفوض: الفيد المنشور مش مطابق للـAPK أو الشهادة اتغيرت"; exit 4; }
+guard_run --apk "$APK" --version-code "$VCODE" --version-name "$VNAME" \
+  --version-json "$MANIFEST_URL"
 
 echo "— التأكد إن الإصدار منشور (مش draft) والـAPK بيتنزّل من نفس اللينك اللي في الفيد"
 DRAFT="$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null || echo unknown)"
