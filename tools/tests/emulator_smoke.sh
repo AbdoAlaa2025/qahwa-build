@@ -165,9 +165,8 @@ shot 7a_before_serve.png
 tap_ratio 0.500 0.655
 sleep 1.2
 shot 7b_after_serve.png
-tap_ratio 0.470 0.655
-sleep 1.2
-shot 7c_after_serve2.png
+sleep 10
+shot 7c_after_paid.png
 
 # نفس البناء المنشور على مقاس تاني: 1600×720 (الشمال واليمين بيوسّعوا، والـHUD ثابت)
 adb shell wm size 1600x720 >/dev/null 2>&1

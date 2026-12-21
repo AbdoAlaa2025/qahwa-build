@@ -38,6 +38,7 @@ var more_popup: PanelContainer = null
 var more_open := false
 ## شريط كروت الأطباق الجاهزة تحت نص الشاشة: كارت يتلمس = الزبون المستني يتخدم
 var dish_strip: HBoxContainer = null
+var dish_scroll: ScrollContainer = null
 ## آخر مقاس اتظبط عليه الشريط — لو الشاشة اتغيّرت بعده بنعيد الليّاوت
 var _nav_view := Vector2.ZERO
 
@@ -258,11 +259,18 @@ func _layout_nav() -> void:
 
 ## كروت الأطباق الجاهزة: كل كارت فيه صورة الطبق وعدد اللي متاح منه.
 func _build_dish_strip() -> void:
-	dish_strip = UITheme.hbox(8)
+	# شريط ملزوق تحت الشاشة (مش كارت عايم في النص): سكرول أفقي لو الكروت كتير
+	dish_scroll = ScrollContainer.new()
+	dish_scroll.name = "DishScroll"
+	dish_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	dish_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	dish_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+	root.add_child(dish_scroll)
+	dish_strip = UITheme.hbox(10)
 	dish_strip.name = "DishStrip"
-	dish_strip.alignment = BoxContainer.ALIGNMENT_CENTER
+	dish_strip.alignment = BoxContainer.ALIGNMENT_END
 	dish_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(dish_strip)
+	dish_scroll.add_child(dish_strip)
 
 
 func _refresh_dish_strip() -> void:
@@ -295,13 +303,19 @@ func _refresh_dish_strip() -> void:
 		card.pressed.connect(_on_dish_card.bind(String(rid)))
 		dish_strip.add_child(card)
 		shown += 1
-	# مكان الشريط: تحت نص الشاشة فوق شريط الأيقونات
+	# الشريط ملزوق تحت: من الحافة الشمال لحد شريط الأيقونات، وارتفاعه على قد الكارت
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	var w: float = maxf(0.0, dish_strip.get_combined_minimum_size().x)
-	var h: float = maxf(0.0, dish_strip.get_combined_minimum_size().y)
-	# فوق شريط التلميح عشان الاتنين مايتقاطعوش
-	dish_strip.position = Vector2((view.x - w) * 0.5, view.y - 210.0 - h)
-	dish_strip.size = Vector2(w, h)
+	var icon: float = clampf(roundf(view.y * (NAV_ICON / 720.0)), 64.0, 132.0)
+	var margin: float = roundf(icon * (NAV_MARGIN / NAV_ICON))
+	var bar_h: float = 96.0
+	var bottom: float = _safe_bottom_inset() + margin + icon + 10.0
+	var left_x: float = 16.0
+	var right_x: float = view.x - (icon * 4.0 + margin * 3.0) - margin * 2.0
+	if dish_scroll != null:
+		dish_scroll.position = Vector2(left_x, view.y - bottom - bar_h)
+		dish_scroll.size = Vector2(maxf(200.0, right_x - left_x), bar_h)
+		dish_scroll.visible = shown > 0
+	dish_strip.custom_minimum_size = Vector2(0, bar_h)
 	dish_strip.visible = shown > 0
 	if shown > 0:
 		# الكروت فوق أي طبقة تانية (التلميح/الفقاعات) عشان تتلمس دايمًا
