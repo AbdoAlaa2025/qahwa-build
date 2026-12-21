@@ -64,6 +64,9 @@ adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/n
 adb shell pm disable-user --user 0 com.android.launcher3 >/dev/null 2>&1
 
 echo "— استنى اللانشر يبقى جاهز فعلًا (مش بس boot_completed)"
+# دايالوجات «التطبيق مش بيستجيب» بتاخد الفوكس وتاكل الدوسات — تتقفل من الأصل
+adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
+adb shell settings put global anr_show_background 0 >/dev/null 2>&1
 adb shell settings put global device_provisioned 1 >/dev/null 2>&1
 adb shell settings put secure user_setup_complete 1 >/dev/null 2>&1
 adb shell settings put global window_animation_scale 0 >/dev/null 2>&1
