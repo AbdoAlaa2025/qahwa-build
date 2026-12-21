@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# اختبار دخان على محاكي أندرويد: بينزّل الـAPK المنشور، يركّبه، يفتحه، وبيوصل للكافيه.
+# بيسيب ٤ لقطات في /tmp/smoke-shots: لودينج أولى · قائمة · لودينج جرافيك · كافيه.
+set -uo pipefail
+
+URL="${APK_URL:?APK_URL مطلوب}"
+PKG="com.aladdinadv.qahwetmasryeen"
+ACT="$PKG/com.godot.game.GodotApp"
+OUT="${OUT_DIR:-/tmp/smoke-shots}"
+mkdir -p "$OUT"
+
+png_size() {
+	python3 - "$1" <<'PY'
+import struct, sys
+d = open(sys.argv[1], 'rb').read(33)
+w, h = struct.unpack('>II', d[16:24])
+print(w, h)
+PY
+}
+
+shot() {
+	local name="$1"
+	adb exec-out screencap -p > "$OUT/$name" 2>/dev/null
+	local md5
+	md5=$(md5sum "$OUT/$name" | cut -d' ' -f1)
+	local size
+	size=$(stat -c%s "$OUT/$name")
+	echo "SHOT $name md5=$md5 bytes=$size"
+}
+
+focus() {
+	adb shell dumpsys window 2>/dev/null | grep -m1 "mCurrentFocus" || echo "focus: ?"
+}
+
+tap_ratio() {
+	local x y
+	x=$(python3 -c "print(int(float('$1') * $SW))")
+	y=$(python3 -c "print(int(float('$2') * $SH))")
+	adb shell input tap "$x" "$y"
+	echo "tap $1,$2 -> $x,$y"
+}
+
+echo "— تنزيل الـAPK المنشور"
+curl -fsSL -o /tmp/app.apk "$URL" || { echo "FAIL: التنزيل فشل"; exit 1; }
+ls -l /tmp/app.apk
+sha256sum /tmp/app.apk
+
+echo "— التركيب"
+adb install -r -g /tmp/app.apk || { echo "FAIL: التركيب فشل"; exit 1; }
+adb shell am force-stop "$PKG" >/dev/null 2>&1
+# اللانشر بيعمل ANR وياكل اللمس على المحاكي البطيء
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+adb shell pm disable-user --user 0 com.android.launcher3 >/dev/null 2>&1
+
+echo "— التشغيل"
+adb shell am start -W -n "$ACT" >/dev/null 2>&1
+sleep 1.0
+shot 1_loading.png
+focus
+
+sleep 5
+shot 2_menu.png
+focus
+
+read -r SW SH < <(png_size "$OUT/2_menu.png")
+echo "screen $SW x $SH"
+
+# البروفايل: اسم + كراكتر + احفظ  (النسب من كادر ١٩٢٠×١٠٨٠ المعتمد)
+tap_ratio 0.638 0.375
+sleep 0.6
+adb shell input text "Test"
+sleep 0.4
+tap_ratio 0.140 0.360
+sleep 0.4
+tap_ratio 0.0625 0.370
+sleep 0.8
+shot 3_profile.png
+
+# «لعبة جديدة» — مكانه بيتغيّر لو فيه حفظ قديم، فبنجرّب الاتنين
+before=$(md5sum "$OUT/3_profile.png" | cut -d' ' -f1)
+tap_ratio 0.500 0.710
+sleep 0.35
+shot 4_gfx_loading.png
+sleep 1.2
+shot 4b_after_tap.png
+after=$(md5sum "$OUT/4b_after_tap.png" | cut -d' ' -f1)
+if [ "$before" = "$after" ]; then
+	echo "لمسة أولى مجابتش نتيجة — بنجرّب المكان التاني"
+	tap_ratio 0.500 0.780
+	sleep 0.35
+	shot 4_gfx_loading.png
+	sleep 1.2
+	shot 4b_after_tap.png
+fi
+
+sleep 9
+shot 5_cafe.png
+focus
+
+echo "— ملخص"
+for f in "$OUT"/*.png; do
+	echo "$(basename "$f") $(md5sum "$f" | cut -d' ' -f1) $(stat -c%s "$f")"
+done
+uniq_count=$(md5sum "$OUT"/*.png | cut -d' ' -f1 | sort -u | wc -l)
+total=$(ls "$OUT"/*.png | wc -l)
+echo "لقطات مختلفة: $uniq_count من $total"
+if [ "$uniq_count" -lt 3 ]; then
+	echo "FAIL: اللقطات متطابقة — الدوسات مش واصلة"
+	exit 1
+fi
+echo "SMOKE_OK"

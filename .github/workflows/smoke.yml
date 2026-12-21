@@ -1,0 +1,35 @@
+name: smoke-emulator
+# اختبار دخان: الـAPK المنشور نفسه يتركّب على محاكي، يتفتح، ويوصل للكافيه.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'رابط الـAPK المنشور'
+        required: true
+        default: 'https://github.com/AbdoAlaa2025/qahwa-releases/releases/download/v0.8.2-vc43/qahwa-0.8.2.apk'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: emulator smoke (install + launch + 4 shots)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
+          script: APK_URL="${{ inputs.apk_url }}" bash tools/tests/emulator_smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-shots
+          path: /tmp/smoke-shots/*.png
+          if-no-files-found: warn
