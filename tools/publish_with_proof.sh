@@ -17,6 +17,13 @@ python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --a
 
 # الحارس المشترك من release-registry: أرقام الـAPK + البصمة + الحجم + التوقيع
 # + إن شهادة التوقيع ما اتغيرتش عن آخر نشر لنفس الحزمة (ده اللي بيكسر التحديث).
+# نسخة الفيد قبل النشر: لو الحارس رفض بعد ما نشرنا، بنرجّع الفيد عليها
+# عشان الفيد عمره ما يعلن نسخة لينكها 404
+MANIFEST_URL="${MANIFEST_URL:-https://raw.githubusercontent.com/$REPO/main/update_manifest.json}"
+PREV_MANIFEST="$(curl -fsSL "$MANIFEST_URL" 2>/dev/null || true)"
+[ -n "$PREV_MANIFEST" ] || { echo "مرفوض: مش قادر أقرا الفيد الحالي قبل النشر"; exit 1; }
+echo "— نسخة الفيد الحالية محفوظة (${#PREV_MANIFEST} حرف)"
+
 echo "— حارس النشر المشترك"
 GUARD=/tmp/publish-guard.sh
 # نجيب آخر كوميت للملف بالظبط وبنحمّل منه (?ref=<sha>) — الـcontents على main
@@ -226,4 +233,25 @@ BYTES=$(stat -c%s "$OUT/log-check.txt")
 echo "log HTTP $CODE, $BYTES bytes"
 [ "$CODE" = "200" ] || { echo "مرفوض: اللوج مش منشور"; exit 1; }
 grep -q "SUMMARY" "$OUT/log-check.txt" || { echo "مرفوض: اللوج اللي رجع مش لوج تستات"; exit 1; }
+# فحص بعد النشر بفترة: لو الحارس رفض الإصدار ورجّعه draft، الفيد بيرجع لآخر نسخة سليمة
+echo "— فحص بعد النشر (${POST_PUBLISH_WAIT:-30} ثانية): الإصدار لسه منشور؟"
+sleep "${POST_PUBLISH_WAIT:-30}"
+DRAFT2="$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq '.isDraft' 2>/dev/null || echo unknown)"
+echo "release isDraft=$DRAFT2 (بعد النشر)"
+if [ "$DRAFT2" != "false" ]; then
+  echo "SIGNING_GUARD_REFUSED: الحارس رجّع الإصدار draft بعد النشر — برجّع الفيد لآخر نسخة سليمة"
+  gh run list --repo "$REPO" --workflow signing-guard.yml --limit 1 --json databaseId,conclusion \
+    --jq '.[0] | "signing-guard run=\(.databaseId) conclusion=\(.conclusion)"' 2>/dev/null || true
+  PREV_SHA="$(gh api "repos/$REPO/contents/update_manifest.json" --jq '.sha' 2>/dev/null || true)"
+  if [ -n "$PREV_SHA" ]; then
+    printf '%s' "$PREV_MANIFEST" | base64 -w0 > "$OUT/prev.b64"
+    gh api --method PUT "repos/$REPO/contents/update_manifest.json" \
+      -f message="rollback: $TAG رجع draft — الفيد بيرجع لآخر نسخة سليمة" \
+      -f content="$(cat "$OUT/prev.b64")" -f sha="$PREV_SHA" >/dev/null \
+      && echo "FEED_ROLLED_BACK: الفيد رجع لنسخة ما قبل $TAG"
+  fi
+  exit 6
+fi
+echo "POST_PUBLISH_OK: الإصدار لسه منشور والفيد بيشاور عليه"
+
 echo "تم: $TAG · sha=$APK_SHA · log=$LOG_URL"
