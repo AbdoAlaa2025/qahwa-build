@@ -32,24 +32,17 @@ jobs:
       - name: محاكي أندرويد + دوسة حقيقية + لقطات
         uses: reactivecircus/android-emulator-runner@v2
         with:
+          # ⚠️ متغيّرش target: الـAPK بيتصدّر arm64-v8a بس.
+          # google_apis فيها طبقة ترجمة ARM فبتثبّت الـAPK الحقيقي على مضيف x86_64.
+          # aosp_atd مجرّدة من الطبقة دي → INSTALL_FAILED_NO_MATCHING_ABIS (اتجرب 2026-12-21).
           api-level: 34
-          target: aosp_atd
+          target: google_apis
           arch: x86_64
           disable-animations: true
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            set -uo pipefail
-            mkdir -p "$PWD/shots"
-            APK_URL="${{ inputs.apk_url }}" OUT_DIR="$PWD/shots" bash tools/tests/emulator_smoke.sh 2>&1 | tee "$PWD/shots/smoke.log"
-            rc=${PIPESTATUS[0]}
-            echo "smoke_rc=$rc" | tee -a "$PWD/shots/smoke.log"
-            adb shell dumpsys package com.aladdinadv.qahwetmasryeen 2>/dev/null | grep -E "versionName|versionCode" | head -4 | tee "$PWD/shots/installed-version.txt"
-            adb logcat -d 2>/dev/null | grep -E "SERVE|gold" | tail -40 | tee "$PWD/shots/serve-log.txt"
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$PWD/shots/ui.xml" >/dev/null 2>&1 || echo "ui.xml: FAIL"
-            adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee "$PWD/shots/focus.txt"
-            exit $rc
-
+            bash .github/scripts/emulator_verify.sh "${{ inputs.apk_url }}"
       - name: رفع اللقطات
         if: always()
         uses: actions/upload-artifact@v4

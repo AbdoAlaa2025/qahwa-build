@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# التحقق على المحاكي من الـAPK المنشور نفسه.
+# الدليل مش كلمة success: versionCode من الجهاز + ui.xml + focus + serve-log + اللقطات.
+set -uo pipefail
+APK_URL="${1:?apk_url مطلوب}"
+PKG="com.aladdinadv.qahwetmasryeen"
+SHOTS="$PWD/shots"
+mkdir -p "$SHOTS"
+
+APK_URL="$APK_URL" OUT_DIR="$SHOTS" bash tools/tests/emulator_smoke.sh 2>&1 | tee "$SHOTS/smoke.log"
+rc=${PIPESTATUS[0]}
+echo "smoke_rc=$rc" | tee -a "$SHOTS/smoke.log"
+
+echo "— اللي متثبت على الجهاز فعلاً"
+adb shell dumpsys package "$PKG" 2>/dev/null | grep -E "versionName|versionCode" | head -4 | tee "$SHOTS/installed-version.txt"
+adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tee "$SHOTS/focus.txt"
+adb logcat -d 2>/dev/null | grep -E "SERVE|gold" | tail -40 | tee "$SHOTS/serve-log.txt"
+
+exit "$rc"

@@ -162,9 +162,11 @@ focus
 
 # بند أول ٦٠ ثانية: كارت الطبق على الشريط تحت نص الشاشة — بنلمسه بإيد حقيقية
 shot 7a_before_serve.png
+adb shell uiautomator dump /sdcard/ui_before.xml >/dev/null 2>&1 && adb pull /sdcard/ui_before.xml "$OUT/ui_before.xml" >/dev/null 2>&1 || echo "ui_before: FAIL"
 tap_ratio 0.500 0.655
 sleep 1.2
 shot 7b_after_serve.png
+adb shell uiautomator dump /sdcard/ui_after.xml >/dev/null 2>&1 && adb pull /sdcard/ui_after.xml "$OUT/ui_after.xml" >/dev/null 2>&1 || echo "ui_after: FAIL"
 sleep 10
 shot 7c_after_paid.png
 
