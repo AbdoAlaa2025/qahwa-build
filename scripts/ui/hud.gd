@@ -386,22 +386,21 @@ func _refresh_table_chip() -> void:
 		table_chip_req.text = L.t("slot_need_level", {"value": L.num(need_level)})
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
 		table_chip_buy.disabled = true
-		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_MUTED)
+		table_chip_buy.modulate = Color(1, 1, 1, 0.60)
 	elif not Economy.can_afford(price):
 		table_chip_req.text = L.t("slot_need_gold", {"price": L.money(price)})
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
 		table_chip_buy.disabled = true
-		table_chip_buy.add_theme_color_override("font_color", UITheme.COL_MUTED)
+		table_chip_buy.modulate = Color(1, 1, 1, 0.60)
 	else:
 		table_chip_req.text = L.t("slot_ready")
 		table_chip_req.add_theme_color_override("font_color", UITheme.COL_GREEN)
 		table_chip_buy.disabled = false
-		# النص دهبي صريح، مش رمادي: الزرار الفعّال يبان زي «اشتري» بالظبط
-		# نص أفتح من الإطار بدرجة عشان الزرار ما يتقريش كجزء من الإطار
-		var light_gold := Color(0.99, 0.90, 0.68)
-		table_chip_buy.add_theme_color_override("font_color", light_gold)
-		table_chip_buy.add_theme_color_override("font_hover_color", light_gold)
-		table_chip_buy.add_theme_color_override("font_pressed_color", light_gold)
+		# نص أبيض صريح على النعناعي — نفس قاعدة كل زرار أساسي في اللعبة
+		table_chip_buy.modulate = Color(1, 1, 1, 1)
+		table_chip_buy.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+		table_chip_buy.add_theme_color_override("font_hover_color", Color(1, 1, 1, 1))
+		table_chip_buy.add_theme_color_override("font_pressed_color", Color(1, 1, 1, 1))
 	# الارتفاع بيتحسب من المحتوى الفعلي بعد الليّاوت (مش رقم ثابت) — العنوان بيلفّ
 	# سطرين أحيانًا، والثابت كان بيقصّه من فوق
 	_fit_table_chip()

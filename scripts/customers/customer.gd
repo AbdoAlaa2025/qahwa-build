@@ -187,6 +187,9 @@ func _set_state(new_state: int) -> void:
 	if state == State.PAYING or state == State.LEAVING:
 		_hide_dish()
 	match state:
+		State.ENTERING, State.SEARCHING, State.APPROACH:
+			# ماشي في الشارع أو بيدوّر على كرسي: مفيش فقاعة معلّقة على الحيطة
+			bubble_text = ""
 		State.SEATED:
 			bubble_text = ""
 		State.ORDERING:

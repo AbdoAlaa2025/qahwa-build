@@ -1273,7 +1273,8 @@ func _update_bubbles() -> void:
 	for c in customers:
 		if not is_instance_valid(c):
 			continue
-		var text := String(c.bubble_text)
+		# الفقاعة مربوطة بكراكتر قاعد في الكادر — لو مش قاعد، متظهرش
+		var text := String(c.bubble_text) if bool(c.get("seated")) else ""
 		var b: Dictionary = bubbles.get(c.uid, {})
 		if text.is_empty():
 			if not b.is_empty():
@@ -1291,7 +1292,7 @@ func _update_bubbles() -> void:
 		var tsz: Vector2 = lb.get_minimum_size()
 		var w: float = maxf(tsz.x + BUBBLE_PAD.x * 2.0, 64.0)
 		var h: float = tsz.y + BUBBLE_PAD.y * 2.0
-		var head: Vector2 = canvas * (c.position + Vector2(0, -128))
+		var head: Vector2 = canvas * (c.position + Vector2(0, -118))
 		# فوق الراس الأول، ولو فيه تصادم نلفّ حواليه — مش نطوّل الذيل
 		var cands := [Vector2.ZERO, Vector2(0, -30), Vector2(0, -58), Vector2(52, -30),
 			Vector2(-52, -30), Vector2(0, -86), Vector2(96, -30), Vector2(-96, -30)]
@@ -1314,6 +1315,15 @@ func _update_bubbles() -> void:
 		var view: Vector2 = get_viewport().get_visible_rect().size
 		best.position.x = clampf(best.position.x, 8.0, view.x - w - 8.0)
 		best.position.y = maxf(best.position.y, 82.0)
+		# لو الراس قريبة من فوق ومفيش مكان فوقها: الفقاعة تتحط جنب الراس
+		# على نفس مستواها — مش تطفو بعيد على الحيطة وتبان من غير صاحبها
+		if head.y - BUBBLE_GAP - h < 82.0:
+			best.position.y = clampf(head.y - h - 4.0, 82.0, maxf(84.0, view.y - h - 10.0))
+			# الفقاعة تبقى ملزوقة في الراس: الحرف القريب منها على ١٤ بكسل منه
+			var sx: float = head.x + 14.0
+			if sx + w > view.x - 10.0:
+				sx = head.x - 14.0 - w
+			best.position.x = clampf(sx, 8.0, view.x - w - 8.0)
 		# ممنوع فقاعتين على نفس البكسل: ندفع لأعلى لحد ما تبقى فاضية
 		var guard := 0
 		while guard < 16:

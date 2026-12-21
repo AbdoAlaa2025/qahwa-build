@@ -151,8 +151,13 @@ static func primary(btn: Button) -> Button:
 	btn.add_theme_stylebox_override("normal", box(COL_GOLD, 12, 2, COL_GOLD_DARK))
 	btn.add_theme_stylebox_override("hover", box(Color(0.30, 0.62, 0.55, 1.0), 12, 2, COL_GOLD_DARK))
 	btn.add_theme_stylebox_override("pressed", box(COL_GOLD_DARK, 12, 2, COL_GOLD_DARK))
+	btn.add_theme_stylebox_override("disabled", box(Color(0.78, 0.80, 0.78, 1.0), 12, 2, Color(0.70, 0.72, 0.70, 1.0)))
+	# نص الزرار الأساسي أبيض صريح على النعناعي — مش دهبي ولا نعناعي فاتح
 	btn.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 	btn.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0, 1.0))
+	btn.add_theme_color_override("font_pressed_color", Color(1.0, 1.0, 1.0, 1.0))
+	btn.add_theme_color_override("font_focus_color", Color(1.0, 1.0, 1.0, 1.0))
+	btn.add_theme_color_override("font_disabled_color", Color(1.0, 1.0, 1.0, 0.92))
 	return btn
 
 static func icon_button(icon_path: String, text: String, min_height: int = 62) -> Button:
