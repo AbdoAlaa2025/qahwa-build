@@ -19,13 +19,17 @@ python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --a
 # + إن شهادة التوقيع ما اتغيرتش عن آخر نشر لنفس الحزمة (ده اللي بيكسر التحديث).
 echo "— حارس النشر المشترك"
 GUARD=/tmp/publish-guard.sh
-# raw بيسيرف نسخة قديمة دقايق بعد أي كوميت — لو النسخة القديمة (مفيهاش GUARD ENV)
-# بنجيب الملف من الـAPI مباشرة
-curl -fsSL https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/tools/publish-guard.sh -o "$GUARD" \
-  || { echo "مرفوض: مش قادر أنزّل حارس النشر المشترك"; exit 4; }
-if ! grep -q "GUARD ENV" "$GUARD"; then
-  curl -fsSL https://api.github.com/repos/AbdoAlaa2025/release-registry/contents/tools/publish-guard.sh \
-    | python3 -c "import json,sys,base64;sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)['content']))" > "$GUARD"
+# نجيب آخر كوميت للملف بالظبط وبنحمّل منه (?ref=<sha>) — الـcontents على main
+# بيسيرف بلوب قديم دقيقة بعد الكوميت، وده كان بيرجّع نسخة قديمة من الحارس
+REG=AbdoAlaa2025/release-registry
+GSHA=$(curl -fsSL "https://api.github.com/repos/$REG/commits?path=tools/publish-guard.sh&per_page=1" \
+  | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['sha'])" 2>/dev/null || true)
+if [ -n "${GSHA:-}" ] && curl -fsSL "https://api.github.com/repos/$REG/contents/tools/publish-guard.sh?ref=$GSHA" \
+  | python3 -c "import json,sys,base64;sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)['content']))" > "$GUARD" 2>/dev/null; then
+  echo "guard commit: ${GSHA:0:12}"
+else
+  curl -fsSL "https://raw.githubusercontent.com/$REG/main/tools/publish-guard.sh" -o "$GUARD" \
+    || { echo "مرفوض: مش قادر أنزّل حارس النشر المشترك"; exit 4; }
 fi
 chmod +x "$GUARD"
 # مسار أدوات البناء عندنا معروف — بنمرّره بدل ما الحارس يدوّر
@@ -39,6 +43,7 @@ guard_run() {
   case "$rc" in
     0) return 0 ;;
     3) echo "مرفوض: مشكلة بيئة في الحارس (GUARD ENV) — مش عيب في الـAPK، صلّح الـSDK/الأدوات"; exit 5 ;;
+    2) echo "مرفوض: استخدام الحارس غلط (GUARD USAGE) — عيب في نداء السكربت مش في النسخة"; exit 6 ;;
     *) echo "مرفوض: حارس النشر المشترك رفض الـAPK (exit=$rc)"; exit 4 ;;
   esac
 }
