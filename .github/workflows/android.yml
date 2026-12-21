@@ -59,6 +59,15 @@ jobs:
           ls "$ANDROID_HOME" || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed 2>/dev/null | head -20 || true
           (yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null) || true
+      - name: ختم project.godot من export_presets (المصدر الوحيد للحقيقة)
+        run: |
+          set -euo pipefail
+          CODE=$(sed -n 's|^version/code=\([0-9]*\)|\1|p' export_presets.cfg | head -1)
+          NAME=$(sed -n 's|^version/name="\(.*\)"|\1|p' export_presets.cfg | head -1)
+          test -n "$CODE" && test -n "$NAME" || { echo "export_presets.cfg: version missing"; exit 1; }
+          sed -i "s|^config/version=.*|config/version=\"$NAME\"|" project.godot
+          sed -i "s|^config/version_code=.*|config/version_code=$CODE|" project.godot
+          grep -nE '^config/version' project.godot
       - name: Set version
         run: |
           sed -i "s|version/code=.*|version/code=${{ inputs.version_code }}|" export_presets.cfg
@@ -80,15 +89,6 @@ jobs:
           APK=$(ls build/qahwa-unsigned.apk | head -1)
           echo "checking $APK"
           python3 /tmp/version_audit.py "$APK" --source-file project.godot --source-pattern "config/version_code=([0-9]+)"
-      - name: ختم project.godot من export_presets (المصدر الوحيد للحقيقة)
-        run: |
-          set -euo pipefail
-          CODE=$(sed -n 's|^version/code=\([0-9]*\)|\1|p' export_presets.cfg | head -1)
-          NAME=$(sed -n 's|^version/name="\(.*\)"|\1|p' export_presets.cfg | head -1)
-          test -n "$CODE" && test -n "$NAME" || { echo "export_presets.cfg: version missing"; exit 1; }
-          sed -i "s|^config/version=.*|config/version=\"$NAME\"|" project.godot
-          sed -i "s|^config/version_code=.*|config/version_code=$CODE|" project.godot
-          grep -nE '^config/version' project.godot
       - uses: actions/upload-artifact@v4
         with:
           name: qahwa-unsigned-${{ inputs.version_name }}
