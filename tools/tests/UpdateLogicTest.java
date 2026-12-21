@@ -34,7 +34,16 @@ public final class UpdateLogicTest {
             int[] n = new int[] {0, 0, 0};
             boolean ok = true;
             for (int k = 0; k < 3 && k < parts.length; k++) {
-                try { n[k] = Integer.parseInt(parts[k].trim()); } catch (Exception e) { ok = false; break; }
+                // «2-vc43» → 2: نفس قراءة الكلاس (أرقام البداية بس)، مش parseInt على الجزء كله
+                String p = parts[k].trim();
+                int val = 0;
+                boolean got = false;
+                for (int j = 0; j < p.length(); j++) {
+                    char c = p.charAt(j);
+                    if (c >= '0' && c <= '9') { val = val * 10 + (c - '0'); got = true; } else break;
+                }
+                if (!got) { if (k == 0) ok = false; break; }
+                n[k] = val;
             }
             if (!ok) continue;
             if (best == null || n[0] > best[0] || (n[0] == best[0] && (n[1] > best[1]
