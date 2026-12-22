@@ -189,6 +189,11 @@ adb shell uiautomator dump /sdcard/ui_after.xml >/dev/null 2>&1 && adb pull /sdc
 sleep 10
 shot 7c_after_paid.png
 
+# السوق (0.10.2): بحث بالاسم + فلاتر — بنلمس أيقونة السوق في شريط الأيقونات تحت يمين
+tap_ratio 0.785 0.925
+sleep 2.5
+shot 8_shop.png
+
 # نفس البناء المنشور على مقاس تاني: 1600×720 (الشمال واليمين بيوسّعوا، والـHUD ثابت)
 adb shell wm size 1600x720 >/dev/null 2>&1
 sleep 5
