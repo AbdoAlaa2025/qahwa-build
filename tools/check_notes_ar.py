@@ -14,8 +14,12 @@ import re
 import sys
 import urllib.request
 
+from changelog_guard import error_for
+
 BAD_KEYS = ("version_code", "version_code", "app_name", "sha256", "apk_url", "apkUrl", "notes_en", "versionName", "versionCode")
-ARABIC = re.compile(r"[\u0600-\u06FF]")
+ARABIC = re.compile(r"[\u0621-\u063A\u0641-\u064A]")
+VERSION_ONLY = re.compile(r"(?:v|نسخة|إصدار)?\s*[0-9٠-٩]+(?:\.[0-9٠-٩]+)*(?:-vc[0-9٠-٩]+)?", re.I)
+GENERIC = re.compile(r"(?:تحديث(?: جديد)?|إصدار(?: جديد)?|نسخة(?: جديدة)?|تحديثات(?: عامة)?|تحسينات(?: عامة)?|تم التحديث|إصلاح(?: بعض)? الأخطاء|إصلاحات(?: عامة)?)(?:[.!…]+)?", re.I)
 
 
 def fail(msg: str) -> int:
@@ -23,10 +27,10 @@ def fail(msg: str) -> int:
     return 1
 
 
-def check(notes: str, label: str = "notes") -> int:
+def check(notes: str, label: str = "notes", tag: str = "") -> int:
     text = (notes or "").strip()
-    if not text:
-        return fail("%s فاضية — لازم سطر عربي يقول اللي اتغير" % label)
+    if error := error_for(text, tag):
+        return fail(error)
     if text.startswith("{") or text.startswith("[") or re.search(r'"[A-Za-z_]+\s*:', text):
         return fail("%s شكلها JSON خام، مش كلام للمستخدم" % label)
     for ch in ('{', '}', '"'):
@@ -41,6 +45,9 @@ def check(notes: str, label: str = "notes") -> int:
     lines = [l for l in text.splitlines() if l.strip()]
     if len(lines) > 8:
         return fail("%s طويلة جدًا (%d سطر) — ديالوج التحديث مش بيستوعبها" % (label, len(lines)))
+    descriptions = [l.strip().lstrip("#-* ").strip() for l in lines]
+    if not any(ARABIC.search(l) and not VERSION_ONLY.fullmatch(l) and not GENERIC.fullmatch(l) for l in descriptions):
+        return fail("%s لازم فيها سطر بيقول إيه اللي اتغيّر، مش رقم النسخة أو وصف عام" % label)
     # سطر إنجليزي بحت وسط ملاحظات عربية = تسريب
     for l in lines:
         if not ARABIC.search(l) and re.search(r"[A-Za-z]{4,}", l):

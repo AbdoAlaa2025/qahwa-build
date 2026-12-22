@@ -5,6 +5,9 @@
 """
 import sys,zipfile,struct,subprocess,hashlib,json,urllib.request
 
+from pathlib import Path
+from check_notes_ar import check
+
 def der_to_fp(der):
     open('/tmp/_v.der','wb').write(der)
     out=subprocess.run(['openssl','x509','-inform','DER','-in','/tmp/_v.der','-noout','-fingerprint','-sha256','-subject'],capture_output=True,text=True).stdout
@@ -134,7 +137,16 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--apk',required=True)
     ap.add_argument('--registry',required=True,help='path or URL to signing-fingerprints.json')
+    ap.add_argument('--release-notes-file', required=True, type=Path)
+    ap.add_argument('--tag', required=True)
     a=ap.parse_args()
+    try:
+        notes = a.release_notes_file.read_text(encoding='utf-8')
+    except (OSError, UnicodeError):
+        print('NOTES_FAIL: ملف وصف الإصدار مش مقروء', file=sys.stderr)
+        return 1
+    if check(notes, 'وصف الإصدار', a.tag):
+        return 1
     if a.registry.startswith('http'):
         import urllib.request
         reg=json.loads(urllib.request.urlopen(a.registry,timeout=30).read())
@@ -163,4 +175,5 @@ def main():
     print(json.dumps({'package':pkg,'versionCode':vc,'cert':fp,'expected':(entry or {}).get('sha256'),'ok':not errs,'errors':errs},ensure_ascii=False))
     sys.exit(0 if not errs else 1)
 
-main()
+if __name__ == "__main__":
+    sys.exit(main())

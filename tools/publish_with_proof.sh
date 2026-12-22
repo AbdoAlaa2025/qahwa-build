@@ -13,8 +13,12 @@ mkdir -p "$OUT"
 # وبعدين رقم الـAPK نفسه — لو أي واحد أقل من المنشور بيقف هنا.
 # ملاحظات التحديث: ديالوج التحديث بيعرضها زي ما هي — فاضي/JSON/إنجليزي = مفيش نشر
 echo "— ملاحظات التحديث العربية"
-python3 "$ROOT/tools/check_notes_ar.py" --file "$ROOT/release_notes_ar.txt" \
+NOTES_FILE="$(mktemp)"
+trap 'rm -f -- "$NOTES_FILE"' EXIT
+cp -- "$ROOT/release_notes_ar.txt" "$NOTES_FILE"
+python3 "$ROOT/tools/check_notes_ar.py" --file "$NOTES_FILE" \
   || { echo "مرفوض: ملاحظات التحديث العربية مش صالحة (شوف NOTES_FAIL فوق)"; exit 7; }
+python3 "$ROOT/tools/tests/test_changelog_gate.py"
 
 echo "— حارس النسخة"
 python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --apk "$APK" || {
@@ -90,7 +94,7 @@ TESTS_CMD="godot --headless --path . tests/test_runner.tscn ; bash tools/tests/r
 
 echo "— الحارس + الرفع"
 TESTS_RC=0 TESTS_CMD="$TESTS_CMD" APK_PATH="$APK" \
-  bash "$ROOT/tools/publish_apk.sh" "$APK" "$TAG" "$REPO"
+  bash "$ROOT/tools/publish_apk.sh" "$APK" "$TAG" "$REPO" "$NOTES_FILE"
 
 echo "— رفع اللوج العام + إثبات كامل (test-proof.json، فيه اللوج والبصمة وعدد الفحوص)"
 cp "$OUT/tests-full.log" "$OUT/tests.log"
@@ -174,16 +178,16 @@ PYEOF
 gh release upload "$TAG" "$OUT/test-proof.json" --repo "$REPO" --clobber
 
 echo "— تأكيد إن الإصدار منشور (مش draft) — الحارس بيرجّعه draft لو رفض، فبنستنى شوية ونفحص"
-gh release edit "$TAG" --repo "$REPO" --draft=false >/dev/null 2>&1 || true
+python3 "$ROOT/tools/verify_release_notes.py" --repo "$REPO" --tag "$TAG" --file "$NOTES_FILE" --draft
+gh release edit "$TAG" --repo "$REPO" --draft=false >/dev/null
 sleep "${PUBLISH_SETTLE:-45}"
 
 echo "— تحديث الفيد في نفس الخطوة (رقم الإصدار + البصمة + الحجم + لينك الـAPK)"
-NOTES_AR=""; NOTES_EN=""
-[ -f "$ROOT/release_notes_ar.txt" ] && NOTES_AR="$(cat "$ROOT/release_notes_ar.txt")"
+NOTES_EN=""
 [ -f "$ROOT/release_notes_en.txt" ] && NOTES_EN="$(cat "$ROOT/release_notes_en.txt")"
 python3 "$ROOT/tools/update_manifest.py" --repo "$REPO" --tag "$TAG" \
   --version-name "$VNAME" --version-code "$VCODE" --sha256 "$APK_SHA" --size "$APK_SIZE" \
-  --notes-ar "$NOTES_AR" --notes-en "$NOTES_EN" \
+  --notes-ar-file "$NOTES_FILE" --notes-en "$NOTES_EN" \
   | tee "$OUT/manifest-update.log"
 grep -q "MANIFEST_UPDATED_OK" "$OUT/manifest-update.log" || {
   echo "مرفوض: الفيد ما اتحدّثش في نفس الخطوة"; exit 1; }

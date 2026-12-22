@@ -15,6 +15,7 @@ TAG="${2:?tag مطلوب}"
 REPO="${3:-${GITHUB_REPOSITORY:-}}"
 REGISTRY_URL="${REGISTRY_URL:-https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/signing-fingerprints.json}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+NOTES_FILE="${4:-$HERE/../release_notes_ar.txt}"
 
 [ -f "$APK" ] || { echo "مفيش ملف: $APK" >&2; exit 2; }
 [ -n "$REPO" ] || { echo "حدد الريبو: owner/repo" >&2; exit 2; }
@@ -29,11 +30,16 @@ fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
+# بنستخدم نسخة واحدة من نفس النص للفحص، ووصف الإصدار، وباقي خطوات النشر.
+cp -- "$NOTES_FILE" "$tmp/release-notes.txt"
+python3 "$HERE/check_notes_ar.py" --file "$tmp/release-notes.txt"
+
 echo "— بنجيب السجل المركزي"
 curl -fsSL "$REGISTRY_URL" -o "$tmp/fp.json"
 
 echo "— فحص التوقيع والحزمة قبل أي رفع"
-python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json"
+python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" \
+  --release-notes-file "$tmp/release-notes.txt" --tag "$TAG"
 
 echo "— بنكتب إثبات التستات"
 APK_SHA="$(sha256sum "$APK" | cut -d' ' -f1)"
@@ -52,11 +58,14 @@ PY
 cat "$tmp/proof.json"
 
 echo "— الحارس والتستات عدّوا، الرفع مسموح"
-if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  # draft الأول: الحارس بيرجّع أي إصدار منشور من غير test-proof.json لـdraft في صمت،
-  # فلازم الإثبات يتـرفع قبل ما الإصدار يتنشر
-  gh release create "$TAG" --repo "$REPO" --draft --title "$TAG" --notes "release $TAG"
+if ! gh release view "$TAG" --repo "$REPO" --json isDraft > "$tmp/draft.json"; then
+  gh release create "$TAG" --repo "$REPO" --draft --title "$TAG" --notes-file "$tmp/release-notes.txt"
+else
+  python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("isDraft") is True else "مرفوض: الإصدار منشور بالفعل، مش هنغيّره")' < "$tmp/draft.json"
+  gh release edit "$TAG" --repo "$REPO" --notes-file "$tmp/release-notes.txt"
 fi
+# GitHub لازم يرجع نفس الوصف، مش مجرد نجاح الطلب أو JSON غير فاضي.
+python3 "$HERE/verify_release_notes.py" --repo "$REPO" --tag "$TAG" --file "$tmp/release-notes.txt" --draft
 gh release upload "$TAG" "$APK" "$tmp/proof.json" --repo "$REPO" --clobber
 gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "  \(.name)  \(.size) bytes"'
 echo "تم الرفع: $TAG"

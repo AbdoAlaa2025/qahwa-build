@@ -7,6 +7,10 @@
 """
 import argparse, base64, json, os, sys, time, urllib.request, urllib.error
 
+from pathlib import Path
+from check_notes_ar import check
+from verify_release_notes import verify
+
 def api(url, token, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method)
@@ -31,13 +35,24 @@ def main():
     ap.add_argument("--version-code", required=True)
     ap.add_argument("--sha256", required=True)
     ap.add_argument("--size", required=True)
-    ap.add_argument("--notes-ar", default="")
+    notes = ap.add_mutually_exclusive_group(required=True)
+    notes.add_argument("--notes-ar")
+    notes.add_argument("--notes-ar-file", type=Path)
     ap.add_argument("--notes-en", default="")
     ap.add_argument("--wait", type=int, default=240)
     a = ap.parse_args()
+    try:
+        notes_ar = a.notes_ar_file.read_text(encoding="utf-8").strip() if a.notes_ar_file else a.notes_ar.strip()
+    except (OSError, UnicodeError):
+        print("NOTES_FAIL: ملف وصف الإصدار مش مقروء")
+        return 1
+    if check(notes_ar, "notes_ar", a.tag):
+        return 1
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
         print("MISSING_TOKEN: مفيش GH_TOKEN"); return 2
+    if verify(a.repo, a.tag, notes_ar, draft=False):
+        return 1
     base = "https://api.github.com/repos/" + a.repo
     cur = api(base + "/contents/update_manifest.json", token)
     doc = json.loads(base64.b64decode(cur["content"]).decode("utf-8"))
@@ -47,8 +62,7 @@ def main():
                       % (a.repo, a.tag, a.version_name))
     doc["sha256"] = a.sha256
     doc["size"] = int(a.size)
-    if a.notes_ar:
-        doc["notes_ar"] = a.notes_ar
+    doc["notes_ar"] = notes_ar
     if a.notes_en:
         doc["notes_en"] = a.notes_en
     payload = {
@@ -63,7 +77,7 @@ def main():
     while time.time() < deadline:
         try:
             got = raw(live)
-            if str(got.get("sha256", "")).lower() == a.sha256.lower() and int(got.get("version_code", 0)) == int(a.version_code):
+            if str(got.get("sha256", "")).lower() == a.sha256.lower() and int(got.get("version_code", 0)) == int(a.version_code) and got.get("notes_ar") == notes_ar:
                 print("MANIFEST_UPDATED_OK: %s (vc%s) sha=%s" % (a.version_name, a.version_code, a.sha256[:12]))
                 return 0
         except Exception:
