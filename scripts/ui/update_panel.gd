@@ -141,7 +141,9 @@ func _on_finished(path: String, verified: bool) -> void:
 		_on_failed("sha_mismatch")
 
 func _install() -> void:
+	print("install: begin downloaded=", downloaded_path)
 	if AndroidBridge.is_available() and not AndroidBridge.can_install_packages():
+		print("install: FAILED permission-off")
 		AndroidBridge.open_install_settings()
 		if status_label != null:
 			status_label.text = L.t("update_install_unavailable")

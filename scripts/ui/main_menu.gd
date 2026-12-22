@@ -81,6 +81,7 @@ func _ready() -> void:
 	# فحص تحديث صامت: لو مفيش نت أو مفيش مانيفست، مفيش أي حاجة بتظهر
 	Updater.update_found.connect(_on_update_found)
 	Updater.check_for_update()
+	_maybe_selftest()
 
 func _refresh_status() -> void:
 	if SaveManager.has_save():
@@ -203,6 +204,33 @@ func _on_new_game() -> void:
 		return
 	SaveManager.new_game()
 	Router.goto_cafe_loading()
+
+## علم تشخيصي بالملف (جودوت مش بتستقبل --es): <external files>/qahwa-selftest.txt
+## سطر ١ اللينك · سطر ٢ sha256 · سطر ٣ الحجم بالبايت.
+## لو الملف موجود: بنعرض الكارت، وبعد ثانيتين بننادي نفس دالة زر «حدّث الآن».
+func _maybe_selftest() -> void:
+	if OS.get_name() != "Android":
+		return
+	var path := OS.get_external_data_dir().path_join("qahwa-selftest.txt")
+	if not FileAccess.file_exists(path):
+		return
+	var lines := FileAccess.get_file_as_string(path).split("\n")
+	var url := lines[0].strip_edges() if lines.size() > 0 else ""
+	var sha := lines[1].strip_edges() if lines.size() > 1 else ""
+	var size := int(lines[2].strip_edges()) if lines.size() > 2 else 0
+	if url.is_empty():
+		print("selftest: FAILED empty-url file=", path)
+		return
+	print("selftest: armed url=", url, " size=", size)
+	# نفس الشكل اللي بيجي من الفيد — عشان download_update() وinstall_downloaded()
+	# يمشوا في نفس المسار بالحرف
+	var fake := {"version_name": "selftest", "version_code": 999999, "size": size,
+		"sha256": sha, "apk_url": url, "notes_ar": "اختبار تثبيت"}
+	Updater.manifest = fake
+	_on_update_found(fake)
+	await get_tree().create_timer(2.0).timeout
+	if update_panel != null:
+		update_panel._on_action()
 
 func _on_update_found(info: Dictionary) -> void:
 	print("UPDATE_FOUND ver=", info.get("version_name", ""), " code=", info.get("version_code", ""))

@@ -170,9 +170,13 @@ func sha256_of_file(path: String) -> String:
 func install_downloaded() -> bool:
 	var target := String(state.get("path", ""))
 	if target.is_empty() or not FileAccess.file_exists(target):
+		print("install: FAILED no-file path=", target)
 		return false
 	var absolute := ProjectSettings.globalize_path(target)
-	return AndroidBridge.install_apk(absolute)
+	var ok := AndroidBridge.install_apk(absolute)
+	# سطر الحسم: ده نفس المسار اللي زر «حدّث الآن» بينادي عليه
+	print("install: ", "VIEW intent handed" if ok else "FAILED bridge-returned-false", " path=", absolute)
+	return ok
 
 ## يمسح أي ملف تحديث قديم لما ينزل إصدار أحدث.
 func _discard_stale(new_version_code: int) -> void:

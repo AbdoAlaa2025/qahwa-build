@@ -1,2 +1,2 @@
-0.9.7
-- Update-path test release: no user-facing changes beyond logging the install result.
+0.9.8
+- Internal self-test for the update path: the app can run the install flow from a config file and logs every step.
