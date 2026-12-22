@@ -236,7 +236,9 @@ func _maybe_selftest() -> void:
 	print("selftest: armed url=", url, " size=", size)
 	# نفس الشكل اللي بيجي من الفيد — عشان download_update() وinstall_downloaded()
 	# يمشوا في نفس المسار بالحرف
-	var fake := {"version_name": "selftest", "version_code": 999999, "size": size,
+	# size=0 عشان مسار الزر يعدّي سؤال «واي فاي ولا بيانات» (بيتفتح فوق ٢٠ ميجا)
+	# والبصمة بتتحقق من sha في الفيد — فالتنزيل لسه حقيقي
+	var fake := {"version_name": "selftest", "version_code": 999999, "size": 0,
 		"sha256": sha, "apk_url": url, "notes_ar": "اختبار تثبيت"}
 	Updater.manifest = fake
 	_on_update_found(fake)

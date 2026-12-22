@@ -10,6 +10,11 @@ PKG="com.aladdinadv.qahwetmasryeen"
 OUT="${OUT_DIR:-/tmp/upgrade-shots}"
 mkdir -p "$OUT"
 say() { echo "$@" | tee -a "$OUT/upgrade.log"; }
+dump_full() {
+	adb logcat -d > "$OUT/logcat-full.txt" 2>/dev/null || true
+	say "— آخر ٤٠ سطر من ActivityManager/AndroidRuntime/DEBUG/libc:"
+	adb logcat -d 2>/dev/null | grep -iE "ActivityManager|AndroidRuntime|DEBUG|libc|FATAL|died|signal" | tail -40 | tee -a "$OUT/upgrade.log" || true
+}
 shot() { adb exec-out screencap -p > "$OUT/$1" 2>/dev/null || true; }
 
 adb wait-for-device
@@ -64,7 +69,7 @@ shot 1_after_install_call.png
 
 if [ -z "$got" ]; then
 	say "FAIL: مفيش أي سطر install: — المسار ماتناداش"
-	adb logcat -d | grep -iE "install:|selftest|download|Updater" | tail -15 | tee -a "$OUT/upgrade.log"
+	dump_full
 	exit 1
 fi
 case "$got" in
