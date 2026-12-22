@@ -190,7 +190,7 @@ sleep 10
 shot 7c_after_paid.png
 
 # السوق (0.10.2): بحث بالاسم + فلاتر — بنلمس أيقونة السوق في شريط الأيقونات تحت يمين
-tap_ratio 0.785 0.925
+tap_ratio 0.400 0.910
 sleep 2.5
 shot 8_shop.png
 
