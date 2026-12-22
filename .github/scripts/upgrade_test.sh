@@ -64,7 +64,8 @@ say "— استنى سطر التثبيت (install:)"
 got=""
 for i in $(seq 1 60); do
 	sleep 5
-	line=$(adb logcat -d 2>/dev/null | grep "install: " | grep -v "install: begin" | tail -1)
+	# بنستثني سطر الجدولة (install: schedule) — ده بيتكتب أول ما اللعبة تفتح ومش سطر التثبيت
+	line=$(adb logcat -d 2>/dev/null | grep "install: " | grep -v "install: begin" | grep -v "install: schedule" | tail -1)
 	if [ -n "$line" ]; then got="$line"; break; fi
 done
 say "install-line: ${got:-<none>}"
