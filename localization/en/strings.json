@@ -371,7 +371,7 @@
     "update_downloading": "Downloading update",
     "update_failed": "Update failed, try again",
     "update_install_hint": "Android will ask you to confirm the install in a system dialog.",
-    "update_install_unavailable": "Automatic install is not available on this device",
+    "update_install_unavailable": "Turn on \"Install unknown apps\" for Qahwet El Masryeen, then tap Update now again",
     "update_later": "Later",
     "update_none": "Game is up to date",
     "update_notes": "What's new",

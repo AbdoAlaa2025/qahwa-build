@@ -140,6 +140,21 @@ func _on_finished(path: String, verified: bool) -> void:
 	else:
 		_on_failed("sha_mismatch")
 
+## لما اللاعب يرجع من شاشة «تثبيت من مصادر غير معروفة» ويكون فعّل الصلاحية،
+## منستناهوش يضغط تاني — نكمّل التثبيت لوحده مرة واحدة.
+var _retried_install := false
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_FOCUS_IN:
+		return
+	if _retried_install or downloaded_path == "":
+		return
+	if not AndroidBridge.is_available() or not AndroidBridge.can_install_packages():
+		return
+	_retried_install = true
+	print("install: permission granted on return — retrying")
+	_install()
+
 func _install() -> void:
 	print("install: begin downloaded=", downloaded_path)
 	if AndroidBridge.is_available() and not AndroidBridge.can_install_packages():

@@ -32,6 +32,9 @@ curl -fsSL -o /tmp/app.apk "$APK_URL_IN" || { say "FAIL: تنزيل الـAPK ف
 ls -l /tmp/app.apk | tee -a "$OUT/upgrade.log"
 adb logcat -c >/dev/null 2>&1
 adb install -r -g /tmp/app.apk || { say "FAIL: التثبيت فشل"; exit 1; }
+# صلاحية «تثبيت من مصادر غير معروفة»: من غيرها التطبيق بيفتح الإعدادات بدل المثبّت،
+# والفحص هنا للتثبيت نفسه — فالصلاحية بتتفتح للأداة مش للاعب
+adb shell appops set com.aladdinadv.qahwetmasryeen REQUEST_INSTALL_PACKAGES allow || say "WARN: appops grant failed"
 
 say "— تنزيل نفس الـAPK محليًا لحساب sha وحجم الملف"
 curl -fsSL -o /tmp/selftest-target.apk "$APK_URL_IN" || { say "FAIL: تنزيل ملف الاختبار فشل"; exit 1; }
