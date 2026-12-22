@@ -1,2 +1,2 @@
 0.9.5
-- The update button asked for a file path that does not exist in the app and failed silently; the path is fixed. If the install screen still does not open, send us the log.
+- Update-path failures are now logged instead of being swallowed, so we can see the reason in the log.

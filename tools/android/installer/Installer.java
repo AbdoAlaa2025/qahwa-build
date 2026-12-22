@@ -36,6 +36,7 @@ public final class Installer {
             }
             return true;
         } catch (Exception e) {
+            android.util.Log.i("QahwaUpdate", "Installer.canInstall FAILED: " + e);
             return false;
         }
     }
@@ -69,6 +70,8 @@ public final class Installer {
             c.startActivity(i);
             return true;
         } catch (Exception e) {
+            // مفيش بلع صامت: سبب فشل التثبيت لازم يبان في اللوج
+            android.util.Log.i("QahwaUpdate", "Installer.install FAILED: " + e);
             return false;
         }
     }
