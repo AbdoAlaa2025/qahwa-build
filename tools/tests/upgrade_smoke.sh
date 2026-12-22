@@ -27,7 +27,10 @@ except Exception:
 for m in re.finditer(r'<node[^>]*>', data):
     tag = m.group(0)
     t = re.search(r'text="([^"]*)"', tag)
-    if not t or want not in t.group(1):
+    if not t:
+        continue
+    got = t.group(1).strip()
+    if got != want:          # مطابقة كاملة: «تحديث» موجودة جوه «التأكد من التحديث»
         continue
     b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
     if not b:
@@ -53,14 +56,20 @@ echo "— استنى ديالوج التحديث يظهر (من غير sleep أ�
 seen=0
 for i in $(seq 1 24); do
 	sleep 5
-	if dump | grep -q "تحديث"; then seen=1; echo "dialog seen after $((i*5))s"; break; fi
+	if dump | grep -q "في تحديث جديد"; then seen=1; echo "dialog seen after $((i*5))s"; break; fi
 done
 [ "$seen" = "1" ] || { echo "FAIL: ديالوج التحديث مظهرش — التطبيق مش شايف نسخة أحدث في الفيد"; shot 0_no_dialog.png; exit 1; }
 shot 1_update_dialog.png
 
-echo "— دوس «تحديث» جوّه اللعبة"
-tap_text "تحديث" || { echo "FAIL: مفيش زر تحديث في الـui"; shot 1b_no_button.png; exit 1; }
-sleep 3; shot 2_downloading.png
+echo "— دوس «حدّث الآن» جوّه اللعبة"
+tap_text "حدّث الآن" || { echo "FAIL: مفيش زر «حدّث الآن» في الـui"; cp "$OUT/ui_now.xml" "$OUT/ui_fail.xml"; shot 1b_no_button.png; exit 1; }
+sleep 5; shot 2_downloading.png
+# نستنى التنزيل والتحقق يخلصوا (46 ميجا على محاكي)
+for i in $(seq 1 36); do
+	sleep 5
+	if dump | grep -q "التحديث جاهز للتثبيت"; then echo "ready after $((i*5))s"; break; fi
+done
+shot 2b_ready.png
 
 echo "— استنى شاشة التثبيت بتاعة النظام"
 inst=0
@@ -81,7 +90,7 @@ fi
 shot 3_installer.png
 
 echo "— دوس تثبيت/تحديث في شاشة النظام"
-tap_text "تحديث" || tap_text "تثبيت" || tap_text "Install" || true
+tap_text "تحديث" || tap_text "تثبيت" || tap_text "تحديث التطبيق" || tap_text "Install" || tap_text "Update" || true
 for i in $(seq 1 18); do
 	sleep 5
 	code=$(adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 versionCode | tr -dc '0-9')
