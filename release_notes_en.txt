@@ -1,2 +1,2 @@
-0.9.4
-- The graphics loading bar now measures real work: 291 images instead of 1.
+0.9.5
+- The in-app update button now really opens the install screen.

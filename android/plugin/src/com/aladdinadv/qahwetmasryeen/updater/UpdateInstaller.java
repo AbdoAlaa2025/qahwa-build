@@ -23,7 +23,10 @@ import org.godotengine.godot.plugin.UsedByGodot;
  */
 public class UpdateInstaller extends GodotPlugin {
 
-    private static final String AUTHORITY_SUFFIX = ".updates";
+    // لازم يطابق authority الـFileProvider في المانيڤست بالحرف: <package>.fileprovider
+    // كان ".updates" — مفيش provider بالـauthority ده، فـgetUriForFile كان بيرمي
+    // والاستثناء كان بيتبلع، فالزر ما بيعملش حاجة
+    private static final String AUTHORITY_SUFFIX = ".fileprovider";
 
     public UpdateInstaller(Godot godot) {
         super(godot);
@@ -56,6 +59,7 @@ public class UpdateInstaller extends GodotPlugin {
             getActivity().startActivity(intent);
             return true;
         } catch (Exception e) {
+            android.util.Log.i("QahwaUpdate", "installApk FAILED: " + e);
             return false;
         }
     }
@@ -72,6 +76,7 @@ public class UpdateInstaller extends GodotPlugin {
             String authority = ctx.getPackageName() + AUTHORITY_SUFFIX;
             Uri uri = FileProvider.getUriForFile(ctx, authority, apk);
 
+            android.util.Log.i("QahwaUpdate", "installApk uri=" + uri);
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(uri, "application/vnd.android.package-archive");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
