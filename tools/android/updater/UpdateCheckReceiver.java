@@ -10,7 +10,9 @@ public class UpdateCheckReceiver extends BroadcastReceiver {
         final PendingResult pr = goAsync();
         new Thread(new Runnable() {
             @Override public void run() {
-                try { UpdateNotifier.checkAndNotify(ctx); } catch (Throwable ignored) { } finally { pr.finish(); }
+                try { UpdateNotifier.checkAndNotify(ctx); }
+                catch (Throwable t) { android.util.Log.i("QahwaUpdate", "receiver check failed: " + t); }
+                finally { pr.finish(); }
             }
         }, "qahwa-update-check").start();
     }

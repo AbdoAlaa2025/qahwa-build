@@ -42,7 +42,9 @@ public final class UpdateNotifier {
 
     /** نقطة الدخول من GDScript: بتجيب الـContext بنفس طريقة Installer وتظبّط الفحص. */
     public static void install() {
-        try { schedule(ctx()); } catch (Throwable ignored) {}
+        // مفيش بلع صامت: لو الجدولة فشلت لازم تبان في اللوج
+        try { schedule(ctx()); log("install: schedule ok"); }
+        catch (Throwable t) { log("install: schedule FAILED: " + t); }
     }
 
     /** الـApplication context من غير Activity: نفس حيلة Installer.ctx() اللي شغالة عندنا. */
@@ -59,8 +61,10 @@ public final class UpdateNotifier {
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
             PendingIntent pi = PendingIntent.getBroadcast(ctx, 7701, i, flags);
-            if (am != null) am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + EVERY, EVERY, pi);
-        } catch (Throwable ignored) {}
+            if (am == null) { log("schedule: AlarmManager null"); return; }
+            am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + EVERY, EVERY, pi);
+            log("schedule: alarm set every 6h (next=" + (System.currentTimeMillis() + EVERY) + ")");
+        } catch (Throwable t) { log("schedule FAILED: " + t); }
     }
 
     static int installedCode(Context ctx) {
