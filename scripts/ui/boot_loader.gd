@@ -233,9 +233,9 @@ func _build_ui() -> void:
 	_items["title"] = _make_item(font, "title", L.t("app_title"), RECT_TITLE, THEME_TEXT_NAME)
 	_items["year"] = _make_item(font, "year", "2027", RECT_YEAR, THEME_TEXT_YEAR)
 	_items["greet"] = _make_item(font, "greet", "سنة جديدة سعيدة", RECT_GREET, THEME_ON_DARK)
-	_items["step"] = _make_item(font, "step", "", RECT_STEP, Color(THEME_ON_DARK.r, THEME_ON_DARK.g, THEME_ON_DARK.b, 0.85))
+	_items["step"] = _make_item(font, "step", "", RECT_STEP, THEME_ON_DARK)
 	# سطر الخطوة نص وظيفي صغير — مش من نصوص الموك، فمش بيتطابق على مستطيل
-	_items["step"]["fsize"] = 34
+	_items["step"]["fsize"] = 42
 	_items["step"]["base_scale"] = 1.0
 	_items["step"]["scale"] = 1.0
 	for k in _items.keys():
