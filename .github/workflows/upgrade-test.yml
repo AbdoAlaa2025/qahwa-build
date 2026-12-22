@@ -35,18 +35,7 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            set -euo pipefail
-            adb wait-for-device
-            adb shell settings put global hide_error_dialogs 1 || true
-            adb shell settings put global anr_show_background 0 || true
-            adb shell settings put secure user_setup_complete 1 || true
-            adb shell settings put global device_provisioned 1 || true
-            adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1 || true
-            adb shell pm disable-user --user 0 com.android.launcher3 >/dev/null 2>&1 || true
-            curl -fsSL -o /tmp/old.apk "${{ inputs.old_apk_url }}"
-            ls -l /tmp/old.apk
-            EXPECT_VERSION_CODE="${{ inputs.expect_version_code }}" OUT_DIR="$PWD/upgrade-shots" \
-              bash tools/tests/upgrade_smoke.sh
+            bash .github/scripts/upgrade_test.sh "${{ inputs.old_apk_url }}" "${{ inputs.expect_version_code }}"
       - name: رفع اللقطات
         if: always()
         uses: actions/upload-artifact@v4
