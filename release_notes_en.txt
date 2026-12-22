@@ -1,2 +1,2 @@
-0.10.1
-- The entry screen now sits on the approved 2027 plate itself: name, 2027 and the New Year greeting placed in their exact pixel rectangles at the mock's own text size, with a thin short loading line. The plate crops at the sides on any screen narrower than 20:9 and the text stays in place.
+0.10.2
+- The shop now has name search and filters: All, Affordable and Unlocked. Search ignores Arabic diacritics and hamza forms, and your filter stays with you when you switch tabs.
