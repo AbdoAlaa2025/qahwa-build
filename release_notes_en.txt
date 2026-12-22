@@ -1,2 +1,2 @@
-0.9.8
-- Internal self-test for the update path: the app can run the install flow from a config file and logs every step.
+0.9.9
+- Fixes a 0.9.8 defect that prevented the main menu script from loading. No other user-facing change.

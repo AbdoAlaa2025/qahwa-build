@@ -205,14 +205,26 @@ func _on_new_game() -> void:
 	SaveManager.new_game()
 	Router.goto_cafe_loading()
 
+const SELFTEST_PATHS := [
+	"/storage/emulated/0/Android/data/com.aladdinadv.qahwetmasryeen/files/qahwa-selftest.txt",
+	"/sdcard/Android/data/com.aladdinadv.qahwetmasryeen/files/qahwa-selftest.txt",
+	"user://qahwa-selftest.txt",
+]
+
 ## علم تشخيصي بالملف (جودوت مش بتستقبل --es): <external files>/qahwa-selftest.txt
 ## سطر ١ اللينك · سطر ٢ sha256 · سطر ٣ الحجم بالبايت.
 ## لو الملف موجود: بنعرض الكارت، وبعد ثانيتين بننادي نفس دالة زر «حدّث الآن».
 func _maybe_selftest() -> void:
 	if OS.get_name() != "Android":
 		return
-	var path := OS.get_external_data_dir().path_join("qahwa-selftest.txt")
-	if not FileAccess.file_exists(path):
+	# مسارات مرشحة: مجلد التطبيق الخارجي (بيتحط فيه بـadb push من غير صلاحيات)
+	# وبعده user:// كاحتياط. مفيش OS.get_external_data_dir في جودوت 4.
+	var path := ""
+	for cand in SELFTEST_PATHS:
+		if FileAccess.file_exists(cand):
+			path = cand
+			break
+	if path.is_empty():
 		return
 	var lines := FileAccess.get_file_as_string(path).split("\n")
 	var url := lines[0].strip_edges() if lines.size() > 0 else ""
