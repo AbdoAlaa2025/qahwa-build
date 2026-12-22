@@ -11,6 +11,11 @@ mkdir -p "$OUT"
 
 # حارس النسخة: الشجرة الغلط مستحيل تنشر. بيقارن project.godot بالمانيفست المنشور،
 # وبعدين رقم الـAPK نفسه — لو أي واحد أقل من المنشور بيقف هنا.
+# ملاحظات التحديث: ديالوج التحديث بيعرضها زي ما هي — فاضي/JSON/إنجليزي = مفيش نشر
+echo "— ملاحظات التحديث العربية"
+python3 "$ROOT/tools/check_notes_ar.py" --file "$ROOT/release_notes_ar.txt" \
+  || { echo "مرفوض: ملاحظات التحديث العربية مش صالحة (شوف NOTES_FAIL فوق)"; exit 7; }
+
 echo "— حارس النسخة"
 python3 "$ROOT/tools/guard_build_version.py" --n "$VCODE" --version "$VNAME" --apk "$APK" || {
   echo "مرفوض: رقم النسخة مش متوافق (شوف VERSION_GUARD_FAIL فوق)"; exit 3; }
@@ -184,6 +189,11 @@ python3 "$ROOT/tools/check_manifest_match.py" --url "$MANIFEST_URL" \
   | tee "$OUT/manifest-check.log"
 grep -q "MANIFEST_MATCH_OK" "$OUT/manifest-check.log" || {
   echo "مرفوض: مانيفست التحديث مش مطابق للـAPK — حدّث الفيد في نفس خطوة النشر"; exit 1; }
+
+# وبعد ما الفيد اتحدّث: نتأكد إن العربي اللي جوّه هو اللي كتبناه فعلًا
+echo "— ملاحظات التحديث العربية في الفيد المنشور"
+python3 "$ROOT/tools/check_notes_ar.py" --url "$MANIFEST_URL" --field notes_ar \
+  || { echo "مرفوض: notes_ar في الفيد مش عربي سليم"; exit 7; }
 
 # نفس الحارس المشترك، بس المرة دي مقابل الفيد المنشور — بيتأكد إن اللي على الموقع
 # هو اللي اتبنى بالحرف، وإن الشهادة لسه هي هي.
