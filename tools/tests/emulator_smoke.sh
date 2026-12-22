@@ -133,6 +133,17 @@ sleep 18
 shot 2_menu.png
 focus
 
+# إشعارات التحديث: لازم يكون فيه ألارم مسجّل للتطبيق، وإلا يعني صفر إشعارات للأبد
+adb shell dumpsys alarm 2>/dev/null | grep -i "qahwetmasryeen" | head -5 > "$OUT/alarm.txt" || true
+ALARM_LINES=$(wc -l < "$OUT/alarm.txt")
+echo "update alarm lines: $ALARM_LINES"
+if [ "$ALARM_LINES" -lt 1 ]; then
+	echo "FAIL: مفيش ألارم فحص تحديث مسجّل للتطبيق — يعني مفيش إشعارات تحديث خالص"
+	adb logcat -d 2>/dev/null | grep -E "QahwaUpdate" | tail -10 || true
+	exit 1
+fi
+cat "$OUT/alarm.txt"
+
 read -r SW SH < <(png_size "$OUT/2_menu.png")
 echo "screen $SW x $SH"
 
