@@ -15,7 +15,7 @@ func build_content() -> void:
 	content.add_child(UITheme.label(L.t("rating_note"), 17, UITheme.COL_MUTED, true))
 
 	# ------------------------------------------------------ التوسعات
-	content.add_child(UITheme.label(L.t("expansions_title"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("expansions_title"), 24, UITheme.COL_TEXT_ACCENT))
 	# مقاس الأساس اللي بنحسب منه الزيادة: شبكة اللعب قبل أي توسعة
 	var prev_w := int(Data.config.get("grid_width", 11))
 	var prev_h := int(Data.config.get("grid_height", 10))
@@ -43,12 +43,12 @@ func build_content() -> void:
 		prev_h = int(size[1]) if size.size() > 1 else prev_h
 
 		# السعر والحالة تحت النص جوه الكارت، مش في صف جانبي — الصف الجانبي كان بيختفي.
-		col.add_child(UITheme.label(L.t("expansion_price_line", {"value": L.money(int(def.get("price", 0)))}), 19, UITheme.COL_GOLD))
+		col.add_child(UITheme.label(L.t("expansion_price_line", {"value": L.money(int(def.get("price", 0)))}), 19, UITheme.COL_TEXT_ACCENT))
 		if Expand.expansion_bought(id):
 			col.add_child(UITheme.label(L.t("expansion_owned"), 19, UITheme.COL_GREEN))
 		elif GameState.level < int(def.get("unlock_level", 1)):
 			col.add_child(UITheme.label(L.t("staff_locked_level", {
-				"value": L.num(int(def.get("unlock_level", 1)))}), 19, UITheme.COL_GOLD))
+				"value": L.num(int(def.get("unlock_level", 1)))}), 19, UITheme.COL_TEXT_ACCENT))
 		else:
 			var buy := UITheme.button(L.t("buy_btn", {"value": L.money(Expand.expansion_cost(id))}), 56, 19)
 			buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -63,7 +63,7 @@ func build_content() -> void:
 		content.add_child(card)
 
 	# ------------------------------------------------------ الأرضيات
-	content.add_child(UITheme.label(L.t("floors_title"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("floors_title"), 24, UITheme.COL_TEXT_ACCENT))
 	for entry in Expand.floors():
 		var fdef: Dictionary = entry
 		var fid := String(fdef.get("id", ""))
@@ -78,12 +78,12 @@ func build_content() -> void:
 		var fcost := Expand.floor_cost(fid)
 		fcol.add_child(UITheme.label(
 			L.t("floor_price_line", {"value": L.money(fcost)}) if fcost > 0 else L.t("floor_free_line"),
-			18, UITheme.COL_GOLD))
+			18, UITheme.COL_TEXT_ACCENT))
 		if fid == Expand.current_floor():
 			fcol.add_child(UITheme.label(L.t("floor_current"), 18, UITheme.COL_GREEN))
 		elif GameState.level < int(fdef.get("unlock_level", 1)):
 			fcol.add_child(UITheme.label(L.t("staff_locked_level", {
-				"value": L.num(int(fdef.get("unlock_level", 1)))}), 18, UITheme.COL_GOLD))
+				"value": L.num(int(fdef.get("unlock_level", 1)))}), 18, UITheme.COL_TEXT_ACCENT))
 		else:
 			var text := L.t("floor_apply_free") if fcost <= 0 else L.t("buy_btn", {"value": L.money(fcost)})
 			var fbtn := UITheme.button(text, 50, 18)
@@ -111,7 +111,7 @@ func build_content() -> void:
 		content.add_child(card_f)
 
 	# -------------------------------------------------- مخزن الأثاث
-	content.add_child(UITheme.label(L.t("storage_title"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("storage_title"), 24, UITheme.COL_TEXT_ACCENT))
 	var stored := Expand.stored_items()
 	if stored.is_empty():
 		content.add_child(UITheme.label(L.t("storage_empty"), 18, UITheme.COL_MUTED, true))

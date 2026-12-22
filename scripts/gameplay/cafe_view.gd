@@ -19,7 +19,7 @@ var camera: Camera2D = null
 ## كاميرا اللاعب: سحب وتزويم — المرجع بيسيب الكادر بإيد اللاعب، مش تلقائي
 ## تجاوز الزوم من بروب/اختبار — 0 = الزوم المحسوب
 static var zoom_override := 0.0
-const CAM_COVER := 1.32
+const CAM_COVER := 1.20
 const CAM_ZOOM_MIN := 0.55
 const CAM_ZOOM_MAX := 1.9
 var _cam_home := Vector2.ZERO
@@ -775,7 +775,7 @@ func _make_slot_marker(tile: Vector2i, sl: Dictionary) -> Node2D:
 	var need_level := int(sl.get("level", 1))
 	var locked_level := need_level > GameState.level
 	var can_pay := Economy.can_afford(price)
-	var col := UITheme.COL_GOLD if not locked_level else UITheme.COL_RED
+	var col := UITheme.COL_TEXT_ACCENT if not locked_level else UITheme.COL_TEXT_DANGER
 	# حد المربع على الأرض — شرطات عشان يبان «مكان فاضي للبيع» مش أرضية
 	var pts := [Vector2(0, 0), Vector2(IsoGrid.HALF_W, IsoGrid.HALF_H), Vector2(0, IsoGrid.TILE_H),
 		Vector2(-IsoGrid.HALF_W, IsoGrid.HALF_H), Vector2(0, 0)]

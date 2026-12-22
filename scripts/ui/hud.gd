@@ -95,7 +95,7 @@ func _build_top_bar() -> void:
 	var row := UITheme.hbox(14)
 	box.add_child(row)
 
-	level_label = UITheme.label("", 30, UITheme.COL_GOLD)
+	level_label = UITheme.label("", 30, UITheme.COL_TEXT_ACCENT)
 	level_label.custom_minimum_size = Vector2(150, 0)
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(level_label)
@@ -666,12 +666,12 @@ func _refresh_table_chip() -> void:
 	table_chip_title.text = L.t("slot_chip_title", {"price": L.money(price)})
 	if need_level > GameState.level:
 		table_chip_req.text = L.t("slot_need_level", {"value": L.num(need_level)})
-		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
+		table_chip_req.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 		table_chip_buy.disabled = true
 		table_chip_buy.modulate = Color(1, 1, 1, 0.60)
 	elif not Economy.can_afford(price):
 		table_chip_req.text = L.t("slot_need_gold", {"price": L.money(price)})
-		table_chip_req.add_theme_color_override("font_color", UITheme.COL_RED)
+		table_chip_req.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 		table_chip_buy.disabled = true
 		table_chip_buy.modulate = Color(1, 1, 1, 0.60)
 	else:

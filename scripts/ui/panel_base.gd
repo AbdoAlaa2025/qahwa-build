@@ -55,7 +55,7 @@ func _ready() -> void:
 		panel.add_child(fbody)
 		var fheader := UITheme.hbox(10)
 		fbody.add_child(fheader)
-		title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_GOLD)
+		title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_TEXT_ACCENT)
 		title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fheader.add_child(title_label)
 		var fclose := UITheme.icon_button("res://assets/art/ui/icon_close.png", L.t("close"), 54)
@@ -113,7 +113,7 @@ func _build_body() -> void:
 	var header := UITheme.hbox(10)
 	body.add_child(header)
 
-	title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_GOLD)
+	title_label = UITheme.label(L.t(title_key), 28, UITheme.COL_TEXT_ACCENT)
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title_label)
 

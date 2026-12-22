@@ -16,7 +16,7 @@ func build_content() -> void:
 	var eq := Data.equipment_def(station.station_type)
 	if title_label != null and not eq.is_empty():
 		title_label.text = L.name_of(eq)
-	content.add_child(UITheme.label(station.status_text(), 19, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(station.status_text(), 19, UITheme.COL_TEXT_ACCENT))
 	progress_label = UITheme.label(L.t("progress_label", {"value": L.num(0)}), 17, UITheme.COL_MUTED)
 	content.add_child(progress_label)
 	progress = ProgressBar.new()
@@ -44,7 +44,7 @@ func build_content() -> void:
 			_refresh())
 	content.add_child(up)
 
-	content.add_child(UITheme.label(L.t("select_recipe"), 22, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("select_recipe"), 22, UITheme.COL_TEXT_ACCENT))
 	rows.clear()
 	for rid in Data.recipes_for_station(station.station_type):
 		content.add_child(_recipe_row(rid))
@@ -70,16 +70,16 @@ func _recipe_row(recipe_id: String) -> PanelContainer:
 	var unlocked := GameState.is_recipe_unlocked(recipe_id)
 	col.add_child(UITheme.label(L.name_of(recipe), 21, UITheme.COL_CREAM if unlocked else UITheme.COL_MUTED))
 	col.add_child(UITheme.label("%s: %s، %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
-		L.t("prep_time_label"), L.seconds(int(recipe.get("prep_time", 0)))], 17, UITheme.COL_GOLD, true))
+		L.t("prep_time_label"), L.seconds(int(recipe.get("prep_time", 0)))], 17, UITheme.COL_TEXT_ACCENT, true))
 
 	var missing := GameState.missing_ingredients(recipe)
 	if not unlocked:
-		col.add_child(UITheme.label(L.t("unlock_level_label", {"value": L.num(int(recipe.get("unlock_level", 1)))}), 16, UITheme.COL_RED))
+		col.add_child(UITheme.label(L.t("unlock_level_label", {"value": L.num(int(recipe.get("unlock_level", 1)))}), 16, UITheme.COL_TEXT_DANGER))
 	elif not missing.is_empty():
 		var names: Array[String] = []
 		for mid in missing:
 			names.append(L.name_of(Data.ingredient(mid)))
-		col.add_child(UITheme.label(L.t("missing_ingredients") + ": " + "، ".join(names), 16, UITheme.COL_RED, true))
+		col.add_child(UITheme.label(L.t("missing_ingredients") + ": " + "، ".join(names), 16, UITheme.COL_TEXT_DANGER, true))
 
 	var cook := UITheme.button(L.t("cook"), 58, 20)
 	cook.custom_minimum_size = Vector2(120, 58)

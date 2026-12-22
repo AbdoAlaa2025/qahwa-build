@@ -11,7 +11,7 @@ func build_content() -> void:
 	var row := UITheme.hbox(12)
 	content.add_child(row)
 	var line := L.t("reviews_average_none") if n == 0 else L.t("reviews_average", {"value": Reviews.average_text()})
-	var lbl := UITheme.label(line, 22, UITheme.COL_GOLD, true)
+	var lbl := UITheme.label(line, 22, UITheme.COL_TEXT_ACCENT, true)
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(lbl)
@@ -25,7 +25,7 @@ func build_content() -> void:
 		content.add_child(UITheme.label(L.t("reviews_count_line", {"value": word}), 20, UITheme.COL_MUTED))
 	content.add_child(UITheme.spacer(8))
 
-	content.add_child(UITheme.label(L.t("language"), 21, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("language"), 21, UITheme.COL_TEXT_ACCENT))
 	var lang_row := UITheme.hbox(10)
 	content.add_child(lang_row)
 	var ar_btn := UITheme.button("العربية", 58, 21)
@@ -37,7 +37,7 @@ func build_content() -> void:
 	en_btn.pressed.connect(_set_locale.bind("en"))
 	lang_row.add_child(en_btn)
 
-	content.add_child(UITheme.label(L.t("music"), 21, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("music"), 21, UITheme.COL_TEXT_ACCENT))
 	var music := HSlider.new()
 	music.min_value = 0.0
 	music.max_value = 1.0
@@ -47,7 +47,7 @@ func build_content() -> void:
 	music.value_changed.connect(_on_music)
 	content.add_child(music)
 
-	content.add_child(UITheme.label(L.t("sfx"), 21, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("sfx"), 21, UITheme.COL_TEXT_ACCENT))
 	var sfx := HSlider.new()
 	sfx.min_value = 0.0
 	sfx.max_value = 1.0
@@ -168,14 +168,14 @@ func _ask_import(text: String, info: Dictionary) -> void:
 	dialog.get_label().add_theme_color_override("font_color", UITheme.COL_CREAM)
 	dialog.get_label().add_theme_font_size_override("font_size", 20)
 	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(Color(0.12, 0.09, 0.06, 1.0), 18, 2, UITheme.COL_GOLD))
-	dialog.add_theme_color_override("title_color", UITheme.COL_GOLD)
+	dialog.add_theme_color_override("title_color", UITheme.COL_TEXT_ACCENT)
 	dialog.add_theme_font_size_override("title_font_size", 20)
 	dialog.min_size = Vector2i(620, 0)
 	dialog.borderless = true
 	var ok := dialog.get_ok_button()
 	ok.add_theme_stylebox_override("normal", UITheme.box(Color(0.20, 0.08, 0.08, 1.0), 12, 2, UITheme.COL_RED))
 	ok.add_theme_stylebox_override("hover", UITheme.box(Color(0.28, 0.10, 0.10, 1.0), 12, 2, UITheme.COL_RED))
-	ok.add_theme_color_override("font_color", UITheme.COL_RED)
+	ok.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 	ok.add_theme_color_override("font_hover_color", UITheme.COL_RED)
 	UITheme.primary(dialog.get_cancel_button())
 	var bar := ok.get_parent()
@@ -219,14 +219,14 @@ func _on_delete() -> void:
 	dialog.get_label().add_theme_color_override("font_color", UITheme.COL_CREAM)
 	dialog.get_label().add_theme_font_size_override("font_size", 20)
 	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(Color(0.12, 0.09, 0.06, 1.0), 18, 2, UITheme.COL_GOLD))
-	dialog.add_theme_color_override("title_color", UITheme.COL_GOLD)
+	dialog.add_theme_color_override("title_color", UITheme.COL_TEXT_ACCENT)
 	dialog.add_theme_font_size_override("title_font_size", 20)
 	dialog.min_size = Vector2i(560, 0)
 	dialog.borderless = true
 	var ok := dialog.get_ok_button()
 	ok.add_theme_stylebox_override("normal", UITheme.box(Color(0.20, 0.08, 0.08, 1.0), 12, 2, UITheme.COL_RED))
 	ok.add_theme_stylebox_override("hover", UITheme.box(Color(0.28, 0.10, 0.10, 1.0), 12, 2, UITheme.COL_RED))
-	ok.add_theme_color_override("font_color", UITheme.COL_RED)
+	ok.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 	ok.add_theme_color_override("font_hover_color", UITheme.COL_RED)
 	UITheme.primary(dialog.get_cancel_button())
 	# «إلغاء» أول عنصر = أقصى اليمين في واجهة عربية

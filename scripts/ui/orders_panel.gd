@@ -22,7 +22,7 @@ func _soft_refresh() -> void:
 		_refresh()
 
 func build_content() -> void:
-	content.add_child(UITheme.label(L.t("orders_offered"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("orders_offered"), 24, UITheme.COL_TEXT_ACCENT))
 	var pending: Array = Orders.pending
 	if pending.is_empty():
 		content.add_child(UITheme.label(L.t("orders_empty_offered"), 19, UITheme.COL_MUTED))
@@ -30,7 +30,7 @@ func build_content() -> void:
 		content.add_child(_offered_card(o))
 
 	content.add_child(UITheme.spacer(12))
-	content.add_child(UITheme.label(L.t("orders_active"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("orders_active"), 24, UITheme.COL_TEXT_ACCENT))
 	var active: Array = Orders.active
 	if active.is_empty():
 		content.add_child(UITheme.label(L.t("orders_empty_active"), 19, UITheme.COL_MUTED))
@@ -46,7 +46,7 @@ func _card_head(order: Dictionary) -> HBoxContainer:
 	}), 21, UITheme.COL_CREAM, true)
 	# نوع الطلب الأول في الصف (يمين في العربي): تيك أواي / توصيل / كاترينج
 	var kind := String(order.get("kind", "delivery"))
-	var kind_color: Color = UITheme.COL_GOLD if kind == "catering" else UITheme.COL_TEAL
+	var kind_color: Color = UITheme.COL_TEXT_ACCENT if kind == "catering" else UITheme.COL_TEAL
 	var kind_label := UITheme.label(L.t("order_kind_" + kind), 17, kind_color)
 	kind_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	kind_label.custom_minimum_size = Vector2(76, 0)
@@ -61,7 +61,7 @@ func _card_meta(order: Dictionary) -> Label:
 	var meta := UITheme.label(L.t("order_card_meta", {
 		"pay": L.money(int(order.get("pay", 0))),
 		"sec": L.duration(int(ceil(left))),
-	}), 19, UITheme.COL_RED if late else UITheme.COL_MUTED)
+	}), 19, UITheme.COL_TEXT_DANGER if late else UITheme.COL_MUTED)
 	return meta
 
 ## الكاترينج طلب كبير: كارت بحدّ ذهبي أتخن شوية عشان يبان من بعيد.
@@ -112,7 +112,7 @@ func _active_card(order: Dictionary) -> PanelContainer:
 	deliver.pressed.connect(_on_deliver.bind(uid))
 	col.add_child(deliver)
 	if not ready:
-		col.add_child(UITheme.label(L.t("order_not_ready"), 18, UITheme.COL_GOLD))
+		col.add_child(UITheme.label(L.t("order_not_ready"), 18, UITheme.COL_TEXT_ACCENT))
 	return card
 
 ## سطر الأطباق: الموجود في سطر عادي، والناقص في سطر أحمر واحد «ناقصك: …».
@@ -149,7 +149,7 @@ func _dish_line(order: Dictionary) -> VBoxContainer:
 	if have_row.get_child_count() > 0:
 		col.add_child(have_row)
 	if not missing.is_empty():
-		var short := UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 21, UITheme.COL_RED)
+		var short := UITheme.label(L.t("order_short", {"items": "، ".join(missing)}), 21, UITheme.COL_TEXT_DANGER)
 		short.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		short.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		short.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

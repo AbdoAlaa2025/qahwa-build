@@ -8,7 +8,7 @@ func build_content() -> void:
 		content.add_child(_recipe_card(Data.recipe(rid)))
 
 	content.add_child(UITheme.spacer(14))
-	content.add_child(UITheme.label(L.t("planned_badge"), 20, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("planned_badge"), 20, UITheme.COL_TEXT_ACCENT))
 	var planned_names: Array[String] = []
 	for entry in Data.catalog.get("items", []):
 		var e: Dictionary = entry
@@ -40,7 +40,7 @@ func _recipe_card(recipe: Dictionary) -> PanelContainer:
 
 	var details := "%s: %s، %s: %s" % [L.t("price_label"), L.money(int(recipe.get("sell_price", 0))),
 		L.t("prep_time_label"), L.seconds(int(recipe.get("prep_time", 0)))]
-	col.add_child(UITheme.label(details, 18, UITheme.COL_GOLD))
+	col.add_child(UITheme.label(details, 18, UITheme.COL_TEXT_ACCENT))
 
 	var ing_parts: Array[String] = []
 	var ings: Dictionary = recipe.get("ingredients", {})
@@ -51,5 +51,5 @@ func _recipe_card(recipe: Dictionary) -> PanelContainer:
 
 	if not unlocked:
 		var lock_text := L.t("unlock_level_label", {"value": L.num(int(recipe.get("unlock_level", 1)))})
-		col.add_child(UITheme.label(lock_text, 17, UITheme.COL_RED))
+		col.add_child(UITheme.label(lock_text, 17, UITheme.COL_TEXT_DANGER))
 	return card

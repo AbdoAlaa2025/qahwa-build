@@ -22,7 +22,7 @@ func _daily_card() -> void:
 
 	var head := UITheme.hbox(8)
 	col.add_child(head)
-	var title := UITheme.label(L.t("daily_title"), 21, UITheme.COL_GOLD, true)
+	var title := UITheme.label(L.t("daily_title"), 21, UITheme.COL_TEXT_ACCENT, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	head.add_child(UITheme.label(L.t("daily_day_line", {"n": L.num(Daily.next_day())}), 18, UITheme.COL_MUTED))
@@ -52,7 +52,7 @@ func _on_daily_claim() -> void:
 	_refresh()
 
 func _section(title_key: String, rows: Array) -> void:
-	content.add_child(UITheme.label(L.t(title_key), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t(title_key), 24, UITheme.COL_TEXT_ACCENT))
 	for row in rows:
 		content.add_child(_mission_card(row))
 
@@ -106,7 +106,7 @@ func _mission_card(row: Dictionary) -> PanelContainer:
 	if int(reward.get("xp", 0)) > 0:
 		parts.append(L.count_noun(int(reward["xp"]), "xp"))
 	if not parts.is_empty():
-		var reward_label := UITheme.label(L.t("reward_label") + ": " + " و".join(parts), 17, UITheme.COL_GOLD, true)
+		var reward_label := UITheme.label(L.t("reward_label") + ": " + " و".join(parts), 17, UITheme.COL_TEXT_ACCENT, true)
 		reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reward_label.size_flags_stretch_ratio = 1.0
 		reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

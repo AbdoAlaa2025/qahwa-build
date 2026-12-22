@@ -16,6 +16,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var p: PanelBase = cafe.hud.open_panel("shop")
 	await get_tree().create_timer(0.8).timeout
+	await _shot("72_shop_top")
 	var sc: ScrollContainer = null
 	for n in p.find_children("*", "ScrollContainer", true, false):
 		sc = n as ScrollContainer

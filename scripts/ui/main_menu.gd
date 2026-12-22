@@ -43,7 +43,7 @@ func _ready() -> void:
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	col.add_child(logo)
 
-	var title := UITheme.label(L.t("app_title"), 38, UITheme.COL_GOLD)
+	var title := UITheme.label(L.t("app_title"), 38, UITheme.COL_TEXT_ACCENT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 
@@ -98,7 +98,7 @@ func _build_profile(col: VBoxContainer) -> void:
 	var inner := UITheme.vbox(6)
 	card.add_child(inner)
 
-	var ttl := UITheme.label(L.t("profile_title"), 18, UITheme.COL_GOLD)
+	var ttl := UITheme.label(L.t("profile_title"), 18, UITheme.COL_TEXT_ACCENT)
 	ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inner.add_child(ttl)
 
@@ -165,7 +165,7 @@ func _on_save_profile() -> void:
 			profile_status.text = L.t("profile_saved", {"name": Profile.display_name()})
 	else:
 		if profile_status != null:
-			profile_status.add_theme_color_override("font_color", UITheme.COL_RED)
+			profile_status.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 			profile_status.text = L.t("profile_need")
 
 func _on_continue() -> void:
@@ -182,7 +182,7 @@ func _on_new_game() -> void:
 	Audio.play_sfx("click")
 	if not Profile.has_profile():
 		if profile_status != null:
-			profile_status.add_theme_color_override("font_color", UITheme.COL_RED)
+			profile_status.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
 			profile_status.text = L.t("profile_need")
 		if profile_name_edit != null:
 			profile_name_edit.grab_focus()

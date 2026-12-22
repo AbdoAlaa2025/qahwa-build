@@ -16,11 +16,11 @@ func build_content() -> void:
 		# سطر لكل رقم: «٠ ج.م، عدد الفريق ٠» كانت بتتلخبط في العرض
 		content.add_child(UITheme.label(L.t("staff_wages_line", {"value": L.money(wages)}), 22, UITheme.COL_MUTED, true))
 		content.add_child(UITheme.label(L.t("staff_team_line", {"count": L.count_noun(team.size(), "worker")}), 22, UITheme.COL_MUTED, true))
-		content.add_child(UITheme.label(L.t("staff_current"), 24, UITheme.COL_GOLD))
+		content.add_child(UITheme.label(L.t("staff_current"), 24, UITheme.COL_TEXT_ACCENT))
 		for m in team:
 			content.add_child(_hired_card(m))
 
-	content.add_child(UITheme.label(L.t("staff_hire"), 24, UITheme.COL_GOLD))
+	content.add_child(UITheme.label(L.t("staff_hire"), 24, UITheme.COL_TEXT_ACCENT))
 	for d in Staff.types():
 		content.add_child(_type_card(d))
 
@@ -95,7 +95,7 @@ func _type_card(def: Dictionary) -> Control:
 	var type_id := String(def.get("id", ""))
 	var unlock := int(def.get("unlock_level", 1))
 	if GameState.level < unlock:
-		col2.add_child(UITheme.label(L.t("staff_locked_level", {"value": L.num(unlock)}), 18, UITheme.COL_RED))
+		col2.add_child(UITheme.label(L.t("staff_locked_level", {"value": L.num(unlock)}), 18, UITheme.COL_TEXT_DANGER))
 	else:
 		var hire := UITheme.button(L.t("staff_hire_btn", {"value": L.money(int(def.get("hire_cost", 0)))}), 56, 19)
 		hire.disabled = not Economy.can_afford(int(def.get("hire_cost", 0)))

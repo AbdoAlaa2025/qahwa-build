@@ -7,7 +7,7 @@ func build_content() -> void:
 	var n := Reviews.count()
 	# لو مفيش تقييمات: كلام بدل «★ —» — الشرطة مش قيمة
 	var head_text := L.t("reviews_average_none") if n == 0 else L.t("reviews_average", {"value": Reviews.average_text()})
-	var head := UITheme.label(head_text, 26, UITheme.COL_GOLD)
+	var head := UITheme.label(head_text, 26, UITheme.COL_TEXT_ACCENT)
 	content.add_child(head)
 	# صفر مش معلومة: السطر بيتشال خالص بدل «آخر ٠ تقييم»
 	if n > 0:
@@ -30,7 +30,7 @@ func build_content() -> void:
 		for i in 5:
 			stars += "★" if i < star_count else "☆"
 		# عزل اتجاهي: النجوم تتقري من اليمين للشمال بنفس الترتيب
-		col.add_child(UITheme.label(stars, 20, UITheme.COL_GOLD))
+		col.add_child(UITheme.label(stars, 20, UITheme.COL_TEXT_ACCENT))
 		var text := UITheme.label(String(r.get("text", "")), 19, UITheme.COL_CREAM, true)
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		col.add_child(text)

@@ -162,9 +162,9 @@ func _furniture_card(item: Dictionary) -> PanelContainer:
 	row.add_child(col)
 	col.add_child(UITheme.label(L.name_of(item), 21, UITheme.COL_CREAM))
 	col.add_child(UITheme.label("%s: %s، %s: %s" % [L.t("price_label"), L.money(int(item.get("price", 0))),
-		L.t("shop_style"), String(item.get("style", ""))], 17, UITheme.COL_GOLD))
+		L.t("shop_style"), String(item.get("style", ""))], 17, UITheme.COL_TEXT_ACCENT))
 	if int(item.get("unlock_level", 1)) > GameState.level:
-		col.add_child(UITheme.label(L.t("unlock_level_label", {"value": L.num(int(item.get("unlock_level", 1)))}), 16, UITheme.COL_RED))
+		col.add_child(UITheme.label(L.t("unlock_level_label", {"value": L.num(int(item.get("unlock_level", 1)))}), 16, UITheme.COL_TEXT_DANGER))
 
 	var buy := UITheme.button(L.t("buy"), 58, 20)
 	buy.custom_minimum_size = Vector2(130, 58)
