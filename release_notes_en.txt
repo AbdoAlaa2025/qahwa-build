@@ -1,2 +1,2 @@
-0.9.6
-- The app now logs the update button position and the install result, so a failure shows exactly where it stopped.
+0.9.7
+- Update-path test release: no user-facing changes beyond logging the install result.

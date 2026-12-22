@@ -1,107 +1,103 @@
 #!/usr/bin/env bash
-# اختبار ترقية حقيقي: تثبيت نسخة قديمة، نخلي التطبيق يلاقي الجديدة في الفيد،
-# ندوس «تحديث» جوّه اللعبة، ونتأكد إن شاشة التثبيت بتاعة النظام فتحت والتطبيق اتحدّث.
-# الهدف: نثبت إن زر التحديث بيفتح شاشة التثبيت فعلًا (كان الـauthority غلط والاستثناء مبلوع).
+# اختبار ترقية حقيقي من جوّه التطبيق.
+# جودوت بترسم واجهتها بنفسها، فـuiautomator مش شايف الزراير — كل الأدلة من لوج التطبيق:
+#   UPDATE_FOUND  → الديالوج اتعرض
+#   UPDATE_UI     → موضع زر «حدّث الآن» الحقيقي
+#   UPDATE_TAP    → الدوسة وصلت للزر
+#   Installer.install start / FAILED → نتيجة تسليم الملف لمثبّت النظام
+# وبعدها versionCode من الجهاز.
 set -uo pipefail
-
 OLD_URL="${OLD_APK_URL:?OLD_APK_URL مطلوب}"
 PKG="com.aladdinadv.qahwetmasryeen"
 OUT="${OUT_DIR:-/tmp/upgrade-shots}"
-mkdir -p "$OUT"
 EXPECT_CODE="${EXPECT_VERSION_CODE:-}"
+mkdir -p "$OUT"
+: > "$OUT/upgrade.log"
 
+say() { echo "$@" | tee -a "$OUT/upgrade.log"; }
 shot() { adb exec-out screencap -p > "$OUT/$1" 2>/dev/null || true; }
-dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null; }
-
-# بيدوّر على نص في ui.xml ويدوس في نص العنصر. بيرجع 0 لو داس.
-tap_text() {
-	local want="$1"
-	dump > "$OUT/ui_now.xml"
-	python3 - "$OUT/ui_now.xml" "$want" <<'PY'
-import re, subprocess, sys
-xml, want = sys.argv[1], sys.argv[2]
-try:
-    data = open(xml, encoding='utf-8').read()
-except Exception:
-    sys.exit(2)
-for m in re.finditer(r'<node[^>]*>', data):
-    tag = m.group(0)
-    t = re.search(r'text="([^"]*)"', tag)
-    if not t:
-        continue
-    got = t.group(1).strip()
-    if got != want:          # مطابقة كاملة: «تحديث» موجودة جوه «التأكد من التحديث»
-        continue
-    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
-    if not b:
-        continue
-    x1, y1, x2, y2 = map(int, b.groups())
-    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-    print("tap '%s' at %d,%d (bounds %d,%d-%d,%d)" % (want, cx, cy, x1, y1, x2, y2))
-    subprocess.run(["adb", "shell", "input", "tap", str(cx), str(cy)], check=False)
-    sys.exit(0)
-print("NOT FOUND: %s" % want)
-sys.exit(1)
-PY
-}
-
+logcat_has() { adb logcat -d 2>/dev/null | grep -q "$1"; }
+logcat_get() { adb logcat -d 2>/dev/null | grep "$1" | tail -1; }
 focus() { adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus; }
 
-echo "— تثبيت النسخة القديمة"
-adb install -r -g /tmp/old.apk || { echo "FAIL: تثبيت النسخة القديمة فشل"; exit 1; }
+say "— تثبيت النسخة القديمة"
+adb logcat -c >/dev/null 2>&1
+adb install -r -g /tmp/old.apk || { say "FAIL: تثبيت النسخة القديمة فشل"; exit 1; }
 adb shell am force-stop "$PKG" >/dev/null 2>&1
 adb shell am start -n "$PKG/com.godot.game.GodotAppLauncher" >/dev/null 2>&1
 
-echo "— استنى ديالوج التحديث يظهر (من غير sleep أعمى)"
-seen=0
+say "— استنى UPDATE_FOUND (ديالوج التحديث اتعرض)"
+found=0
 for i in $(seq 1 24); do
 	sleep 5
-	if dump | grep -q "في تحديث جديد"; then seen=1; echo "dialog seen after $((i*5))s"; break; fi
+	if logcat_has "UPDATE_FOUND"; then found=1; say "$(logcat_get UPDATE_FOUND)"; break; fi
 done
-[ "$seen" = "1" ] || { echo "FAIL: ديالوج التحديث مظهرش — التطبيق مش شايف نسخة أحدث في الفيد"; shot 0_no_dialog.png; exit 1; }
-shot 1_update_dialog.png
-
-echo "— دوس «حدّث الآن» جوّه اللعبة"
-tap_text "حدّث الآن" || { echo "FAIL: مفيش زر «حدّث الآن» في الـui"; cp "$OUT/ui_now.xml" "$OUT/ui_fail.xml"; shot 1b_no_button.png; exit 1; }
-sleep 5; shot 2_downloading.png
-# نستنى التنزيل والتحقق يخلصوا (46 ميجا على محاكي)
-for i in $(seq 1 36); do
-	sleep 5
-	if dump | grep -q "التحديث جاهز للتثبيت"; then echo "ready after $((i*5))s"; break; fi
-done
-shot 2b_ready.png
-
-echo "— استنى شاشة التثبيت بتاعة النظام"
-inst=0
-for i in $(seq 1 30); do
-	sleep 5
-	f="$(focus)"
-	case "$f" in
-		*packageinstaller*|*PackageInstaller*|*permissioncontroller*)
-			inst=1; echo "installer focus: $f"; break ;;
-	esac
-done
-if [ "$inst" != "1" ]; then
-	echo "FAIL: شاشة التثبيت مفتحتش — focus=$(focus)"
-	adb logcat -d 2>/dev/null | grep -E "QahwaUpdate|installApk" | tail -15
-	shot 3_no_installer.png
+if [ "$found" != "1" ]; then
+	say "FAIL: الديالوج ما اتعرضش — مفيش UPDATE_FOUND في اللوج"
+	adb logcat -d 2>/dev/null | grep -iE "QahwaUpdate|Updater|update" | tail -15 | tee -a "$OUT/upgrade.log"
+	shot 0_no_dialog.png
 	exit 1
 fi
-shot 3_installer.png
+shot 1_update_dialog.png
 
-echo "— دوس تثبيت/تحديث في شاشة النظام"
-tap_text "تحديث" || tap_text "تثبيت" || tap_text "تحديث التطبيق" || tap_text "Install" || tap_text "Update" || true
-for i in $(seq 1 18); do
+say "— استنى UPDATE_UI (موضع زر «حدّث الآن»)"
+ui=0
+for i in $(seq 1 12); do
+	sleep 2
+	line="$(logcat_get 'UPDATE_UI now=')"
+	if [ -n "$line" ]; then ui=1; say "$line"; break; fi
+done
+if [ "$ui" != "1" ]; then say "FAIL: مفيش UPDATE_UI — الزر ماترسمش"; shot 1b_no_ui.png; exit 1; fi
+COORDS=$(echo "$line" | sed -n 's/.*now=\([0-9]*\),\([0-9]*\),\([0-9]*\),\([0-9]*\).*/\1 \2 \3 \4/p')
+read -r X Y W H <<< "$COORDS"
+CX=$((X + W / 2)); CY=$((Y + H / 2))
+say "— دوس «حدّث الآن» عند $CX,$CY (مستطيل $X,$Y,$W,$H)"
+adb shell input tap "$CX" "$CY"
+
+say "— استنى الدوسة توصل للزر (UPDATE_TAP)"
+tapped=0
+for i in $(seq 1 10); do
+	sleep 2
+	if logcat_has "UPDATE_TAP"; then tapped=1; say "$(logcat_get UPDATE_TAP)"; break; fi
+done
+[ "$tapped" = "1" ] || { say "FAIL: الدوسة ما وصلتش للزر — الإحداثيات غلط"; shot 2_no_tap.png; exit 1; }
+sleep 5; shot 2_downloading.png
+
+say "— استنى نتيجة التسليم للمثبّت (Installer.install)"
+result=""
+for i in $(seq 1 60); do
+	sleep 5
+	if logcat_has "Installer.install FAILED"; then result="failed"; say "$(logcat_get 'Installer.install FAILED')"; break; fi
+	if logcat_has "Installer.install start"; then result="started"; say "$(logcat_get 'Installer.install start')"; break; fi
+done
+if [ "$result" = "failed" ]; then
+	say "FAIL: Installer.install رما استثناء — السبب في السطر اللي فوق"
+	shot 3_install_failed.png
+	exit 1
+fi
+[ "$result" = "started" ] || { say "FAIL: التنزيل ما خلصش خلال ٥ دقايق"; adb logcat -d | grep -i "updater\|download" | tail -10 | tee -a "$OUT/upgrade.log"; shot 3_no_install.png; exit 1; }
+
+say "— شاشة التثبيت بتاعة النظام"
+inst=0
+for i in $(seq 1 12); do
+	sleep 3
+	f="$(focus)"
+	case "$f" in *ackageinstaller*|*permissioncontroller*) inst=1; say "installer focus: $f"; break ;; esac
+done
+shot 3_installer.png
+[ "$inst" = "1" ] || say "WARN: شاشة التثبيت مش في الفوكس — focus=$(focus)"
+
+say "— استنى التثبيت يخلص واقرا versionCode من الجهاز"
+for i in $(seq 1 24); do
 	sleep 5
 	code=$(adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 versionCode | tr -dc '0-9')
-	echo "installed versionCode=$code"
 	if [ -n "$EXPECT_CODE" ] && [ "$code" = "$EXPECT_CODE" ]; then
-		echo "UPGRADE_OK: التطبيق بقى vc$code"
+		say "UPGRADE_OK: versionCode=$code"
 		shot 4_after_install.png
 		exit 0
 	fi
 done
-echo "FAIL: التطبيق ماتحدّثش — آخر versionCode=$code (المطلوب $EXPECT_CODE)"
-adb logcat -d 2>/dev/null | grep -E "QahwaUpdate|installApk|PackageInstaller" | tail -20
+say "FAIL: التطبيق ماتحدّثش — آخر versionCode=$code (المطلوب $EXPECT_CODE)"
+adb logcat -d 2>/dev/null | grep -iE "QahwaUpdate|installApk|Installer|PackageInstaller" | tail -20 | tee -a "$OUT/upgrade.log"
 shot 4_after_install.png
 exit 1
