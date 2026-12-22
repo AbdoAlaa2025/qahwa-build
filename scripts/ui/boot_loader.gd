@@ -25,6 +25,15 @@ var title_label: Label = null
 var _hint_base := ""
 var _dots := 0
 var _dots_timer: Timer = null
+var year_label: Label = null
+var greeting_label: Label = null
+
+## ثيم ٢٠٢٧ (معتمد من الوالد ١:٥٢م): خلفية #FDF2E2 · أساسي #63371F · لودر #6B3E26
+const THEME_BG := Color("fdf2e2")
+const THEME_PRIMARY := Color("63371f")
+const THEME_PRIMARY_SOFT := Color("6b3e26")
+const THEME_LOADER := Color("6b3e26")
+const FONT_PATH := "res://assets/fonts/Lalezar-Regular.ttf"
 ## أقل مدة تفضل فيها شاشة التحميل ظاهرة — شاشة بتلمع وتختفي مش بتقرا كتحميل
 const MIN_VISIBLE_SEC := 1.6
 var _t0 := 0
@@ -33,6 +42,22 @@ var _done_weight := 0.0
 var _total_weight := 0.0
 var _update_panel: UpdatePanel = null
 var _update_arrived := false
+
+## حركة شاشة الدخول (ثيم ٢٠٢٧): الاسم ٣٠٠ms · ٢٠٢٧ fade+scale ٥٠٠ms بعد ١٢٠ms · التحية ٣٠٠ms بعد ١٥٠ms
+func _animate_in() -> void:
+	if title_label == null or year_label == null or greeting_label == null:
+		return
+	title_label.modulate.a = 0.0
+	year_label.modulate.a = 0.0
+	year_label.scale = Vector2(0.96, 0.96)
+	greeting_label.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(title_label, "modulate:a", 1.0, 0.30)
+	t.tween_interval(0.12)
+	t.tween_property(year_label, "modulate:a", 1.0, 0.50).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(year_label, "scale", Vector2.ONE, 0.50).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_interval(0.15)
+	t.tween_property(greeting_label, "modulate:a", 1.0, 0.30)
 
 func _ready() -> void:
 	_t0 = Time.get_ticks_msec()
@@ -50,8 +75,9 @@ func _build_ui() -> void:
 	theme = UITheme.build()
 	layout_direction = L.layout_direction()
 
+	# ثيم ٢٠٢٧: خلفية كريمية دافية، ونص بني قهوة — نفس هوية التطبيق
 	var bg := ColorRect.new()
-	bg.color = UITheme.COL_BG
+	bg.color = THEME_BG
 	bg.position = Vector2.ZERO
 	bg.size = vp
 	add_child(bg)
@@ -61,39 +87,53 @@ func _build_ui() -> void:
 	center.size = vp
 	add_child(center)
 
-	var col := UITheme.vbox(14)
-	col.custom_minimum_size = Vector2(620, 0)
+	var col := UITheme.vbox(int(vp.y * 0.02))
+	col.custom_minimum_size = Vector2(vp.x * 0.82, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.add_child(col)
 
-	logo = TextureRect.new()
-	logo.texture = load("res://assets/art/ui/logo.png")
-	logo.custom_minimum_size = Vector2(0, 150)
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	col.add_child(logo)
+	# مفيش لوجو ومفيش ووترمارك على شاشة الدخول (قاعدة الوالد) — الاسم والزخرفة بس
+	var font := load(FONT_PATH) as Font
 
-	title_label = UITheme.label(L.t("app_title"), 34, UITheme.COL_GOLD)
+	# المقاسات نسبية لارتفاع الشاشة — تشتغل على ١٢٨٠×٧٢٠ و١٩٢٠×١٠٨٠ زي بعض
+	title_label = UITheme.label(L.t("app_title"), int(vp.y * 0.085), THEME_PRIMARY)
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if font != null:
+		title_label.add_theme_font_override("font", font)
 	col.add_child(title_label)
 
+	year_label = UITheme.label("2027", int(vp.y * 0.17), THEME_PRIMARY)
+	year_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	year_label.pivot_offset = Vector2(vp.x * 0.41, vp.y * 0.085)
+	if font != null:
+		year_label.add_theme_font_override("font", font)
+	col.add_child(year_label)
+
+	greeting_label = UITheme.label("سنة جديدة سعيدة", int(vp.y * 0.055), THEME_PRIMARY_SOFT)
+	greeting_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if font != null:
+		greeting_label.add_theme_font_override("font", font)
+	col.add_child(greeting_label)
+
 	bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(0, 14)
+	bar.custom_minimum_size = Vector2(0, int(vp.y * 0.02))
 	bar.max_value = 100.0
 	bar.value = 0.0
 	bar.show_percentage = false
 	# المسار أبيض بحدود نعناعي والحشو نعناعي — الشريط يبان على الخلفية الفاتحة
-	bar.add_theme_stylebox_override("background", UITheme.box(UITheme.COL_PANEL, 9, 2, UITheme.COL_GOLD))
-	bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.COL_GOLD, 9, 0, UITheme.COL_GOLD))
+	bar.add_theme_stylebox_override("background", UITheme.box(Color(1, 1, 1, 0.65), 9, 2, THEME_LOADER))
+	bar.add_theme_stylebox_override("fill", UITheme.box(THEME_LOADER, 9, 0, THEME_LOADER))
 	col.add_child(bar)
 
-	step_label = UITheme.label("", 20, UITheme.COL_CREAM)
+	step_label = UITheme.label("", int(vp.y * 0.028), THEME_PRIMARY)
 	step_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(step_label)
 
-	hint_label = UITheme.label("", 16, UITheme.COL_MUTED)
+	hint_label = UITheme.label("", int(vp.y * 0.022), THEME_PRIMARY_SOFT)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(hint_label)
+
+	_animate_in()
 
 	_dots_timer = Timer.new()
 	_dots_timer.wait_time = 0.35

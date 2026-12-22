@@ -18,5 +18,7 @@ func _ready() -> void:
 	await _shot("200_boot_start")
 	await get_tree().create_timer(0.35).timeout
 	await _shot("201_boot_mid")
+	await get_tree().create_timer(1.2).timeout
+	await _shot("202_boot_full")
 	print("BOOT SHOT done")
 	get_tree().quit(0)

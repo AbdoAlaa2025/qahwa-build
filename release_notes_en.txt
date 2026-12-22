@@ -1,2 +1,2 @@
-0.9.9
-- Fixes a 0.9.8 defect that prevented the main menu script from loading. No other user-facing change.
+0.10.0
+- The entry screen now carries the 2027 theme: name, 2027 and a New Year greeting in Lalezar on a warm cream background, with a quiet entrance animation.
