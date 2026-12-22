@@ -33,11 +33,11 @@ const MIN_VISIBLE_SEC := 1.6
 ## مسرح التصميم: طبق ثيم ٢٠٢٧ المعتمد ٢٤٠٠×١٠٨٠، والنص في مستطيلاته بالبكسل من الركن الأعلى-شمال.
 ## المسرح بيتغطّى (cover) على أي شاشة: أضيق من ٢٠:٩ بيتقص من الجنبين والنص بيفضل في مكانه.
 const STAGE := Vector2(2400, 1080)
-const RECT_TITLE := Rect2(905, 181, 587, 101)
-const RECT_YEAR := Rect2(804, 564, 792, 232)
-const RECT_GREET := Rect2(834, 863, 732, 98)
-const RECT_BAR := Rect2(1008, 988, 384, 6)
-const RECT_STEP := Rect2(880, 1016, 640, 34)
+const RECT_TITLE := Rect2(905, 165, 587, 101)
+const RECT_YEAR := Rect2(804, 445, 792, 232)
+const RECT_GREET := Rect2(834, 815, 732, 98)
+const RECT_BAR := Rect2(1008, 977, 384, 5)
+const RECT_STEP := Rect2(880, 1000, 640, 34)
 ## تصحيحات بالميلليمتر بعد قياس الرندر — بتتحرك بالبكسل على المسرح عشان الحبر يقع في مستطيله
 const NUDGE := {
 	"title": Vector2(-1.0, -0.5),
