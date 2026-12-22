@@ -205,6 +205,7 @@ func _on_new_game() -> void:
 	Router.goto_cafe_loading()
 
 func _on_update_found(info: Dictionary) -> void:
+	print("UPDATE_FOUND ver=", info.get("version_name", ""), " code=", info.get("version_code", ""))
 	if update_panel == null:
 		update_panel = UpdatePanel.new()
 		update_panel.setup_update(info)

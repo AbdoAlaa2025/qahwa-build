@@ -24,6 +24,19 @@ func _ready() -> void:
 	Updater.download_progress.connect(_on_progress)
 	Updater.download_failed.connect(_on_failed)
 	Updater.download_finished.connect(_on_finished)
+	# تشخيص: موضع زر «حدّث الآن» على الشاشة — عشان اختبار المحاكي يدوس عليه
+	# بالاحداثيات الحقيقية (جودوت بترسم بنفسها، فـuiautomator مش شايف الزراير)
+	_report_layout.call_deferred()
+
+func _report_layout() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if action_button != null:
+		var r := action_button.get_global_rect()
+		print("UPDATE_UI now=%d,%d,%d,%d" % [int(r.position.x), int(r.position.y), int(r.size.x), int(r.size.y)])
+	if later_button != null:
+		var r2 := later_button.get_global_rect()
+		print("UPDATE_UI later=%d,%d,%d,%d" % [int(r2.position.x), int(r2.position.y), int(r2.size.x), int(r2.size.y)])
 
 func build_content() -> void:
 	var version_name := String(info.get("version_name", ""))
@@ -62,6 +75,7 @@ func build_content() -> void:
 const BIG_DOWNLOAD_BYTES := 20 * 1024 * 1024
 
 func _on_action() -> void:
+	print("UPDATE_TAP action")
 	if not downloaded_path.is_empty():
 		_install()
 		return

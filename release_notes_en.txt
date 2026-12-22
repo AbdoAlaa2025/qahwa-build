@@ -1,2 +1,2 @@
-0.9.5
-- Update-path failures are now logged instead of being swallowed, so we can see the reason in the log.
+0.9.6
+- The app now logs the update button position and the install result, so a failure shows exactly where it stopped.

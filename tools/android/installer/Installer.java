@@ -56,6 +56,7 @@ public final class Installer {
 
     /** بيسلّم الـAPK لمثبّت النظام؛ أندرويد بيعرض نافذة تأكيد. */
     public static boolean install(String absPath) {
+        android.util.Log.i("QahwaUpdate", "Installer.install start path=" + absPath);
         try {
             File f = new File(absPath);
             if (!f.exists() || f.length() <= 0) {

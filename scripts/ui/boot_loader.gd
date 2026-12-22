@@ -208,6 +208,7 @@ func _check_update() -> void:
 		await get_tree().create_timer(0.2).timeout
 
 func _on_update_found(info: Dictionary) -> void:
+	print("UPDATE_FOUND ver=", info.get("version_name", ""), " code=", info.get("version_code", ""))
 	_update_arrived = true
 	step_label.text = "فيه تحديث جديد — التفاصيل تحت"
 	_hint_base = "جاري تحميل التحديث"
