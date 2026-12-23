@@ -48,9 +48,9 @@ class ChangelogGateTest(unittest.TestCase):
 
     def test_publish_path_runs_the_shared_guard_before_any_release_write(self):
         script = (TOOLS / "publish_apk.sh").read_text()
-        self.assertIn("changelog_guard.py", script)
+        self.assertIn("notes_gate.py", script)
         self.assertIn("changelog_required", script)
-        self.assertLess(script.index("changelog_guard.py"), script.index("gh release create"))
+        self.assertLess(script.index("notes_gate.py"), script.index("gh release create"))
 
     def test_publish_path_checks_notes_before_upload(self):
         script = (TOOLS / "publish_apk.sh").read_text()

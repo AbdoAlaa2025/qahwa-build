@@ -39,8 +39,11 @@ curl -fsSL "$REGISTRY_URL" -o "$tmp/fp.json"
 
 # سياسة السجل المركزي: changelog_required=true يعني مفيش رفع من غير وصف تغيير حقيقي.
 if [ "$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1])).get("changelog_required", False)).lower())' "$tmp/fp.json")" = "true" ]; then
-  python3 "$HERE/changelog_guard.py" --body-file "$tmp/release-notes.txt" --tag "$TAG" || {
-    echo "مرفوض: الوصف مش بيقول للمستخدم غيّر إيه (changelog_required في السجل المركزي)"; exit 8; }
+  # البوابة الموحّدة من السجل المركزي (release-registry 6d3b3f5): لازم الوصف يذكر
+  # نسخة الإصدار اللي بننشره، ومفيش قوالب فاضية. بنشغّل الفحص الذاتي بتاعها الأول.
+  python3 "$HERE/notes_gate.py" --self-test || { echo "مرفوض: بوابة الوصف نفسها بايظة"; exit 8; }
+  python3 "$HERE/notes_gate.py" --file "$tmp/release-notes.txt" --tag "$TAG" || {
+    echo "مرفوض: الوصف مش بيقول للمستخدم غيّر إيه في $TAG (notes_gate)"; exit 8; }
 else
   echo "تنبيه: السجل المركزي مش بيطلب وصف تغيير — فحص العربي بس"
 fi
