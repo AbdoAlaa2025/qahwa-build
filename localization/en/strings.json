@@ -68,6 +68,7 @@
     "customer_ordering": "Ordering",
     "customer_two": "{n} customers",
     "customer_waiting": "Waiting for the order",
+    "customer_waiting_more": "Waiting for the rest of the order ({served}/{total})",
     "customers_now": "Customers now: {value}",
     "daily_claim": "Claim",
     "daily_claimed": "Daily reward claimed: {value}",

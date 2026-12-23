@@ -117,7 +117,8 @@
    "walk_speed": 260.0,
    "weight": 0.07,
    "line_ar": "عايز أجرب الأكل المصري",
-   "line_en": "I want to try Egyptian food"
+   "line_en": "I want to try Egyptian food",
+   "max_dishes": 2
   },
   {
    "id": "businessman",
@@ -134,7 +135,8 @@
    "walk_speed": 286.0,
    "weight": 0.07,
    "line_ar": "قهوة واجتماع سريع",
-   "line_en": "Coffee and a quick meeting"
+   "line_en": "Coffee and a quick meeting",
+   "max_dishes": 2
   },
   {
    "id": "teacher",

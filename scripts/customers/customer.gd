@@ -196,7 +196,7 @@ func _set_state(new_state: int) -> void:
 			bubble_text = L.t("customer_ordering")
 			_place_order()
 		State.WAITING:
-			bubble_text = L.t("customer_waiting")
+			_refresh_wait_bubble()
 		State.EATING:
 			# بلا فقاعة وقت الأكل: الطبق على الترابيزة هو اللي بيقول إنه بياكل.
 			bubble_text = "" 
@@ -282,21 +282,47 @@ func _show_seat_overlay() -> void:
 	seat_overlay.position = seat.position - position
 	seat_overlay.visible = true
 
+## الطلب: صنف واحد أو أكتر حسب النمط (`max_dishes`). الفاتورة واحدة، والأطباق بتتقدم واحد ورا التاني.
+## `recipe_id` بيفضل «الطبق اللي مستني دوره» عشان الخدمة والجرسون يشتغلوا زي ما هما.
 func _place_order() -> void:
-	var pick := _choose_recipe()
-	if pick.is_empty():
+	var dishes := _choose_dishes()
+	if dishes.is_empty():
 		_leave(false)
 		return
-	var recipe := Data.recipe(pick)
+	var total := 0
+	for rid in dishes:
+		total += int(Data.recipe(rid).get("sell_price", 0))
+	var first := String(dishes[0])
 	order = {
 		"uid": uid * 1000 + int(Time.get_ticks_msec() % 1000),
 		"customer_uid": uid,
-		"recipe_id": pick,
-		"price": int(recipe.get("sell_price", 0)),
-		"category": String(recipe.get("category", "")),
+		"recipe_id": first,
+		"dishes": dishes,
+		"served": 0,
+		"price": total,
+		"category": String(Data.recipe(first).get("category", "")),
 		"archetype": String(archetype.get("id", "")),
 	}
 	EventBus.order_placed.emit(order)
+
+## كام طبق في الطلب الواحد: من النمط، والافتراضي صنف واحد زي الأول.
+func max_dishes() -> int:
+	return clampi(int(archetype.get("max_dishes", 1)), 1, 3)
+
+## بنختار أطباق مختلفة لنفس الطلب. لو مفيش غير طبق واحد متاح، الطلب بيرجع بصنف واحد.
+func _choose_dishes() -> Array[String]:
+	var out: Array[String] = []
+	var want := max_dishes()
+	var guard := 0
+	while out.size() < want and guard < 12:
+		guard += 1
+		var pick := _choose_recipe()
+		if pick.is_empty():
+			break
+		if out.has(pick):
+			continue
+		out.append(pick)
+	return out
 
 func _choose_recipe() -> String:
 	var budget := int(archetype.get("budget", 50))
@@ -343,7 +369,21 @@ func serve_from_inventory() -> bool:
 		return false
 	if not GameState.take_ready_meal(recipe_id):
 		return false
+	var served := int(order.get("served", 0)) + 1
+	order["served"] = served
 	EventBus.order_served.emit(order)
+	var dishes: Array = order.get("dishes", [recipe_id])
+	if served < dishes.size():
+		# لسه فاضل أطباق: بنقدّم الطبق اللي بعده والزبون يفضل مستني بدل ما ياكل
+		var next_id := String(dishes[served])
+		order["recipe_id"] = next_id
+		order["category"] = String(Data.recipe(next_id).get("category", ""))
+		claimed_by = -1
+		wait_elapsed = 0.0
+		# الصبر بيرجع جزء منه مع كل طبق بيتقدم — الطلب الكبير مش عقوبة
+		patience_left = maxf(patience_left, patience_total * 0.35)
+		_refresh_wait_bubble()
+		return true
 	eat_left = float(Data.recipe(recipe_id).get("eat_time", 8.0))
 	var ratio := clampf(patience_left / maxf(patience_total, 0.1), 0.0, 1.0)
 	satisfaction = roundf(100.0 * ratio * Staff.cleanliness_factor())
@@ -354,6 +394,17 @@ func serve_from_inventory() -> bool:
 	_set_state(State.EATING)
 	_show_dish(recipe_id)
 	return true
+
+## نص الفقاعة وقت الانتظار: الطلب اللي فيه أكتر من صنف بيقول فاضل منه كام.
+func _refresh_wait_bubble() -> void:
+	var dishes: Array = order.get("dishes", [])
+	var total := dishes.size()
+	if total > 1:
+		bubble_text = L.t("customer_waiting_more", {
+			"served": L.num(int(order.get("served", 0))),
+			"total": L.num(total)})
+	else:
+		bubble_text = L.t("customer_waiting")
 
 ## الجرسون بيحجز الزبون قبل ما يمشي ناحيته (زبون واحد لجرسون واحد).
 func claim_staff(staff_uid: int) -> bool:
@@ -378,13 +429,19 @@ func _pay() -> void:
 	Economy.award_once(tx, price + tip, 0, tx)
 	GameState.add_stat("customers_served", 1)
 	Staff.note_service_dirt()
-	var category := String(order.get("category", ""))
-	if category.begins_with("drinks"):
-		GameState.add_stat("drinks_sold", 1)
-	else:
-		GameState.add_stat("meals_sold", 1)
-	GameState.add_stat("recipe_sold:" + String(order.get("recipe_id", "")), 1)
-	Progression.add_xp(int(Data.recipe(String(order.get("recipe_id", ""))).get("xp", 1)), "order")
+	# كل طبق في الطلب بيتحسب لوحده (مشروبات/أكل + مبيعات + خبرة)، والفلوس مرة واحدة للفاتورة
+	var paid_dishes: Array = order.get("dishes", [])
+	if paid_dishes.is_empty() and not String(order.get("recipe_id", "")).is_empty():
+		paid_dishes = [order.get("recipe_id")]
+	for rid in paid_dishes:
+		var sold := Data.recipe(String(rid))
+		var category := String(sold.get("category", ""))
+		if category.begins_with("drinks"):
+			GameState.add_stat("drinks_sold", 1)
+		else:
+			GameState.add_stat("meals_sold", 1)
+		GameState.add_stat("recipe_sold:" + String(rid), 1)
+		Progression.add_xp(int(sold.get("xp", 1)), "order")
 	EventBus.order_paid.emit(order)
 	EventBus.notify.emit(L.t("order_paid", {"value": L.money(price + tip)}), "success")
 	Audio.play_sfx("coin")

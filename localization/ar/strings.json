@@ -68,6 +68,7 @@
     "customer_ordering": "بيطلب",
     "customer_two": "زبونين",
     "customer_waiting": "مستني طلبه",
+    "customer_waiting_more": "مستني باقي طلبه ({served}/{total})",
     "customers_now": "زباين دلوقتي: {value}",
     "daily_claim": "استلم",
     "daily_claimed": "استلمت مكافأة اليوم: {value}",
