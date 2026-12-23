@@ -85,5 +85,14 @@ func run() -> Array:
 	eq("served counted once", GameState.get_stat("customers_served"), 1)
 	eq("first dish counted in sales", GameState.get_stat("recipe_sold:" + String(dishes[0])), 1)
 	eq("second dish counted in sales", GameState.get_stat("recipe_sold:" + String(dishes[1])), 1)
+
+	# ٦) عدّاد الطلب المتعدد اللي بيظهر جنب صورة الطبق — لازم يتغيّر مع كل طبق
+	var cv: GDScript = load("res://scripts/gameplay/cafe_view.gd")
+	eq("single order has no badge", cv.multi_dish_badge({"dishes": ["a"], "served": 0}), "")
+	eq("badge starts at zero of two", cv.multi_dish_badge({"dishes": ["a", "b"], "served": 0}), "٠/٢")
+	eq("badge moves after the first dish", cv.multi_dish_badge({"dishes": ["a", "b"], "served": 1}), "١/٢")
+	eq("badge on a full order", cv.multi_dish_badge({"dishes": ["a", "b"], "served": 2}), "٢/٢")
+	eq("empty order has no badge", cv.multi_dish_badge({}), "")
+
 	_free(c)
 	return results

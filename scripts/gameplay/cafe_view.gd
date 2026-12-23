@@ -1112,9 +1112,15 @@ func _handle_tap(screen_pos: Vector2) -> void:
 
 ## فقاعات الزباين بتترسم في مساحة الشاشة (مش العالم) عشان النص يفضل واضح
 ## مهما كان زوم الكاميرا، ومفيش تشكيل عربي بيتلخبط.
+var _qa_poll: float = 0.0
+
 func _process(delta: float) -> void:
 	_auto_cook(delta)
 	_update_orders(delta)
+	_qa_poll += delta
+	if _qa_poll >= 1.0:
+		_qa_poll = 0.0
+		_check_forced_customer()
 	if bubble_layer == null:
 		return
 	_update_bubbles()
@@ -1290,6 +1296,14 @@ func _make_bubble() -> Dictionary:
 	bubble_layer.add_child(ic)
 	return {"bg": bg, "lb": lb, "t1": t1, "t2": t2, "ic": ic}
 
+## عدّاد الطلب المتعدد: «المتقدم/الإجمالي» بأرقام عربية-هندية، وبيظهر جنب صورة الطبق.
+## طلب صنف واحد بيرجع نص فاضي — مفيش عدّاد لحاجة واحدة.
+static func multi_dish_badge(order: Dictionary) -> String:
+	var dishes: Array = order.get("dishes", [])
+	if dishes.size() <= 1:
+		return ""
+	return "%s/%s" % [L.num(int(order.get("served", 0))), L.num(dishes.size())]
+
 func _update_bubbles() -> void:
 	var canvas := get_viewport().get_canvas_transform()
 	var placed: Array = []
@@ -1305,8 +1319,13 @@ func _update_bubbles() -> void:
 			if ResourceLoader.exists(dp):
 				dish_tex = load(dp)
 				text = ""
+		# الطلب اللي فيه أكتر من صنف: عدّاد «المتقدم/الإجمالي» جنب صورة الطبق مش بدلها.
+		# قبل كده النص كان بيتمسح عشان الصورة، فالعدّاد عمره ما بان للمستخدم.
+		var badge := ""
+		if dish_tex != null:
+			badge = multi_dish_badge(c.order)
 		var b: Dictionary = bubbles.get(c.uid, {})
-		if text.is_empty() and dish_tex == null:
+		if text.is_empty() and dish_tex == null and badge.is_empty():
 			if not b.is_empty():
 				(b["bg"] as Control).visible = false
 				(b["lb"] as Control).visible = false
@@ -1319,14 +1338,17 @@ func _update_bubbles() -> void:
 			b = _make_bubble()
 			bubbles[c.uid] = b
 		var lb: Label = b["lb"]
-		if String(lb.text) != text:
-			lb.text = text
+		var lb_text := text
+		if dish_tex != null and not badge.is_empty():
+			lb_text = badge
+		if String(lb.text) != lb_text:
+			lb.text = lb_text
 		var tsz: Vector2 = lb.get_minimum_size()
 		var w: float = maxf(tsz.x + BUBBLE_PAD.x * 2.0, 64.0)
 		var h: float = tsz.y + BUBBLE_PAD.y * 2.0
 		if dish_tex != null:
-			w = 64.0
 			h = 64.0
+			w = 64.0 if badge.is_empty() else 64.0 + tsz.x + BUBBLE_PAD.x
 		var head: Vector2 = canvas * (c.position + Vector2(0, -118))
 		# فوق الراس الأول، ولو فيه تصادم نلفّ حواليه — مش نطوّل الذيل
 		var cands := [Vector2.ZERO, Vector2(0, -30), Vector2(0, -58), Vector2(52, -30),
@@ -1395,13 +1417,22 @@ func _update_bubbles() -> void:
 		bg.visible = true
 		lb.position = Vector2(best.position.x, best.position.y + BUBBLE_PAD.y)
 		lb.size = Vector2(w, h - BUBBLE_PAD.y * 2.0)
-		lb.visible = dish_tex == null
+		lb.visible = dish_tex == null or not badge.is_empty()
 		var ic: TextureRect = b["ic"]
 		ic.texture = dish_tex
 		ic.visible = dish_tex != null
 		if dish_tex != null:
-			ic.position = Vector2(best.position.x + 6.0, best.position.y + 6.0)
-			ic.size = Vector2(w - 12.0, h - 12.0)
+			if badge.is_empty():
+				ic.position = Vector2(best.position.x + 6.0, best.position.y + 6.0)
+				ic.size = Vector2(w - 12.0, h - 12.0)
+			else:
+				# الصورة على اليمين (اتجاه عربي) والعدّاد على شمالها
+				ic.position = Vector2(best.position.x + w - 58.0, best.position.y + 6.0)
+				ic.size = Vector2(52.0, 52.0)
+				# في RTL الحجم بيتحسب من الحرف اليمين، فتغيير المقاس بعد الموضع بيزحزحه.
+				# المقاس الأول وبعده الموضع — وإلا العدّاد يركب على صورة الطبق.
+				lb.size = Vector2(maxf(w - 64.0, 20.0), h - BUBBLE_PAD.y * 2.0)
+				lb.position = Vector2(best.position.x + 4.0, best.position.y + BUBBLE_PAD.y)
 		# الذيل: قصير وعريض، من تحت الفقاعة على عمود الزبون
 		var cx: float = clampf(head.x, best.position.x + 13.0, best.position.x + w - 13.0)
 		var by: float = best.position.y + h - 2.0
@@ -1412,6 +1443,35 @@ func _update_bubbles() -> void:
 		t2.polygon = PackedVector2Array([Vector2(cx - 6.5, by - 4.0), Vector2(cx + 6.5, by - 4.0), Vector2(cx, tip)])
 		t1.visible = true
 		t2.visible = true
+
+## ملف تشخيصي (user://qa_spawn.json) بيجبر زبون بنمط معيّن — بيتقري والكافيه شغال،
+## فالاختبار البصري يقدر يطلب الحالة من غير ما يقفل اللعبة ويفتحها.
+## للاختبار على المحاكي بس: مفيش لاعب عادي بيكتب الملف ده. الشكل: {"type":"businessman"}
+func _check_forced_customer() -> void:
+	var path := "user://qa_spawn.json"
+	if not FileAccess.file_exists(path):
+		return
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return
+	var txt := f.get_as_text()
+	f.close()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	var parsed: Variant = JSON.parse_string(txt)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = parsed
+	var type_id := String(d.get("type", ""))
+	var delay := float(d.get("delay_sec", 2.0))
+	print("QA_SPAWN_REQUEST type=", type_id, " delay=", delay)
+	await get_tree().create_timer(delay).timeout
+	if spawner == null or not is_instance_valid(spawner):
+		return
+	var c: Customer = spawner.spawn_now(type_id)
+	if c == null:
+		print("QA_SPAWN FAILED type=", type_id)
+		return
+	print("QA_SPAWN OK type=", type_id, " max_dishes=", c.max_dishes(), " uid=", c.uid)
 
 func _exit_tree() -> void:
 	if GameState.started:

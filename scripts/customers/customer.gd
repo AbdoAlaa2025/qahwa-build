@@ -285,6 +285,10 @@ func _show_seat_overlay() -> void:
 ## الطلب: صنف واحد أو أكتر حسب النمط (`max_dishes`). الفاتورة واحدة، والأطباق بتتقدم واحد ورا التاني.
 ## `recipe_id` بيفضل «الطبق اللي مستني دوره» عشان الخدمة والجرسون يشتغلوا زي ما هما.
 func _place_order() -> void:
+	# طلب واحد للزبون الواحد: الحالة بتتنادي أكتر من مرة في مسار الدخول،
+	# وكانت بتعمل طلب تاني ويتبعت حدث الطلب مرتين.
+	if not order.is_empty():
+		return
 	var dishes := _choose_dishes()
 	if dishes.is_empty():
 		_leave(false)
@@ -304,6 +308,8 @@ func _place_order() -> void:
 		"archetype": String(archetype.get("id", "")),
 	}
 	EventBus.order_placed.emit(order)
+	# تشخيص: الطلب المزدوج بيتثبت من لوج الجهاز، مش من العين
+	print("QA_ORDER uid=", order["uid"], " dishes=", dishes.size(), " ids=", ",".join(dishes))
 
 ## كام طبق في الطلب الواحد: من النمط، والافتراضي صنف واحد زي الأول.
 func max_dishes() -> int:

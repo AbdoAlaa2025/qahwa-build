@@ -179,6 +179,37 @@ sleep 12
 shot 5_cafe.png
 focus
 
+# فقاعة الطلب المزدوج (0.10.4): بنجبر «راجل شغل» (max_dishes=2) بخطّاف تشخيصي
+# في user:// — والعدّاد لازم يبان جنب صورة الطبق. الحالة دي مش بتيجي بالصدفة في الجولة.
+echo "— الطلب المزدوج: بنجبر راجل شغل"
+adb root >/dev/null 2>&1
+sleep 3
+adb logcat -c >/dev/null 2>&1
+adb shell "mkdir -p /data/data/$PKG/files" >/dev/null 2>&1
+adb shell "cat > /data/data/$PKG/files/qa_spawn.json" <<'JSON'
+{"type":"businessman","delay_sec":2}
+JSON
+spawned=0
+for i in $(seq 1 15); do
+	if adb logcat -d 2>/dev/null | grep -q "QA_SPAWN OK"; then spawned=1; break; fi
+	sleep 2
+done
+echo "qa_spawn=$spawned"
+ordered=0
+for i in $(seq 1 15); do
+	if adb logcat -d 2>/dev/null | grep "QA_ORDER" | grep -q "dishes=2"; then ordered=1; break; fi
+	sleep 2
+done
+echo "qa_double_order=$ordered"
+adb logcat -d 2>/dev/null | grep -E "QA_SPAWN|QA_ORDER" | tail -6 > "$OUT/qa_double.txt" || true
+cat "$OUT/qa_double.txt"
+if [ "$spawned" != "1" ] || [ "$ordered" != "1" ]; then
+	echo "FAIL: الزبون المزدوج ماوصلش لطلب فيه صنفين — العدّاد مش هيتشاف"
+	exit 1
+fi
+sleep 1
+shot 9a_double_start.png
+
 # بند أول ٦٠ ثانية: كارت الطبق على الشريط تحت نص الشاشة — بنلمسه بإيد حقيقية
 shot 7a_before_serve.png
 adb shell uiautomator dump /sdcard/ui_before.xml >/dev/null 2>&1 && adb pull /sdcard/ui_before.xml "$OUT/ui_before.xml" >/dev/null 2>&1 || echo "ui_before: FAIL"
@@ -188,6 +219,8 @@ shot 7b_after_serve.png
 adb shell uiautomator dump /sdcard/ui_after.xml >/dev/null 2>&1 && adb pull /sdcard/ui_after.xml "$OUT/ui_after.xml" >/dev/null 2>&1 || echo "ui_after: FAIL"
 sleep 10
 shot 7c_after_paid.png
+# بعد ما طبق يتقدّم: العدّاد لازم يبقى «١/٢» بدل «٠/٢»
+shot 9b_double_after_serve.png
 
 # السوق (0.10.2): بحث بالاسم + فلاتر — بنلمس أيقونة السوق في شريط الأيقونات تحت يمين
 tap_ratio 0.400 0.910

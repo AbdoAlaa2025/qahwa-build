@@ -20,6 +20,7 @@ func _ready() -> void:
 		"note": "documentation only (مش بيتقرأ في الكود)",
 		"door": "cafe_view.gd / placement_controller.gd / expansion_manager.gd",
 		"items": "game_state.gd reset() -> GameState.placed",
+		"table_slots": "cafe_view.gd _build_table_slots() / expansion_manager.gd",
 	}
 	for k in d.keys():
 		var owner: String = String(top_owner.get(String(k), "NOBODY"))
