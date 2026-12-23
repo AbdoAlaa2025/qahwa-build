@@ -20,8 +20,9 @@ func _ready() -> void:
 	layout_direction = L.layout_direction()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	# خلفية ثيم ٢٠٢٧ — نفس كريمي شاشة الدخول، فالانتقال من اللودينج للقائمة مش بيقفز لون
 	var bg := ColorRect.new()
-	bg.color = UITheme.COL_BG
+	bg.color = UITheme.C27_BG
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
@@ -43,11 +44,12 @@ func _ready() -> void:
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	col.add_child(logo)
 
-	var title := UITheme.label(L.t("app_title"), 38, UITheme.COL_TEXT_ACCENT)
+	var title := UITheme.label(L.t("app_title"), 44, UITheme.C27_INK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", load("res://assets/fonts/Lalezar-Regular.ttf"))
 	col.add_child(title)
 
-	var slogan := UITheme.label(L.t("slogan"), 20, UITheme.COL_CREAM)
+	var slogan := UITheme.label(L.t("slogan"), 20, UITheme.C27_MUTED)
 	slogan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(slogan)
 
@@ -56,21 +58,25 @@ func _ready() -> void:
 	col.add_child(UITheme.spacer(4))
 
 	if SaveManager.has_save():
-		var cont := UITheme.button(L.t("continue_game"), 60, 23)
+		var cont := UITheme.primary_2027(UITheme.button(L.t("continue_game"), 60, 23))
 		cont.pressed.connect(_on_continue)
 		col.add_child(cont)
 
 	var new_btn := UITheme.button(L.t("new_game"), 60, 23)
+	if SaveManager.has_save():
+		UITheme.ghost_2027(new_btn)
+	else:
+		UITheme.primary_2027(new_btn)
 	new_btn.pressed.connect(_on_new_game)
 	col.add_child(new_btn)
 
-	var settings_btn := UITheme.button(L.t("settings"), 52, 20)
+	var settings_btn := UITheme.ghost_2027(UITheme.button(L.t("settings"), 52, 20))
 	settings_btn.pressed.connect(_on_settings)
 	col.add_child(settings_btn)
 
 	col.add_child(UITheme.spacer(2))
 	# سطر واحد تحت: حالة الحفظ + «أوفلاين» + رقم الإصدار — بدل تلات سطور
-	status_label = UITheme.label("", 16, UITheme.COL_MUTED)
+	status_label = UITheme.label("", 16, UITheme.C27_MUTED)
 	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(status_label)
 	_footer_offline = L.t("offline_note")
@@ -93,12 +99,12 @@ func _refresh_status() -> void:
 ## كارت البروفايل: اسم + شكل كراكتر في سطر واحد. أوفلاين بالكامل — مفيش حساب ولا سيرفر.
 func _build_profile(col: VBoxContainer) -> void:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UITheme.box(UITheme.COL_PANEL, 16, 2, UITheme.COL_GOLD))
+	card.add_theme_stylebox_override("panel", UITheme.box(UITheme.C27_PANEL, 16, 2, UITheme.C27_BORDER))
 	col.add_child(card)
 	var inner := UITheme.vbox(6)
 	card.add_child(inner)
 
-	var ttl := UITheme.label(L.t("profile_title"), 18, UITheme.COL_TEXT_ACCENT)
+	var ttl := UITheme.label(L.t("profile_title"), 18, UITheme.C27_INK)
 	ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inner.add_child(ttl)
 
@@ -111,13 +117,17 @@ func _build_profile(col: VBoxContainer) -> void:
 	profile_name_edit.text = Profile.player_name
 	profile_name_edit.custom_minimum_size = Vector2(330, 74)
 	profile_name_edit.add_theme_font_size_override("font_size", 20)
-	profile_name_edit.add_theme_color_override("font_color", UITheme.COL_CREAM)
-	profile_name_edit.add_theme_color_override("font_placeholder_color", Color(0.47, 0.44, 0.40, 1.0))
-	profile_name_edit.add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
-	profile_name_edit.add_theme_stylebox_override("focus", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD))
+	profile_name_edit.add_theme_color_override("font_color", UITheme.C27_INK)
+	profile_name_edit.add_theme_color_override("font_placeholder_color", UITheme.C27_MUTED)
+	profile_name_edit.add_theme_stylebox_override("normal", UITheme.box(UITheme.C27_BG, 12, 2, UITheme.C27_BORDER))
+	profile_name_edit.add_theme_stylebox_override("focus", UITheme.box(UITheme.C27_BG, 12, 2, UITheme.C27_BROWN))
 	row.add_child(profile_name_edit)
 
 	profile_buttons.clear()
+	# مفيش شخصية مختارة؟ بنبدأ بأول واحدة محدّدة — الكارت مايبدأش من غير اختيار خالص،
+	# واللاعب يشوف على طول مين هيلعب بدل ما يحتاج يدوس الأول.
+	if Profile.character_id.is_empty() and not Profile.CHARACTERS.is_empty():
+		Profile.character_id = String(Profile.CHARACTERS[0]["id"])
 	for c in Profile.CHARACTERS:
 		var b := UITheme.button("", 56, 18)
 		b.custom_minimum_size = Vector2(88, 74)
@@ -130,12 +140,12 @@ func _build_profile(col: VBoxContainer) -> void:
 		row.add_child(b)
 		profile_buttons.append(b)
 
-	var save := UITheme.primary(UITheme.button(L.t("profile_save"), 74, 19))
+	var save := UITheme.primary_2027(UITheme.button(L.t("profile_save"), 74, 19))
 	save.custom_minimum_size = Vector2(120, 74)
 	save.pressed.connect(_on_save_profile)
 	row.add_child(save)
 
-	profile_status = UITheme.label("", 16, UITheme.COL_MUTED)
+	profile_status = UITheme.label("", 16, UITheme.C27_MUTED)
 	profile_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inner.add_child(profile_status)
 	_paint_profile_selection()
@@ -151,11 +161,11 @@ func _paint_profile_selection() -> void:
 		var b: Button = profile_buttons[i]
 		var cid := String(Profile.CHARACTERS[i]["id"])
 		if cid == Profile.character_id:
-			UITheme.primary(b)
+			UITheme.primary_2027(b)
 		else:
-			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
-			b.add_theme_stylebox_override("hover", UITheme.box(Color(0.93, 0.90, 0.86, 1.0), 12, 2, UITheme.COL_GOLD))
-			b.add_theme_stylebox_override("pressed", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_GOLD))
+			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.C27_PANEL, 12, 2, UITheme.C27_BORDER))
+			b.add_theme_stylebox_override("hover", UITheme.box(Color("f6e7d3"), 12, 2, UITheme.C27_BROWN))
+			b.add_theme_stylebox_override("pressed", UITheme.box(Color("efdcc4"), 12, 2, UITheme.C27_BROWN))
 
 func _on_save_profile() -> void:
 	Audio.play_sfx("click")

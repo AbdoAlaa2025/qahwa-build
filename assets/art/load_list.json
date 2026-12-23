@@ -1,5 +1,5 @@
 {
- "count": 291,
+ "count": 292,
  "paths": [
   "res://assets/art/_test/cabinet.png",
   "res://assets/art/_test/cashier.png",
@@ -195,6 +195,7 @@
   "res://assets/art/tiles/floor_c.png",
   "res://assets/art/tiles/floor_raw.png",
   "res://assets/art/tiles/wall.png",
+  "res://assets/art/ui/boot_splash.png",
   "res://assets/art/ui/dish_avocado_juice.png",
   "res://assets/art/ui/dish_balah_el_sham.png",
   "res://assets/art/ui/dish_basbousa.png",

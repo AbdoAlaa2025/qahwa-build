@@ -150,6 +150,39 @@ static func button(text: String, min_height: int = 58, size: int = 22) -> Button
 	return b
 
 ## الزرار الأساسي: إطار ودهبي وده اللي اللاعب يدوس عليه في الشاشة.
+## ثيم ٢٠٢٧ المعتمد (لوحات البداية): كريمي #FDF2E2 · بني القهوة #63371F · حبر #442616
+const C27_BG := Color("fdf2e2")
+const C27_INK := Color("442616")
+const C27_BROWN := Color("63371f")
+const C27_BROWN_DARK := Color("6b3e26")
+const C27_ON_BROWN := Color("ddcbb4")
+const C27_MUTED := Color("7a5a45")
+const C27_PANEL := Color("fffaf2")
+const C27_BORDER := Color("c9a887")
+
+## زرار أساسي بثيم ٢٠٢٧: بني القهوة بنص كريمي
+static func primary_2027(btn: Button) -> Button:
+	btn.add_theme_stylebox_override("normal", box(C27_BROWN, 14, 2, C27_BROWN_DARK))
+	btn.add_theme_stylebox_override("hover", box(Color("7a462a"), 14, 2, C27_BROWN_DARK))
+	btn.add_theme_stylebox_override("pressed", box(Color("4f2b17"), 14, 2, C27_BROWN_DARK))
+	btn.add_theme_stylebox_override("disabled", box(Color("c9b7a6"), 14, 2, C27_BORDER))
+	btn.add_theme_color_override("font_color", C27_BG)
+	btn.add_theme_color_override("font_hover_color", C27_BG)
+	btn.add_theme_color_override("font_pressed_color", C27_BG)
+	btn.add_theme_color_override("font_focus_color", C27_BG)
+	return btn
+
+## زرار ثانوي بثيم ٢٠٢٧: كريمي بحد بني ونص بني
+static func ghost_2027(btn: Button) -> Button:
+	btn.add_theme_stylebox_override("normal", box(C27_PANEL, 14, 2, C27_BORDER))
+	btn.add_theme_stylebox_override("hover", box(Color("f6e7d3"), 14, 2, C27_BROWN))
+	btn.add_theme_stylebox_override("pressed", box(Color("efdcc4"), 14, 2, C27_BROWN))
+	btn.add_theme_color_override("font_color", C27_INK)
+	btn.add_theme_color_override("font_hover_color", C27_INK)
+	btn.add_theme_color_override("font_pressed_color", C27_INK)
+	btn.add_theme_color_override("font_focus_color", C27_INK)
+	return btn
+
 static func primary(btn: Button) -> Button:
 	# زرار أساسي نعناعي بنص أبيض — زي كروت الكافيه الفاتحة
 	btn.add_theme_stylebox_override("normal", box(COL_GOLD, 12, 2, COL_GOLD_DARK))

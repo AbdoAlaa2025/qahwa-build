@@ -33,51 +33,72 @@ func _build_ui() -> void:
 	theme = UITheme.build()
 	layout_direction = L.layout_direction()
 
-	var bg := ColorRect.new()
-	bg.color = UITheme.COL_BG
-	bg.position = Vector2.ZERO
-	bg.size = vp
-	add_child(bg)
+	# نفس خلفية شاشة الدخول (ثيم ٢٠٢٧) — الشاشتين بيتقروا كأنهم شاشة واحدة،
+	# مش لودينج بني ورا لودينج كريمي.
+	var poster := "res://assets/art/ui/boot_2027_bg.jpg"
+	if ResourceLoader.exists(poster):
+		var bg := TextureRect.new()
+		bg.texture = load(poster)
+		bg.position = Vector2.ZERO
+		bg.size = vp
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(bg)
+	else:
+		var flat := ColorRect.new()
+		flat.color = Color("fdf2e2")
+		flat.position = Vector2.ZERO
+		flat.size = vp
+		add_child(flat)
 
 	var center := CenterContainer.new()
 	center.position = Vector2.ZERO
 	center.size = vp
 	add_child(center)
 
-	var col := UITheme.vbox(14)
+	var col := UITheme.vbox(12)
 	col.custom_minimum_size = Vector2(620, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.add_child(col)
-	# الكتلة تنزل تحت النص شوية — مش ملزوقة في النص العلوي
-	col.add_child(UITheme.spacer(90))
+
+	var font: Font = load("res://assets/fonts/Lalezar-Regular.ttf") if ResourceLoader.exists("res://assets/fonts/Lalezar-Regular.ttf") else null
 
 	if ResourceLoader.exists("res://assets/art/ui/logo.png"):
 		var logo := TextureRect.new()
 		logo.texture = load("res://assets/art/ui/logo.png")
-		logo.custom_minimum_size = Vector2(0, 130)
+		logo.custom_minimum_size = Vector2(0, 104)
 		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		col.add_child(logo)
 
+	var title := UITheme.label(L.t("app_title"), 40, Color("442616"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if font != null:
+		title.add_theme_font_override("font", font)
+	col.add_child(title)
+
 	bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(0, 14)
+	bar.custom_minimum_size = Vector2(0, 12)
 	bar.max_value = 100.0
 	bar.value = 0.0
 	bar.show_percentage = false
-	# المسار أبيض بحدود نعناعي والحشو نعناعي — الشريط يبان على الخلفية الفاتحة
-	bar.add_theme_stylebox_override("background", UITheme.box(UITheme.COL_PANEL, 9, 2, UITheme.COL_GOLD))
-	bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.COL_GOLD, 9, 0, UITheme.COL_GOLD))
+	# شريط رفيع بلون القهوة على الكريمي — زي شريط شاشة الدخول
+	bar.add_theme_stylebox_override("background", UITheme.box(Color(0.42, 0.23, 0.13, 0.18), 6, 0, Color(0, 0, 0, 0)))
+	bar.add_theme_stylebox_override("fill", UITheme.box(Color("6b3e26"), 6, 0, Color("6b3e26")))
 	col.add_child(bar)
 
-	pct_label = UITheme.label("٠٪", 18, UITheme.COL_MUTED)
+	pct_label = UITheme.label("٠٪", 22, Color("442616"))
 	pct_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if font != null:
+		pct_label.add_theme_font_override("font", font)
 	col.add_child(pct_label)
 
-	step_label = UITheme.label("بنجهّز الصور", 20, UITheme.COL_CREAM)
+	step_label = UITheme.label("بنجهّز الصور", 26, Color("442616"))
 	step_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(step_label)
 
-	hint_label = UITheme.label("", 16, UITheme.COL_MUTED)
+	hint_label = UITheme.label("", 18, Color("7a5a45"))
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(hint_label)
 
