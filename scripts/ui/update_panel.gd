@@ -21,6 +21,9 @@ func setup_update(data: Dictionary) -> void:
 
 func _ready() -> void:
 	super._ready()
+	# نافذة التحديث بتحكي «الجديد» — لازم تشيل ٣–٤ سطور من غير ما اللاعب يحتاج يسحب
+	if scroll != null:
+		scroll.custom_minimum_size = Vector2(0, 330)
 	# نافذة التحديث بتظهر جوه شاشة البداية، فهي بثيم ٢٠٢٧ (بني القهوة) مش النعناعي
 	if title_label != null:
 		title_label.add_theme_color_override("font_color", UITheme.C27_INK)
@@ -51,10 +54,12 @@ func build_content() -> void:
 	content.add_child(UITheme.label(L.t("update_version", {"value": L.num(version_name)}), 24, UITheme.C27_INK))
 	content.add_child(UITheme.label(L.t("update_size", {"value": L.t("mb_value", {"value": L.num(size_mb)})}), 18, UITheme.COL_MUTED))
 
-	content.add_child(UITheme.spacer(8))
 	content.add_child(UITheme.label(L.t("update_notes"), 22, UITheme.C27_INK))
 	var notes := String(info.get("notes_" + L.locale, info.get("notes_ar", "")))
-	content.add_child(UITheme.label(notes, 19, UITheme.COL_CREAM, true))
+	# قايمة نقط، فالقراءة من اليمين — مش نص في النص
+	var notes_label := UITheme.label(notes, 18, UITheme.COL_CREAM, true)
+	notes_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	content.add_child(notes_label)
 
 	content.add_child(UITheme.spacer(12))
 	progress = ProgressBar.new()

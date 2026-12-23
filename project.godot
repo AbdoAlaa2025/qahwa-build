@@ -6,8 +6,8 @@ config_version=5
 
 config/name="قهوة المصريين"
 config/description="لعبة إدارة قهوة ومطعم مصرية — إيزومترك، أوفلاين بالكامل."
-config/version="0.10.4"
-config/version_code=64
+config/version="0.10.5"
+config/version_code=65
 run/main_scene="res://scenes/boot/boot_loader.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://assets/art/ui/logo.png"
