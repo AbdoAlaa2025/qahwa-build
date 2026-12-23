@@ -21,6 +21,13 @@ func setup_update(data: Dictionary) -> void:
 
 func _ready() -> void:
 	super._ready()
+	# نافذة التحديث بتظهر جوه شاشة البداية، فهي بثيم ٢٠٢٧ (بني القهوة) مش النعناعي
+	if title_label != null:
+		title_label.add_theme_color_override("font_color", UITheme.C27_INK)
+	for n in find_children("*", "Button", true, false):
+		var b := n as Button
+		if b != null and b.text == L.t("close"):
+			UITheme.ghost_2027(b)
 	Updater.download_progress.connect(_on_progress)
 	Updater.download_failed.connect(_on_failed)
 	Updater.download_finished.connect(_on_finished)
@@ -41,11 +48,11 @@ func _report_layout() -> void:
 func build_content() -> void:
 	var version_name := String(info.get("version_name", ""))
 	var size_mb: int = int(round(float(int(info.get("size", 0))) / 1048576.0))
-	content.add_child(UITheme.label(L.t("update_version", {"value": L.num(version_name)}), 24, UITheme.COL_TEXT_ACCENT))
+	content.add_child(UITheme.label(L.t("update_version", {"value": L.num(version_name)}), 24, UITheme.C27_INK))
 	content.add_child(UITheme.label(L.t("update_size", {"value": L.t("mb_value", {"value": L.num(size_mb)})}), 18, UITheme.COL_MUTED))
 
 	content.add_child(UITheme.spacer(8))
-	content.add_child(UITheme.label(L.t("update_notes"), 22, UITheme.COL_TEXT_ACCENT))
+	content.add_child(UITheme.label(L.t("update_notes"), 22, UITheme.C27_INK))
 	var notes := String(info.get("notes_" + L.locale, info.get("notes_ar", "")))
 	content.add_child(UITheme.label(notes, 19, UITheme.COL_CREAM, true))
 
@@ -60,11 +67,11 @@ func build_content() -> void:
 	status_label = UITheme.label("", 18, UITheme.COL_MUTED, true)
 	content.add_child(status_label)
 
-	action_button = UITheme.button(L.t("update_now"), 66, 23)
+	action_button = UITheme.primary_2027(UITheme.button(L.t("update_now"), 66, 23))
 	action_button.pressed.connect(_on_action)
 	footer.add_child(action_button)
 
-	later_button = UITheme.button(L.t("update_later"), 60, 21)
+	later_button = UITheme.ghost_2027(UITheme.button(L.t("update_later"), 60, 21))
 	later_button.pressed.connect(close)
 	footer.add_child(later_button)
 
@@ -94,17 +101,17 @@ func _ask_about_data() -> void:
 	dialog.dialog_text = L.t("update_big_body", {"value": L.num(mb)})
 	dialog.ok_button_text = L.t("update_download_now")
 	dialog.cancel_button_text = L.t("update_wait_wifi")
-	dialog.add_theme_stylebox_override("panel", UITheme.box(UITheme.COL_PANEL, 18, 2, UITheme.COL_GOLD))
-	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(UITheme.COL_PANEL, 18, 2, UITheme.COL_GOLD))
-	dialog.get_label().add_theme_color_override("font_color", UITheme.COL_CREAM)
+	dialog.add_theme_stylebox_override("panel", UITheme.box(UITheme.C27_PANEL, 18, 2, UITheme.C27_BORDER))
+	dialog.add_theme_stylebox_override("embedded_border", UITheme.box(UITheme.C27_PANEL, 18, 2, UITheme.C27_BORDER))
+	dialog.get_label().add_theme_color_override("font_color", UITheme.C27_INK)
 	dialog.get_label().add_theme_font_size_override("font_size", 20)
-	dialog.add_theme_color_override("title_color", UITheme.COL_TEXT_ACCENT)
+	dialog.add_theme_color_override("title_color", UITheme.C27_INK)
 	dialog.add_theme_font_size_override("title_font_size", 20)
 	dialog.min_size = Vector2i(620, 0)
 	dialog.borderless = true
-	UITheme.primary(dialog.get_ok_button())
-	dialog.get_cancel_button().add_theme_stylebox_override("normal", UITheme.box(UITheme.COL_PANEL_LIGHT, 12, 2, UITheme.COL_MUTED))
-	dialog.get_cancel_button().add_theme_color_override("font_color", UITheme.COL_CREAM)
+	UITheme.primary_2027(dialog.get_ok_button())
+	dialog.get_cancel_button().add_theme_stylebox_override("normal", UITheme.box(UITheme.C27_PANEL, 12, 2, UITheme.C27_BORDER))
+	dialog.get_cancel_button().add_theme_color_override("font_color", UITheme.C27_INK)
 	dialog.confirmed.connect(_start_download)
 	add_child(dialog)
 	dialog.popup_centered()
