@@ -51,11 +51,18 @@ func _report_layout() -> void:
 func build_content() -> void:
 	var version_name := String(info.get("version_name", ""))
 	var size_mb: int = int(round(float(int(info.get("size", 0))) / 1048576.0))
-	content.add_child(UITheme.label(L.t("update_version", {"value": L.num(version_name)}), 24, UITheme.C27_INK))
+	var version_label_text := L.t("update_version", {"value": L.num(version_name)})
+	content.add_child(UITheme.label(version_label_text, 24, UITheme.C27_INK))
+	print("UPDATE_UI version_label=%s" % version_label_text)
 	content.add_child(UITheme.label(L.t("update_size", {"value": L.t("mb_value", {"value": L.num(size_mb)})}), 18, UITheme.COL_MUTED))
 
 	content.add_child(UITheme.label(L.t("update_notes"), 22, UITheme.C27_INK))
 	var notes := String(info.get("notes_" + L.locale, info.get("notes_ar", "")))
+	# لو الفيد بيبدأ القايمة بسطر فيه رقم النسخة بس، نشيله — النسخة مكتوبة فوق أصلاً
+	var note_lines := notes.split("\n", false)
+	if not note_lines.is_empty() and _latin_digits(note_lines[0].strip_edges()) == version_name:
+		note_lines.remove_at(0)
+		notes = "\n".join(note_lines)
 	# قايمة نقط، فالقراءة من اليمين — مش نص في النص
 	var notes_label := UITheme.label(notes, 18, UITheme.COL_CREAM, true)
 	notes_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -183,3 +190,10 @@ func _install() -> void:
 		if status_label != null:
 			status_label.text = L.t("update_install_unavailable")
 			status_label.add_theme_color_override("font_color", UITheme.COL_TEXT_DANGER)
+
+func _latin_digits(s: String) -> String:
+	var out := ""
+	for ch in s:
+		var i := "٠١٢٣٤٥٦٧٨٩".find(ch)
+		out += str(i) if i >= 0 else ch
+	return out
