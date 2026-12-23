@@ -37,6 +37,14 @@ python3 "$HERE/check_notes_ar.py" --file "$tmp/release-notes.txt"
 echo "— بنجيب السجل المركزي"
 curl -fsSL "$REGISTRY_URL" -o "$tmp/fp.json"
 
+# سياسة السجل المركزي: changelog_required=true يعني مفيش رفع من غير وصف تغيير حقيقي.
+if [ "$(python3 -c 'import json,sys; print(str(json.load(open(sys.argv[1])).get("changelog_required", False)).lower())' "$tmp/fp.json")" = "true" ]; then
+  python3 "$HERE/changelog_guard.py" --body-file "$tmp/release-notes.txt" --tag "$TAG" || {
+    echo "مرفوض: الوصف مش بيقول للمستخدم غيّر إيه (changelog_required في السجل المركزي)"; exit 8; }
+else
+  echo "تنبيه: السجل المركزي مش بيطلب وصف تغيير — فحص العربي بس"
+fi
+
 echo "— فحص التوقيع والحزمة قبل أي رفع"
 python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" \
   --release-notes-file "$tmp/release-notes.txt" --tag "$TAG"

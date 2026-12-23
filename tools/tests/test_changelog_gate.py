@@ -46,6 +46,16 @@ class ChangelogGateTest(unittest.TestCase):
         with patch("verify_release_notes.subprocess.run", side_effect=subprocess.CalledProcessError(1, "gh")):
             self.assertEqual(verify("test/repo", TAG, NOTES, draft=True), 1)
 
+    def test_publish_path_runs_the_shared_guard_before_any_release_write(self):
+        script = (TOOLS / "publish_apk.sh").read_text()
+        self.assertIn("changelog_guard.py", script)
+        self.assertIn("changelog_required", script)
+        self.assertLess(script.index("changelog_guard.py"), script.index("gh release create"))
+
+    def test_publish_path_checks_notes_before_upload(self):
+        script = (TOOLS / "publish_apk.sh").read_text()
+        self.assertLess(script.index("check_notes_ar.py"), script.index("gh release create"))
+
 
 if __name__ == "__main__":
     unittest.main()
