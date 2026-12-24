@@ -302,7 +302,7 @@ func _build_dish_strip() -> void:
 	dish_bar_bg = Panel.new()
 	dish_bar_bg.name = "DishBarBg"
 	dish_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bsb2 := UITheme.box(Color(0.972, 0.949, 0.906, 0.94), 20, 2, UITheme.COL_GOLD_DARK)
+	var bsb2 := UITheme.box(Color("fffaf2"), 20, 2, UITheme.COL_GOLD_DARK)
 	bsb2.shadow_color = Color(0.16, 0.11, 0.07, 0.18)
 	bsb2.shadow_size = 8
 	dish_bar_bg.add_theme_stylebox_override("panel", bsb2)
@@ -515,7 +515,7 @@ func _build_toast() -> void:
 	card.name = "ToastCard"
 	var csb := StyleBoxFlat.new()
 	csb.bg_color = Color(0.999, 0.997, 0.992, 0.97)
-	csb.border_color = Color(0.36, 0.72, 0.62, 1.0)
+	csb.border_color = Color("63371f")
 	csb.set_border_width_all(2)
 	csb.set_corner_radius_all(14)
 	csb.shadow_color = Color(0.0, 0.0, 0.0, 0.10)
@@ -618,17 +618,23 @@ func _build_table_chip() -> void:
 
 	var row := UITheme.hbox(10)
 	table_chip.add_child(row)
+	# السعر فوق وشرط الفتح تحته — الشرط لازم يبان، مش يتزق بره الكارت
+	var texts := UITheme.vbox(0)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.add_theme_constant_override("separation", 0)
+	row.add_child(texts)
 	table_chip_title = UITheme.label("", 17, UITheme.COL_CREAM, false)
 	table_chip_title.layout_direction = L.layout_direction()
 	table_chip_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	table_chip_title.clip_text = true
 	table_chip_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	table_chip_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(table_chip_title)
+	texts.add_child(table_chip_title)
 	table_chip_req = UITheme.label("", 15, UITheme.COL_MUTED, false)
 	table_chip_req.layout_direction = L.layout_direction()
 	table_chip_req.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(table_chip_req)
+	table_chip_req.autowrap_mode = TextServer.AUTOWRAP_OFF
+	texts.add_child(table_chip_req)
 	table_chip_buy = UITheme.button(L.t("slot_buy"), 40, 16)
 	table_chip_buy.layout_direction = L.layout_direction()
 	table_chip_buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -754,7 +760,7 @@ func show_toast(message: String, kind: String = "info") -> void:
 		return
 	toast_label.text = message
 	# النص غامق على كارت أبيض في كل الحالات — اللون في إطار الكارت مش في النص
-	var accent := Color(0.36, 0.72, 0.62, 1.0)
+	var accent := Color("63371f")
 	if kind == "error":
 		accent = Color(0.85, 0.36, 0.32, 1.0)
 	elif kind == "level":
@@ -901,7 +907,8 @@ func _fit_table_chip() -> void:
 	await get_tree().process_frame
 	if table_chip == null or table_chip_title == null:
 		return
-	table_chip.offset_bottom = table_chip.offset_top + 54.0
+	# الارتفاع من محتواه: سطر السعر + سطر الشرط + الزر — مش رقم ثابت بيقص السطر التاني
+	table_chip.offset_bottom = table_chip.offset_top + maxf(54.0, table_chip.get_combined_minimum_size().y)
 
 func _on_minute_changed(_minute: int) -> void:
 	if clock_label != null:

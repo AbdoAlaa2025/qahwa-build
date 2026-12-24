@@ -13,19 +13,19 @@ const FONT_WEIGHT := 500
 const WGHT_TAG := 0x77676874  # "wght"
 
 # لوحة كافيه مشرقة: كروت بيضاء، نص غامق، ولمسة نعناعي.
-const COL_BG := Color(0.980, 0.960, 0.930, 1.0)
-const COL_PANEL := Color(1.0, 1.0, 1.0, 0.97)
-const COL_PANEL_LIGHT := Color(0.949, 0.925, 0.882, 1.0)
-const COL_GOLD := Color(0.361, 0.702, 0.620, 1.0)
-const COL_GOLD_DARK := Color(0.243, 0.545, 0.482, 1.0)
+const COL_BG := Color("fdf2e2")
+const COL_PANEL := Color("fffaf2")
+const COL_PANEL_LIGHT := Color("f6e7d3")
+const COL_GOLD := Color("63371f")
+const COL_GOLD_DARK := Color("4f2b17")
 const COL_CREAM := Color(0.216, 0.184, 0.157, 1.0)
-const COL_MUTED := Color(0.451, 0.412, 0.373, 1.0)
+const COL_MUTED := Color("6b6055")   # #6B6055 — 5.04 على أفتح سطح (كريمي ٢٠٢٧)
 const COL_GREEN := Color(0.451, 0.722, 0.420, 1.0)
 const COL_RED := Color(0.859, 0.420, 0.361, 1.0)
-const COL_TEAL := Color(0.176, 0.392, 0.373, 1.0)         # #2D6460 — عدّى 4.5 على أغمق سطح
+const COL_TEAL := Color("6b3e26")         # #2D6460 — عدّى 4.5 على أغمق سطح
 ## ألوان النص على الأسطح الفاتحة: كل واحد منها مقيس بتباين WCAG ≥ 4.5 على الأبيض
 ## (الوالد قاس اللقطة ورفض الأخضر/الأحمر الفاتحين: 2.5 و3.35). في تست بيحرس الأرقام دي.
-const COL_TEXT_ACCENT := Color(0.102, 0.420, 0.341, 1.0)   # #1A6B57 — 6.39 على الأبيض و5.4 على أغمق سطح
+const COL_TEXT_ACCENT := Color("63371f")   # #1A6B57 — 6.39 على الأبيض و5.4 على أغمق سطح
 const COL_TEXT_DANGER := Color(0.698, 0.227, 0.165, 1.0)   # #B23A2A — تباين 5.95
 
 static var _font: Font = null

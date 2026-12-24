@@ -42,9 +42,11 @@ func run() -> Array:
 				r >= MIN_RATIO, "ratio=%.2f" % r)
 
 	# الألوان القديمة الفاتحة كانت بتفشل — بنتأكد إنها مش راجعة في النصوص
-	truthy("old light gold is below AA (so it must not be used for text)",
-		_ratio(UITheme.COL_GOLD, UITheme.COL_PANEL) < MIN_RATIO,
-		"ratio=%.2f" % _ratio(UITheme.COL_GOLD, UITheme.COL_PANEL))
+	# بعد التوحيد على ثيم ٢٠٢٧، COL_GOLD بقى بني غامق (#63371f) مش نعناعي فاتح —
+	# فبدل ما نمنعه من النص، بنشترط إنه يعدّي AA زي أي لون بنكتب بيه
+	truthy("COL_GOLD (brown accent) passes AA on the lightest surface",
+		_ratio(UITheme.COL_GOLD, UITheme.COL_PANEL_LIGHT) >= MIN_RATIO,
+		"ratio=%.2f" % _ratio(UITheme.COL_GOLD, UITheme.COL_PANEL_LIGHT))
 	truthy("old light red is below AA (so it must not be used for text)",
 		_ratio(UITheme.COL_RED, UITheme.COL_PANEL) < MIN_RATIO,
 		"ratio=%.2f" % _ratio(UITheme.COL_RED, UITheme.COL_PANEL))

@@ -1266,7 +1266,7 @@ func _make_bubble() -> Dictionary:
 	var bg := Panel.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.998, 0.996, 0.988, 0.98)
-	sb.border_color = Color(0.36, 0.72, 0.62, 1.0)
+	sb.border_color = Color("63371f")
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(9)
 	bg.add_theme_stylebox_override("panel", sb)
@@ -1282,7 +1282,7 @@ func _make_bubble() -> Dictionary:
 	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bubble_layer.add_child(lb)
 	var t1 := Polygon2D.new()
-	t1.color = Color(0.36, 0.72, 0.62, 1.0)
+	t1.color = Color("63371f")
 	bubble_layer.add_child(t1)
 	var t2 := Polygon2D.new()
 	t2.color = Color(0.998, 0.996, 0.988, 0.98)
